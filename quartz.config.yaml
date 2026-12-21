@@ -13,32 +13,34 @@ configuration:
     - .obsidian
   theme:
     fontOrigin: googleFonts
-    cdnCaching: true
+    cdnCaching: false
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Inter
+      body: Inter
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#fafbfc"
+        lightgray: "#e5e7eb"
+        gray: "#9ca3af"
+        darkgray: "#374151"
+        dark: "#111827"
+        secondary: "#2563eb"
+        tertiary: "#0891b2"
+        highlight: rgba(37, 99, 235, 0.08)
+        textHighlight: "#fde04788"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#0f172a"
+        lightgray: "#1e293b"
+        gray: "#64748b"
+        darkgray: "#cbd5e1"
+        dark: "#f1f5f9"
+        secondary: "#60a5fa"
+        tertiary: "#22d3ee"
+        highlight: rgba(96, 165, 250, 0.1)
+        textHighlight: "#ca8a0466"
+  fonts:
+    fontOrigin: selfHosted
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -105,7 +107,7 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-themes/core"
-    enabled: true
+    enabled: false
     options:
       theme: default
       mode: both

@@ -23,6 +23,11 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
   - Cours triés par ordre chronologique : `date:` du frontmatter, sinon date de création du fichier dans le coffre (`stat %W`) ; 13 cours n'ont pas de frontmatter.
   - Vérifié dans le navigateur : les 22 liens du tableau répondent 200, `[[La Capsule]]` → `/`.
 - **Galerie des schémas (2026-12-21)**, `content/Galerie des schémas.md`, générée par `sync.py` : 81 schémas (65 Mermaid + 16 images), une section par module, un titre par schéma (titre de la section d'origine) et un lien « Source » vers `note#section`. Captures d'écran écartées, images bloquées écartées, doublons affichés une fois. Lien depuis l'accueil, alias `Schémas`. Vérifié : 65 diagrammes rendus sans erreur, 16 images chargées, 81 liens source en 200.
+- **Style « doc technique » (2026-12-21, choix d'Alexandre)** :
+  - `quartz.config.yaml` : Inter (titres et texte) + JetBrains Mono (code), accent bleu `#2563eb` en clair / `#60a5fa` en sombre (fond bleu nuit `#0f172a`), thème `@quartz-themes/core` (Obsidian, violet) désactivé.
+  - Polices **auto-hébergées** (`fonts.fontOrigin: selfHosted`, `cdnCaching: false`) : téléchargées au build, servies depuis `static/fonts/`, aucun appel à Google pendant la visite (vérifié : 0 lien googleapis).
+  - `quartz/styles/custom.scss` : tableaux compacts (en-tête teinté, lignes alternées), explorateur allégé, titres h2 soulignés, code en ligne sur fond discret, Mermaid centré, encadré Properties masqué sur l'accueil ; mobile : titre du site sans coupure dans le mot, tableau d'accueil réduit à n°, module et synthèse.
+  - Vérifié en clair, en sombre et en mobile 375 px (pas de débordement horizontal).
 - Pied de page : liens retirés (`links: {}`), Quartz affiche déjà « Créé avec Quartz ».
 - Premier aperçu OK (`npx quartz build --serve`, http://localhost:8080) : callouts, tags, explorateur, Mermaid (avec zoom) et les 30 images contrôlées se chargent.
 - 38 liens morts (94 avant l'accueil), attendus : journaux, flashcards et quiz exclus, quelques `[[ :digit: ]]` de Bash. Un vrai : `[[Le cycle DevOps]]` alors que le fichier du coffre s'appelle `Le cycle DevoOps.md` (faute de frappe).
@@ -31,8 +36,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 ## Prochaines étapes
 1. Corriger le `title:` de `AWS - Storage.md` dans le coffre (guillemets) ; régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
    Renommer `Le cycle DevoOps.md` en `Le cycle DevOps.md` dans le coffre (Obsidian met les liens à jour).
-2. Style.
-3. Hébergement éventuel (décision à prendre ; voir la remarque sur les captures).
+2. Hébergement éventuel (décision à prendre ; voir la remarque sur les captures). Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
 
 ## Idée pour la suite (2026-12-21)
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
@@ -49,4 +53,5 @@ Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duol
 - **Accueil et index générés** par `sync.py` (2026-12-21) et non écrits à la main : ils suivent les notes à chaque copie. Le texte éditable est dans `modules.txt`. Rejeté : remplir la note `La Capsule` du coffre (elle serait à tenir à jour à la main).
 - Ordre des cours = **chronologique**, l'ordre du programme ; rejeté : l'ordre alphabétique (« Docker Compose » avant « Docker »).
 - Galerie = **une seule page** avec sommaire à droite (81 schémas, rendu fluide) ; rejeté : une galerie par module (pages plus courtes, mais on perd la vue d'ensemble).
+- Style « doc technique » ; rejetés : « Terminal » (sombre, titres en mono : plus geek mais moins reposant à lire longtemps) et garder le thème Obsidian violet.
 - Analytics désactivé (Plausible par défaut) : rien n'est envoyé à un tiers.

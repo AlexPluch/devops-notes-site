@@ -1,3 +1,100 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Style « doc technique » (2026-12-21) : couleurs et polices dans quartz.config.yaml,
+// ici seulement les corrections de lisibilité.
+
+// Accueil : l'encadré Properties n'affiche que l'alias « La Capsule », inutile au lecteur
+body[data-slug="index"] .note-properties {
+  display: none;
+}
+
+// Tableaux : plus compacts (Quartz met 2rem de hauteur de ligne), en-tête teinté, lignes alternées
+.table-container > table {
+  margin: 1rem 0;
+  padding: 0;
+  width: 100%;
+  font-size: 0.95rem;
+
+  & > * {
+    line-height: 1.5rem;
+  }
+
+  th {
+    background: var(--highlight);
+    border-bottom: 2px solid var(--secondary);
+    color: var(--dark);
+    vertical-align: bottom;
+  }
+
+  td {
+    vertical-align: top;
+    padding: 0.45rem 0.7rem;
+  }
+
+  tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--lightgray) 35%, transparent);
+  }
+}
+
+// Explorateur : dossiers en couleur de texte, l'accent bleu reste pour la page ouverte
+.explorer .folder-container {
+  color: var(--darkgray);
+  font-weight: 500;
+}
+
+// Titres : un peu plus serrés, comme une doc technique
+article h1,
+article h2,
+article h3 {
+  letter-spacing: -0.01em;
+}
+
+article h2 {
+  border-bottom: 1px solid var(--lightgray);
+  padding-bottom: 0.3rem;
+}
+
+// Code en ligne : fond discret plutôt que le gris par défaut
+:not(pre) > code {
+  background: var(--highlight);
+  border-radius: 4px;
+  padding: 0.1rem 0.3rem;
+}
+
+// Schémas Mermaid : centrés et sur toute la largeur disponible
+article .mermaid {
+  display: flex;
+  justify-content: center;
+
+  & > svg {
+    max-width: 100% !important;
+    height: auto;
+  }
+}
+
+// Explorateur : titres de notes en graisse normale (les longs titres passaient en gras sur 3 lignes)
+.explorer li > a {
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+// Mobile (< 800px)
+@media #{$mobile} {
+  // le titre du site se coupait au milieu du mot (« Formatio / n »)
+  .page-title {
+    font-size: 1.35rem;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  // accueil : le tableau du parcours garde n°, module et lien de synthèse
+  body[data-slug="index"] .table-container {
+    th:nth-child(3),
+    td:nth-child(3),
+    th:nth-child(5),
+    td:nth-child(5) {
+      display: none;
+    }
+  }
+}
