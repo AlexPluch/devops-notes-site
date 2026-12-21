@@ -8,7 +8,9 @@ updated: 2026-12-21
 Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source reste le coffre Obsidian (`~/Documents/Obsidian Vault/Formation La Capsule DevOps`) ; le site ne fait que le lire.
 
 ## État (2026-12-21)
-- Projet créé avec `nouveau-projet.sh`, Git local (pas de dépôt distant). Premier commit `7f62d6a` le 2026-12-21 (253 fichiers, dont le code de Quartz).
+- **En ligne depuis le 2026-12-21 : https://alexpluch.github.io/devops-notes-site/** (dépôt public `AlexPluch/devops-notes-site`, branche `master` = code sans les notes, `gh-pages` = site généré, Pages activé automatiquement au premier push de `gh-pages`, HTTPS forcé). Vérifié en ligne : pages clés en 200, polices auto-hébergées, Mermaid rendu, 16 images de la galerie chargées, aucune valeur personnelle dans `static/contentIndex.json`.
+- Mettre à jour le site : `bash deploy.sh` (simulation), puis `bash deploy.sh --apply`.
+- Projet créé avec `nouveau-projet.sh`. La branche s'appelle `master` (défaut de `git init` ici), pas `main`. Premier commit `7f62d6a` le 2026-12-21 (253 fichiers, dont le code de Quartz).
 - Quartz **v5.5.0** copié depuis le tag officiel (sans son `.git`, `docs/`, `content/`, `.github/`), `npm i` fait, `npx quartz create --template obsidian --strategy new`.
 - `quartz.config.yaml` : titre « Formation DevOps », `locale: fr-FR`, `analytics: null`, plugin Excalidraw désactivé (introuvable sur npm, aucune note Excalidraw), dates = frontmatter puis fichier (pas Git : `content/` n'est pas versionné), pied de page sans liens Discord/GitHub.
 - `sync.py` (simulation par défaut, `--apply`, `--detail`). Dernière copie le 2026-12-21 : **71 notes, 19 images**, 0 bloquée, 24 exclues, 2 images bloquées.
@@ -37,7 +39,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 ## Prochaines étapes
 1. Corriger le `title:` de `AWS - Storage.md` dans le coffre (guillemets) ; régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
    Renommer `Le cycle DevoOps.md` en `Le cycle DevOps.md` dans le coffre (Obsidian met les liens à jour).
-2. Hébergement éventuel (décision à prendre ; voir la remarque sur les captures). Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
+2. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
 
 ## Idée pour la suite (2026-12-21)
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
