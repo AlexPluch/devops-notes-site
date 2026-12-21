@@ -1,0 +1,5 @@
+# Mots de passe fictifs des exercices de cours : publiables. Une valeur par ligne.
+# Lu par sync.py ; tout autre mot de passe en clair bloque la note.
+secret
+ihatewordpress
+acknowledge_me

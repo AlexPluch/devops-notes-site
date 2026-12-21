@@ -1,0 +1,3 @@
+# Images à ne jamais copier : leur contenu ne peut pas être masqué. Un nom de fichier par ligne.
+hackatweet-1-vue-ensemble.png   # Elastic IP dev/stg et prod écrites dans le schéma
+hackatweet-3-un-tweet.png       # IP écrite dans le schéma (source : 3-un-tweet.svg)

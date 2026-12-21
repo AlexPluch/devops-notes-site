@@ -1,0 +1,33 @@
+# Secrets : NE JAMAIS COMMITER
+.env
+.env.*
+*.pem
+*.key
+
+# Python / outils
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Réglages locaux de Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Quartz v5.5.0
+.DS_Store
+node_modules
+public
+prof
+tsconfig.tsbuildinfo
+.obsidian
+.quartz-cache
+private/
+.replit
+replit.nix
+.quartz/
+quartz/cli/tui/dist/
+.turbo/
+
+# content/ est exclu dans .git/info/exclude et non ici : Quartz ignore tout ce que liste .gitignore

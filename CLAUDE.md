@@ -1,0 +1,20 @@
+# devops-notes-site
+
+Site Quartz v5 de mes notes Obsidian de formation DevOps. Suivi : `About.md`.
+
+## Commandes
+- `python3 sync.py` : simulation de la copie coffre → `content/` (`--detail` pour les alertes)
+- `python3 sync.py --apply` : copie réelle (ne supprime rien)
+- `npx quartz build --serve` : aperçu local sur http://localhost:8080 (ou `.claude/launch.json`, nom `quartz`)
+
+## Règles
+- Le coffre Obsidian est la source : ne jamais modifier les notes depuis `content/`.
+- Toujours lancer `sync.py` en simulation et relire les bloquées avant `--apply`.
+- Fichiers du filtrage : `exemples-autorises.txt` (mots de passe fictifs publiables), `images-bloquees.txt` (images avec des données perso), `~/.config/devops-notes-site/sensibles.txt` (valeurs masquées, hors dépôt).
+- `content/` est ignoré par `.git/info/exclude`, jamais par `.gitignore` (Quartz ne lirait plus rien).
+- Config du site : `quartz.config.yaml` (ne pas toucher `quartz.config.default.yaml`, il vient de Quartz).
+
+## Interdits
+- Jamais de `symlink` de `content/` vers le coffre (publierait tout).
+- Ne pas versionner `content/` ni `~/.config/devops-notes-site/sensibles.txt`.
+- Pas d'analytics ni de service tiers ajouté sans accord.

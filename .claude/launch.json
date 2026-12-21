@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "quartz",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /home/alexandre/projets/devops-notes-site && npx quartz build --serve"],
+      "port": 8080
+    }
+  ]
+}
