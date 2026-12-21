@@ -16,15 +16,22 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
   - `exemples-autorises.txt` : mots de passe fictifs des cours (`secret`, etc.).
   - `images-bloquees.txt` : `hackatweet-1-vue-ensemble.png` et `hackatweet-3-un-tweet.png` (IP écrites dans le schéma) ; leurs pages affichent un lien d'image manquant.
   - `reparer_frontmatter` : met entre guillemets un `title:` contenant « : » (cas de `AWS - Storage.md`, YAML invalide).
+- **Accueil et index de module (2026-12-21)**, générés par `sync.py` à chaque copie (12 pages) :
+  - `content/index.md` : titre « Formation DevOps », alias `La Capsule` (les 56 liens `[[La Capsule]]` mènent à l'accueil ; la note du coffre est vide), tableau du parcours (n°, module, description de `modules.txt`, lien « Synthèse », nombre de notes).
+  - `content/<module>/index.md` : « En une phrase » repris de la synthèse (sinon la description de `modules.txt`), puis synthèses, cours, autres fiches ; Quartz ajoute la liste des sous-dossiers.
+  - Synthèse principale : 3e colonne de `modules.txt` si présente (01 → `Fiche révision QCM`), sinon la note `Récap/_*` au nom le plus court.
+  - Cours triés par ordre chronologique : `date:` du frontmatter, sinon date de création du fichier dans le coffre (`stat %W`) ; 13 cours n'ont pas de frontmatter.
+  - Vérifié dans le navigateur : les 22 liens du tableau répondent 200, `[[La Capsule]]` → `/`.
+- Pied de page : liens retirés (`links: {}`), Quartz affiche déjà « Créé avec Quartz ».
 - Premier aperçu OK (`npx quartz build --serve`, http://localhost:8080) : callouts, tags, explorateur, Mermaid (avec zoom) et les 30 images contrôlées se chargent.
-- 94 liens morts, attendus : `[[La Capsule]]` (56, note-hub hors du dossier), journaux, flashcards et quiz exclus, et quelques `[[ :digit: ]]` de Bash.
+- 38 liens morts (94 avant l'accueil), attendus : journaux, flashcards et quiz exclus, quelques `[[ :digit: ]]` de Bash. Un vrai : `[[Le cycle DevOps]]` alors que le fichier du coffre s'appelle `Le cycle DevoOps.md` (faute de frappe).
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
 1. Corriger le `title:` de `AWS - Storage.md` dans le coffre (guillemets) ; régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
-2. Accueil (parcours des 12 modules, page cible de `[[La Capsule]]`) et pages d'index par module.
-3. Galerie des schémas ; style.
-4. Hébergement éventuel (décision à prendre ; voir la remarque sur les captures).
+   Renommer `Le cycle DevoOps.md` en `Le cycle DevOps.md` dans le coffre (Obsidian met les liens à jour).
+2. Galerie des schémas ; style.
+3. Hébergement éventuel (décision à prendre ; voir la remarque sur les captures).
 
 ## Décisions
 - **Quartz** comme moteur (2026-12-21) : gère nativement wikilinks, callouts, Mermaid, rétroliens, graphe, recherche. Rejetés : MkDocs Material (plugins pour wikilinks/callouts, pas de graphe), script Python maison (tout le rendu à réécrire).
@@ -35,4 +42,6 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 - **Masquer plutôt que bloquer** les notes Hackatweet (2026-12-21, choix d'Alexandre) : la copie remplace les valeurs, la note Obsidian n'est jamais modifiée. Les mots de passe d'exercice des cours sont autorisés par une liste explicite, tout autre mot de passe bloque la note.
 - Une image ne peut pas être masquée : liste `images-bloquees.txt`.
 - `content/` exclu par `.git/info/exclude` et **non** par `.gitignore` : Quartz ignore tout fichier listé dans `.gitignore` (`gitignore: true` dans `quartz/util/glob.ts`), le site sortait vide.
+- **Accueil et index générés** par `sync.py` (2026-12-21) et non écrits à la main : ils suivent les notes à chaque copie. Le texte éditable est dans `modules.txt`. Rejeté : remplir la note `La Capsule` du coffre (elle serait à tenir à jour à la main).
+- Ordre des cours = **chronologique**, l'ordre du programme ; rejeté : l'ordre alphabétique (« Docker Compose » avant « Docker »).
 - Analytics désactivé (Plausible par défaut) : rien n'est envoyé à un tiers.

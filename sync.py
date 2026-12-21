@@ -18,6 +18,9 @@ Règles :
     mais le rapport les liste pour relecture.
   - Les images intégrées (![[x.png]]) des notes copiées sont copiées aussi, sauf celles de
     images-bloquees.txt (une image ne peut pas être masquée : IP écrite dans un schéma…).
+  - Pages générées : content/index.md (accueil, alias « La Capsule ») et un index.md par
+    module (résumé « En une phrase » de sa synthèse, puis par où commencer). Descriptions
+    de l'accueil : modules.txt.
   - Rien n'est supprimé dans content/ : les fichiers en trop sont seulement signalés.
 """
 import argparse
@@ -25,6 +28,8 @@ import ipaddress
 import os
 import re
 import shutil
+import subprocess
+from datetime import datetime
 import sys
 from pathlib import Path
 
@@ -39,8 +44,9 @@ IMAGES_BLOQUEES = Path(__file__).resolve().parent / "images-bloquees.txt"
 DOSSIERS_PUBLIES = {"Cours", "Récap"}
 DOSSIERS_EXCLUS = {"00 - Infos & liens"}
 NOTES_EXCLUES = [re.compile(r"^Journal des exercices", re.I)]
-# Pages laissées par Quartz ou écrites à la main dans content/ : jamais signalées « en trop »
-GEREES_A_LA_MAIN = {"index.md"}
+MODULES = Path(__file__).resolve().parent / "modules.txt"
+PHRASE = re.compile(r"^> \[!abstract\] En une phrase\s*\n((?:>.*\n?)+)", re.M)
+FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
 
 BLOQUANTS = {
     "clé AWS": re.compile(r"\b(AKIA|ASIA)[0-9A-Z]{16}\b"),
@@ -165,6 +171,116 @@ def classer(note):
     return None
 
 
+def lien(note_rel, texte=None):
+    """Wikilink par chemin complet (sans .md) : pas d'ambiguïté entre notes homonymes."""
+    cible = note_rel.with_suffix("").as_posix()
+    return f"[[{cible}|{texte}]]" if texte else f"[[{cible}]]"
+
+
+def titre_de(texte, defaut):
+    m = re.search(r'^title:\s*"?(.*?)"?\s*$', texte[:2000], re.M)
+    return m.group(1) if m else defaut
+
+
+def date_de(texte, source):
+    """Clé de tri chronologique : date: du frontmatter, sinon date de création du fichier
+    dans le coffre (stat %W : Python 3.12 n'expose pas st_birthtime sous Linux)."""
+    m = re.search(r"^date:\s*\"?(\d{4}-\d{2}-\d{2})", texte[:2000], re.M)
+    if m:
+        return m.group(1)
+    try:
+        naissance = int(subprocess.run(["stat", "-c", "%W", str(source)], capture_output=True,
+                                       text=True, check=True).stdout.strip())
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        naissance = 0
+    if naissance <= 0:  # système de fichiers sans date de création
+        naissance = int(source.stat().st_mtime)
+    return datetime.fromtimestamp(naissance).strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def synthese(notes, imposee=None):
+    """Les synthèses d'un module, la principale d'abord : celle imposée par modules.txt,
+    sinon les Récap/_*.md du nom le plus court au plus long (« _Recap Docker » avant
+    « _Recap Docker Compose »), sinon les notes de Récap/."""
+    recaps = [n for n in notes if n.parts[1] == "Récap"]
+    soulignees = [n for n in recaps if n.name.startswith("_")] or recaps
+    ordre = sorted(soulignees, key=lambda n: (len(n.stem), n.stem))
+    if imposee:
+        choix = [n for n in recaps if n.stem == imposee]
+        ordre = choix + [n for n in ordre if n not in choix]
+    return ordre
+
+
+def generer_pages(publies_rel, textes_rel):
+    """Renvoie {chemin relatif: texte} pour l'accueil et les index de module."""
+    descriptions, imposees = {}, {}
+    if MODULES.exists():
+        for l in MODULES.read_text(encoding="utf-8").splitlines():
+            if "|" in l and not l.lstrip().startswith("#"):
+                champs = [c.strip() for c in l.split("|")]
+                descriptions[champs[0]] = champs[1]
+                if len(champs) > 2 and champs[2]:
+                    imposees[champs[0]] = champs[2]
+    par_module = {}
+    for n in publies_rel:
+        par_module.setdefault(n.parts[0], []).append(n)
+
+    pages = {}
+    lignes = []
+    for module, notes in sorted(par_module.items()):
+        num, _, nom = module.partition(" - ")
+        syntheses = synthese(notes, imposees.get(module))
+        # ordre chronologique (date: du frontmatter) : l'ordre où les cours ont été suivis
+        chrono = lambda n: (date_de(textes_rel[n], SOURCE / n), n.stem)
+        cours = sorted((n for n in notes if n.parts[1] == "Cours"), key=chrono)
+        autres = sorted((n for n in notes if n.parts[1] == "Récap" and n not in syntheses), key=chrono)
+        # dans un tableau, le | d'un wikilink s'échappe en \| (comme dans Obsidian)
+        debut = lien(syntheses[0], "Synthèse").replace("|", "\\|") if syntheses else "–"
+        module_lien = lien(Path(module) / "index", nom).replace("|", "\\|")
+        lignes.append(f"| {num} | {module_lien} | "
+                      f"{descriptions.get(module, '')} | {debut} | {len(notes)} |")
+
+        corps = [f"---\ntitle: \"{num} · {nom}\"\n---\n"]
+        phrase = next((m.group(1) for s in syntheses if (m := PHRASE.search(textes_rel[s]))), None)
+        if phrase:
+            corps.append(f"> [!abstract] En une phrase\n{phrase.rstrip()}\n")
+        elif module in descriptions:
+            corps.append(f"> [!abstract] En une phrase\n> {descriptions[module]}\n")
+        for titre, groupe in (("Commencer par la synthèse", syntheses),
+                              ("Les cours", cours), ("Autres fiches et projets", autres)):
+            if groupe:
+                corps.append(f"## {titre}\n")
+                corps += [f"- {lien(n, titre_de(textes_rel[n], n.stem))}" for n in groupe]
+                corps.append("")
+        pages[Path(module) / "index.md"] = "\n".join(corps)
+
+    total = len(publies_rel)
+    pages[Path("index.md")] = "\n".join([
+        "---",
+        "title: Formation DevOps",
+        "aliases: [La Capsule]",
+        "---",
+        "",
+        "Mes notes de la formation **DevOps de La Capsule** (6 mois, cours du soir), mises en forme : "
+        "les concepts, les synthèses et les schémas, module par module.",
+        "",
+        "> [!tip] Comment lire ce site",
+        "> Chaque module commence par une **synthèse** (l'essentiel en une page), puis les **cours** "
+        "détaillés. Les liens entre notes, le **graphe** et la **recherche** (Ctrl+K) relient les "
+        "idées d'un module à l'autre.",
+        "",
+        "## Le parcours",
+        "",
+        "| N° | Module | En bref | Pour commencer | Notes |",
+        "|---|---|---|---|---|",
+        *lignes,
+        "",
+        f"*{total} notes au total. Générée par `sync.py` depuis le coffre Obsidian.*",
+        "",
+    ])
+    return pages
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--apply", action="store_true", help="copier réellement (sinon simulation)")
@@ -206,6 +322,7 @@ def main():
                 images[nom] = medias[nom]
 
     rel = lambda p: p.relative_to(SOURCE)
+    pages = generer_pages([rel(n) for n in publies], {rel(n): textes[n] for n in publies})
     print(f"Source : {SOURCE}")
     print(f"Destination : {DEST}")
     print(f"Valeurs personnelles chargées : {len(sensibles)} ({SENSIBLES})")
@@ -233,6 +350,8 @@ def main():
     for nom in sorted(images_refusees):
         print(f"  {nom}")
 
+    print(f"\n== Pages générées : {len(pages)} (accueil + {len(pages) - 1} modules)")
+
     print(f"\n== Exclues : {len(exclus)}")
     par_raison = {}
     for n, raison in exclus:
@@ -252,7 +371,7 @@ def main():
 
     attendus = {DEST / rel(n) for n in publies}
     attendus |= {DEST / rel(p) for p in images.values()}
-    attendus |= {DEST / f for f in GEREES_A_LA_MAIN}
+    attendus |= {DEST / f for f in pages}
     en_trop = sorted(p for p in DEST.rglob("*") if p.is_file() and p not in attendus
                      and p.name != ".gitkeep") if DEST.exists() else []
 
@@ -268,7 +387,11 @@ def main():
             cible = DEST / rel(src)
             cible.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, cible)
-        print(f"\nCopié : {len(publies)} notes et {len(images)} images dans {DEST}")
+        for chemin, texte in pages.items():
+            (DEST / chemin).parent.mkdir(parents=True, exist_ok=True)
+            (DEST / chemin).write_text(texte, encoding="utf-8")
+        print(f"\nCopié : {len(publies)} notes, {len(images)} images et "
+              f"{len(pages)} pages générées dans {DEST}")
     if en_trop:
         print(f"\n{len(en_trop)} fichier(s) dans content/ hors de la sélection (non supprimés) :")
         for p in en_trop:

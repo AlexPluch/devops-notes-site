@@ -223,8 +223,7 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: true
     options:
-      links:
-        Fait avec Quartz: https://quartz.jzhao.xyz
+      links: {}
     layout:
       position: footer
       priority: 50

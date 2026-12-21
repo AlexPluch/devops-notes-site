@@ -1,0 +1,13 @@
+# Description courte de chaque module, affichée sur l'accueil. Lu par sync.py.
+# Format : nom exact du dossier | description en une phrase | synthèse imposée (facultatif, nom de la note)
+01 - Terminal & scripting | Linux, le terminal, les droits, Bash, sed, awk, cron et Vagrant : la base du métier. | Fiche révision QCM
+02 - Git | Versionner son code, travailler en branches et écrire des commits lisibles.
+03 - Python | Les bases du langage et la programmation objet, pour automatiser.
+04 - Réseau | Adresses IP, ports, équipements, attaques, et les labs GNS3, SSH, Nginx, OpenVPN.
+05 - Backend | Comment une application web répond aux requêtes : API, routes, frameworks.
+06 - Bases de données | SQL et NoSQL : modéliser, interroger et administrer les données.
+07 - Docker | Virtualisation et conteneurs : images, Dockerfile, volumes, réseaux, Compose.
+08 - Kubernetes | Orchestrer des conteneurs sur un cluster : pods, services, stockage, Helm.
+09 - Gestion de projet & Agile | Agile, tickets Jira et leur lien avec GitLab.
+10 - CI-CD | Pipelines d'intégration et de déploiement continus : Jenkins, GitLab CI, qualité, sécurité, tests de charge.
+11 - AWS | Le cloud AWS : compute, réseau, stockage, CDN, bases de données, supervision, et le projet Hackatweet.
