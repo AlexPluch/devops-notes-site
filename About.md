@@ -8,7 +8,7 @@ updated: 2026-12-21
 Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source reste le coffre Obsidian (`~/Documents/Obsidian Vault/Formation La Capsule DevOps`) ; le site ne fait que le lire.
 
 ## État (2026-12-21)
-- Projet créé avec `nouveau-projet.sh`, Git local (pas de dépôt distant), **rien de commité**.
+- Projet créé avec `nouveau-projet.sh`, Git local (pas de dépôt distant). Premier commit `7f62d6a` le 2026-12-21 (253 fichiers, dont le code de Quartz).
 - Quartz **v5.5.0** copié depuis le tag officiel (sans son `.git`, `docs/`, `content/`, `.github/`), `npm i` fait, `npx quartz create --template obsidian --strategy new`.
 - `quartz.config.yaml` : titre « Formation DevOps », `locale: fr-FR`, `analytics: null`, plugin Excalidraw désactivé (introuvable sur npm, aucune note Excalidraw), dates = frontmatter puis fichier (pas Git : `content/` n'est pas versionné), pied de page sans liens Discord/GitHub.
 - `sync.py` (simulation par défaut, `--apply`, `--detail`). Dernière copie le 2026-12-21 : **71 notes, 19 images**, 0 bloquée, 24 exclues, 2 images bloquées.
