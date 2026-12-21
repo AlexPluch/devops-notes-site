@@ -6,7 +6,7 @@ configuration:
   enablePopovers: true
   analytics: null
   locale: fr-FR
-  baseUrl: localhost:8080
+  baseUrl: alexpluch.github.io/devops-notes-site
   ignorePatterns:
     - private
     - templates

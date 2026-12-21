@@ -5,6 +5,7 @@ Site Quartz v5 de mes notes Obsidian de formation DevOps. Suivi : `About.md`.
 ## Commandes
 - `python3 sync.py` : simulation de la copie coffre → `content/` (`--detail` pour les alertes)
 - `python3 sync.py --apply` : copie réelle (ne supprime rien)
+- `bash deploy.sh` : simulation de publication (synchro, build, scan) ; `--apply` pousse sur `gh-pages`
 - `npx quartz build --serve` : aperçu local sur http://localhost:8080 (ou `.claude/launch.json`, nom `quartz`)
 
 ## Règles

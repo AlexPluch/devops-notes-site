@@ -28,6 +28,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
   - Polices **auto-hébergées** (`fonts.fontOrigin: selfHosted`, `cdnCaching: false`) : téléchargées au build, servies depuis `static/fonts/`, aucun appel à Google pendant la visite (vérifié : 0 lien googleapis).
   - `quartz/styles/custom.scss` : tableaux compacts (en-tête teinté, lignes alternées), explorateur allégé, titres h2 soulignés, code en ligne sur fond discret, Mermaid centré, encadré Properties masqué sur l'accueil ; mobile : titre du site sans coupure dans le mot, tableau d'accueil réduit à n°, module et synthèse.
   - Vérifié en clair, en sombre et en mobile 375 px (pas de débordement horizontal).
+- **Hébergement préparé (2026-12-21)** : `deploy.sh` (simulation par défaut) = `sync.py --apply` (arrêt si une note est bloquée) → `npx quartz build` → scan final de `public/` (valeurs perso, ID AWS, clés, jetons ; arrêt au moindre résultat) → avec `--apply`, push forcé de `public/` + `.nojekyll` sur la branche `gh-pages`. Simulation du jour : 931 fichiers, 21 Mo, aucune alerte. `baseUrl: alexpluch.github.io/devops-notes-site`. README propre au projet (celui de Quartz → `README.quartz.md`). Historique Git vérifié : aucune valeur personnelle.
 - Pied de page : liens retirés (`links: {}`), Quartz affiche déjà « Créé avec Quartz ».
 - Premier aperçu OK (`npx quartz build --serve`, http://localhost:8080) : callouts, tags, explorateur, Mermaid (avec zoom) et les 30 images contrôlées se chargent.
 - 38 liens morts (94 avant l'accueil), attendus : journaux, flashcards et quiz exclus, quelques `[[ :digit: ]]` de Bash. Un vrai : `[[Le cycle DevOps]]` alors que le fichier du coffre s'appelle `Le cycle DevoOps.md` (faute de frappe).
@@ -54,4 +55,7 @@ Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duol
 - Ordre des cours = **chronologique**, l'ordre du programme ; rejeté : l'ordre alphabétique (« Docker Compose » avant « Docker »).
 - Galerie = **une seule page** avec sommaire à droite (81 schémas, rendu fluide) ; rejeté : une galerie par module (pages plus courtes, mais on perd la vue d'ensemble).
 - Style « doc technique » ; rejetés : « Terminal » (sombre, titres en mono : plus geek mais moins reposant à lire longtemps) et garder le thème Obsidian violet.
+- **GitHub Pages public** sur AlexPluch (2026-12-21, choix d'Alexandre) : vitrine de la formation, même méthode que `lorcana-site`. Rejetés : AWS S3 + CloudFront (plus de pièces à gérer et à nettoyer), rester en local (pas consultable ailleurs). Le compte gratuit ne publie Pages que depuis un dépôt public.
+- Nom « Alexandre Pluchot » **gardé** sur les captures GitLab (choix d'Alexandre : c'est sa vitrine).
+- `gh-pages` = artefact poussé en force à chaque publication (pas d'historique) ; `main` = le code, sans les notes.
 - Analytics désactivé (Plausible par défaut) : rien n'est envoyé à un tiers.

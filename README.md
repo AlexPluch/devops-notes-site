@@ -1,17 +1,20 @@
-# Quartz v5
+# Formation DevOps : mes notes en site
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+Site statique de mes notes de la formation **DevOps de La Capsule** : concepts, synthèses et schémas, module par module (Linux, Git, Python, réseau, backend, bases de données, Docker, Kubernetes, CI/CD, AWS).
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+**Site : https://alexpluch.github.io/devops-notes-site/**
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+## Comment il est fait
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
+- Les notes sont écrites dans Obsidian. Elles ne sont **pas** dans ce dépôt : `sync.py` en copie une sélection dans `content/` (ignoré par Git).
+- `sync.py` filtre (cours et synthèses seulement), masque les données personnelles (IP, ID de compte AWS), bloque toute note où il reste un secret, puis génère l'accueil, les pages de module et la galerie des schémas.
+- [Quartz v5](https://quartz.jzhao.xyz) transforme le Markdown Obsidian (liens `[[...]]`, callouts, Mermaid) en site.
+- `deploy.sh` enchaîne synchro, build et un scan final du site généré, puis pousse `public/` sur la branche `gh-pages`. Simulation par défaut, `--apply` pour publier.
 
-## Sponsors
+```bash
+python3 sync.py            # simulation de la copie
+npx quartz build --serve   # aperçu sur http://localhost:8080
+bash deploy.sh             # simulation de la publication
+```
 
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+Le README d'origine de Quartz est dans `README.quartz.md`. Licence de Quartz : `LICENSE.txt` (MIT).
