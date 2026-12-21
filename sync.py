@@ -19,8 +19,9 @@ Règles :
   - Les images intégrées (![[x.png]]) des notes copiées sont copiées aussi, sauf celles de
     images-bloquees.txt (une image ne peut pas être masquée : IP écrite dans un schéma…).
   - Pages générées : content/index.md (accueil, alias « La Capsule ») et un index.md par
-    module (résumé « En une phrase » de sa synthèse, puis par où commencer). Descriptions
-    de l'accueil : modules.txt.
+    module (résumé « En une phrase » de sa synthèse, puis par où commencer), et
+    « Galerie des schémas.md » (blocs Mermaid et images des notes, hors captures d'écran).
+    Descriptions de l'accueil : modules.txt.
   - Rien n'est supprimé dans content/ : les fichiers en trop sont seulement signalés.
 """
 import argparse
@@ -211,7 +212,65 @@ def synthese(notes, imposee=None):
     return ordre
 
 
-def generer_pages(publies_rel, textes_rel):
+TITRE_MD = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+IMAGE_EMBED = re.compile(r"!\[\[([^\]|#]+\.(?:png|svg|jpe?g|gif|webp))(?:\|[^\]]*)?\]\]", re.I)
+
+
+def schemas_de(texte, images_ok):
+    """Liste ordonnée des schémas d'une note : (titre de section, bloc ou embed).
+    Un bloc ```mermaid est repris tel quel ; les autres blocs de code sont sautés."""
+    trouves, section, bloc, dans_code = [], None, None, False
+    for ligne in FRONTMATTER.sub("", texte).splitlines():
+        if bloc is not None:
+            bloc.append(ligne)
+            if ligne.strip().startswith("```"):
+                trouves.append((section, "\n".join(bloc)))
+                bloc = None
+            continue
+        if ligne.strip().startswith("```"):
+            if ligne.strip() == "```mermaid":
+                bloc = [ligne.strip()]
+            else:
+                dans_code = not dans_code
+            continue
+        if dans_code:
+            continue
+        m = TITRE_MD.match(ligne)
+        if m:
+            section = re.sub(r"[*_`]", "", m.group(2)).strip()
+            continue
+        for img in IMAGE_EMBED.findall(ligne):
+            nom = Path(img.strip()).name
+            if "capture" not in nom.lower() and nom in images_ok:
+                trouves.append((section, f"![[{nom}]]"))
+    return trouves
+
+
+def page_galerie(par_module, textes_rel, images_ok):
+    corps = ["---", "title: Galerie des schémas", "aliases: [Schémas]", "---", "",
+             "Tous les schémas des notes, module par module : diagrammes Mermaid et illustrations. "
+             "Chaque titre renvoie à la section de la note d'où vient le schéma.", ""]
+    vus, total = set(), 0
+    for module, notes in sorted(par_module.items()):
+        num, _, nom = module.partition(" - ")
+        section_module = []
+        for n in sorted(notes, key=lambda n: (n.parts[1] != "Récap", n.stem)):
+            for section, contenu in schemas_de(textes_rel[n], images_ok):
+                if contenu in vus:
+                    continue
+                vus.add(contenu)
+                titre_note = titre_de(textes_rel[n], n.stem)
+                cible = n.with_suffix("").as_posix() + (f"#{section}" if section else "")
+                section_module += [f"### {section or titre_note}", "",
+                                   f"*Source : [[{cible}|{titre_note}]]*", "", contenu, ""]
+                total += 1
+        if section_module:
+            corps += [f"## {num} · {nom}", ""] + section_module
+    corps.insert(6, f"*{total} schémas.*\n")
+    return "\n".join(corps)
+
+
+def generer_pages(publies_rel, textes_rel, images_ok):
     """Renvoie {chemin relatif: texte} pour l'accueil et les index de module."""
     descriptions, imposees = {}, {}
     if MODULES.exists():
@@ -254,6 +313,7 @@ def generer_pages(publies_rel, textes_rel):
                 corps.append("")
         pages[Path(module) / "index.md"] = "\n".join(corps)
 
+    pages[Path("Galerie des schémas.md")] = page_galerie(par_module, textes_rel, images_ok)
     total = len(publies_rel)
     pages[Path("index.md")] = "\n".join([
         "---",
@@ -268,6 +328,8 @@ def generer_pages(publies_rel, textes_rel):
         "> Chaque module commence par une **synthèse** (l'essentiel en une page), puis les **cours** "
         "détaillés. Les liens entre notes, le **graphe** et la **recherche** (Ctrl+K) relient les "
         "idées d'un module à l'autre.",
+        "",
+        "Tous les schémas sont aussi réunis dans la [[Galerie des schémas]].",
         "",
         "## Le parcours",
         "",
@@ -322,7 +384,8 @@ def main():
                 images[nom] = medias[nom]
 
     rel = lambda p: p.relative_to(SOURCE)
-    pages = generer_pages([rel(n) for n in publies], {rel(n): textes[n] for n in publies})
+    pages = generer_pages([rel(n) for n in publies], {rel(n): textes[n] for n in publies},
+                          set(images))
     print(f"Source : {SOURCE}")
     print(f"Destination : {DEST}")
     print(f"Valeurs personnelles chargées : {len(sensibles)} ({SENSIBLES})")
@@ -350,7 +413,7 @@ def main():
     for nom in sorted(images_refusees):
         print(f"  {nom}")
 
-    print(f"\n== Pages générées : {len(pages)} (accueil + {len(pages) - 1} modules)")
+    print(f"\n== Pages générées : {len(pages)} (accueil, galerie, {len(pages) - 2} modules)")
 
     print(f"\n== Exclues : {len(exclus)}")
     par_raison = {}

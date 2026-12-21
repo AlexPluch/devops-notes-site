@@ -22,6 +22,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
   - Synthèse principale : 3e colonne de `modules.txt` si présente (01 → `Fiche révision QCM`), sinon la note `Récap/_*` au nom le plus court.
   - Cours triés par ordre chronologique : `date:` du frontmatter, sinon date de création du fichier dans le coffre (`stat %W`) ; 13 cours n'ont pas de frontmatter.
   - Vérifié dans le navigateur : les 22 liens du tableau répondent 200, `[[La Capsule]]` → `/`.
+- **Galerie des schémas (2026-12-21)**, `content/Galerie des schémas.md`, générée par `sync.py` : 81 schémas (65 Mermaid + 16 images), une section par module, un titre par schéma (titre de la section d'origine) et un lien « Source » vers `note#section`. Captures d'écran écartées, images bloquées écartées, doublons affichés une fois. Lien depuis l'accueil, alias `Schémas`. Vérifié : 65 diagrammes rendus sans erreur, 16 images chargées, 81 liens source en 200.
 - Pied de page : liens retirés (`links: {}`), Quartz affiche déjà « Créé avec Quartz ».
 - Premier aperçu OK (`npx quartz build --serve`, http://localhost:8080) : callouts, tags, explorateur, Mermaid (avec zoom) et les 30 images contrôlées se chargent.
 - 38 liens morts (94 avant l'accueil), attendus : journaux, flashcards et quiz exclus, quelques `[[ :digit: ]]` de Bash. Un vrai : `[[Le cycle DevOps]]` alors que le fichier du coffre s'appelle `Le cycle DevoOps.md` (faute de frappe).
@@ -30,8 +31,11 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 ## Prochaines étapes
 1. Corriger le `title:` de `AWS - Storage.md` dans le coffre (guillemets) ; régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
    Renommer `Le cycle DevoOps.md` en `Le cycle DevOps.md` dans le coffre (Obsidian met les liens à jour).
-2. Galerie des schémas ; style.
+2. Style.
 3. Hébergement éventuel (décision à prendre ; voir la remarque sur les captures).
+
+## Idée pour la suite (2026-12-21)
+Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
 
 ## Décisions
 - **Quartz** comme moteur (2026-12-21) : gère nativement wikilinks, callouts, Mermaid, rétroliens, graphe, recherche. Rejetés : MkDocs Material (plugins pour wikilinks/callouts, pas de graphe), script Python maison (tout le rendu à réécrire).
@@ -44,4 +48,5 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 - `content/` exclu par `.git/info/exclude` et **non** par `.gitignore` : Quartz ignore tout fichier listé dans `.gitignore` (`gitignore: true` dans `quartz/util/glob.ts`), le site sortait vide.
 - **Accueil et index générés** par `sync.py` (2026-12-21) et non écrits à la main : ils suivent les notes à chaque copie. Le texte éditable est dans `modules.txt`. Rejeté : remplir la note `La Capsule` du coffre (elle serait à tenir à jour à la main).
 - Ordre des cours = **chronologique**, l'ordre du programme ; rejeté : l'ordre alphabétique (« Docker Compose » avant « Docker »).
+- Galerie = **une seule page** avec sommaire à droite (81 schémas, rendu fluide) ; rejeté : une galerie par module (pages plus courtes, mais on perd la vue d'ensemble).
 - Analytics désactivé (Plausible par défaut) : rien n'est envoyé à un tiers.
