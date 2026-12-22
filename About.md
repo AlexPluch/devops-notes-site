@@ -45,6 +45,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
 
 ## Décisions
+- **Vidéos « Pour aller plus loin »** (2026-12-22) : `liens-videos.txt` (module | titre | URL), lu par `sync.py` (section en bas de chaque page de module, « Pour pratiquer » en bas de l'accueil) **et par devops-drill/extraire.py**. Seulement titres et liens YouTube : le contenu des vidéos (Stéphane Robert) reste privé dans le coffre (droits d'auteur). Premier lot : 17 liens sur 5 modules + 2 sur l'accueil. Un module inconnu dans le fichier est signalé par `sync.py`.
 - **Quartz** comme moteur (2026-12-21) : gère nativement wikilinks, callouts, Mermaid, rétroliens, graphe, recherche. Rejetés : MkDocs Material (plugins pour wikilinks/callouts, pas de graphe), script Python maison (tout le rendu à réécrire).
 - **Quartz v5** et non v4 : v5.5.0 est la version courante au 2026-12-21 (config en YAML, plugins npm `@quartz-community/*`).
 - **Copie filtrée** et non `symlink` vers le coffre : un lien publierait tout, journaux et données personnelles compris. `content/` est dans `.gitignore` (généré).

@@ -1,0 +1,22 @@
+# Vidéos pour aller plus loin, par module. Lu par sync.py (site) et par devops-drill/extraire.py (app).
+# Seulement le titre et le lien : le contenu des vidéos reste privé (droits d'auteur).
+# Format : nom exact du dossier du module (ou « accueil ») | titre de la vidéo | URL
+accueil | Stéphane Robert · Bienvenue à bord : comprendre et maîtriser le DevOps | https://www.youtube.com/watch?v=lFFTsQvrFT8
+accueil | Stéphane Robert · Comment apprendre en pratiquant avec DSOXLab ? | https://www.youtube.com/watch?v=WzZN8PkbbIc
+01 - Terminal & scripting | Stéphane Robert · Cartographier Linux : noyau, distribution et répertoires clés | https://www.youtube.com/watch?v=M-cN8bz_88M
+01 - Terminal & scripting | Stéphane Robert · Choisir une distribution Linux serveur | https://www.youtube.com/watch?v=ly9PJLKOUb4
+01 - Terminal & scripting | Stéphane Robert · Pourquoi votre disque reste plein après un effacement ? | https://www.youtube.com/watch?v=eLU8bZ3iCZs
+01 - Terminal & scripting | Stéphane Robert · Comment chercher un fichier par nom avec find ? | https://www.youtube.com/watch?v=Cyba2EIy1cU
+01 - Terminal & scripting | Stéphane Robert · Commande find : rechercher par nom, taille et date | https://www.youtube.com/watch?v=sZGp0fXcizY
+01 - Terminal & scripting | Stéphane Robert · Ansible, c'est quoi ? Concepts, commandes ad hoc et premiers playbooks | https://www.youtube.com/watch?v=9t5PMqjSUbI
+07 - Docker | Stéphane Robert · Comment réduire la taille d'une image Docker ? | https://www.youtube.com/watch?v=7nRG3LXKCUE
+07 - Docker | Stéphane Robert · Hier ça marchait, aujourd'hui tout casse ! (tag latest et digest) | https://www.youtube.com/watch?v=WYXJP28vG08
+07 - Docker | Stéphane Robert · Votre image Docker est-elle prête pour la production ? | https://www.youtube.com/watch?v=fCtkhZFlvjo
+08 - Kubernetes | Stéphane Robert · Votre application Kubernetes est-elle prête pour la production ? | https://www.youtube.com/watch?v=rrbOspPgARM
+10 - CI-CD | Stéphane Robert · C'est quoi une forge logicielle ? Du code source à la production | https://www.youtube.com/watch?v=0OKgHheMCGY
+10 - CI-CD | Stéphane Robert · C'est quoi une attaque de la chaîne d'approvisionnement logicielle ? | https://www.youtube.com/watch?v=0SOg0o9M7HQ
+10 - CI-CD | Stéphane Robert · Votre image Docker est-elle prête pour la production ? | https://www.youtube.com/watch?v=fCtkhZFlvjo
+10 - CI-CD | Stéphane Robert · Vos serveurs sont-ils encore conformes à vos règles de sécurité ? | https://www.youtube.com/watch?v=8mEIkYFA2Ms
+11 - AWS | Stéphane Robert · C'est quoi l'Infrastructure as Code ? | https://www.youtube.com/watch?v=EjCYIFEkeM0
+11 - AWS | Stéphane Robert · Ansible ou Terraform : lequel choisir ? | https://www.youtube.com/watch?v=OysIfxoE1lE
+11 - AWS | Stéphane Robert · Terraform : vos secrets sont en clair dans le state | https://www.youtube.com/watch?v=VWjhY0YDC1Y

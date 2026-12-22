@@ -46,6 +46,7 @@ DOSSIERS_PUBLIES = {"Cours", "Récap"}
 DOSSIERS_EXCLUS = {"00 - Infos & liens"}
 NOTES_EXCLUES = [re.compile(r"^Journal des exercices", re.I)]
 MODULES = Path(__file__).resolve().parent / "modules.txt"
+LIENS_VIDEOS = Path(__file__).resolve().parent / "liens-videos.txt"
 PHRASE = re.compile(r"^> \[!abstract\] En une phrase\s*\n((?:>.*\n?)+)", re.M)
 FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
 
@@ -270,6 +271,27 @@ def page_galerie(par_module, textes_rel, images_ok):
     return "\n".join(corps)
 
 
+def charger_liens_videos(chemin=LIENS_VIDEOS):
+    """{module ou « accueil »: [(titre, url)]} depuis liens-videos.txt (titres et liens seulement)."""
+    liens = {}
+    if chemin.exists():
+        for l in chemin.read_text(encoding="utf-8").splitlines():
+            if l.count("|") == 2 and not l.lstrip().startswith("#"):
+                module, titre, url = (c.strip() for c in l.split("|"))
+                if url.startswith("https://"):
+                    liens.setdefault(module, []).append((titre, url))
+    return liens
+
+
+def section_videos(titre, videos):
+    """Section Markdown « titre » listant des vidéos externes (lien seul)."""
+    if not videos:
+        return []
+    # [ et ] dans un titre casseraient le lien Markdown
+    propre = lambda t: t.replace("[", "(").replace("]", ")")
+    return [f"## {titre}\n", *(f"- [{propre(t)}]({u})" for t, u in videos), ""]
+
+
 def generer_pages(publies_rel, textes_rel, images_ok):
     """Renvoie {chemin relatif: texte} pour l'accueil et les index de module."""
     descriptions, imposees = {}, {}
@@ -280,6 +302,7 @@ def generer_pages(publies_rel, textes_rel, images_ok):
                 descriptions[champs[0]] = champs[1]
                 if len(champs) > 2 and champs[2]:
                     imposees[champs[0]] = champs[2]
+    videos = charger_liens_videos()
     par_module = {}
     for n in publies_rel:
         par_module.setdefault(n.parts[0], []).append(n)
@@ -311,6 +334,7 @@ def generer_pages(publies_rel, textes_rel, images_ok):
                 corps.append(f"## {titre}\n")
                 corps += [f"- {lien(n, titre_de(textes_rel[n], n.stem))}" for n in groupe]
                 corps.append("")
+        corps += section_videos("Pour aller plus loin", videos.get(module))
         pages[Path(module) / "index.md"] = "\n".join(corps)
 
     pages[Path("Galerie des schémas.md")] = page_galerie(par_module, textes_rel, images_ok)
@@ -337,9 +361,14 @@ def generer_pages(publies_rel, textes_rel, images_ok):
         "|---|---|---|---|---|",
         *lignes,
         "",
+        "",
+        *section_videos("Pour pratiquer", videos.get("accueil")),
         f"*{total} notes au total. Générée par `sync.py` depuis le coffre Obsidian.*",
         "",
     ])
+    inconnus = set(videos) - set(par_module) - {"accueil"}
+    if inconnus:
+        print(f"  ⚠ liens-videos.txt : module(s) inconnu(s), liens ignorés : {', '.join(sorted(inconnus))}")
     return pages
 
 
