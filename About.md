@@ -7,6 +7,11 @@ updated: 2026-12-21
 
 Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source reste le coffre Obsidian (`~/Documents/Obsidian Vault/Formation La Capsule DevOps`) ; le site ne fait que le lire.
 
+## État (2026-12-22)
+- Site republié le 2026-12-22 avec les **vidéos « Pour aller plus loin »** (`liens-videos.txt`, 17 liens sur 5 modules) et « Pour pratiquer » sur l'accueil ; vérifié en ligne (page 07 · Docker : 3 liens, accueil : 2).
+- `deploy.sh` supprime désormais son dossier temporaire (commit `ed2f023`) ; à confirmer à la prochaine publication (« Publié (dossier temporaire supprimé). »).
+- Tout est commité et poussé (`master` = `origin/master`).
+
 ## État (2026-12-21)
 - **En ligne depuis le 2026-12-21 : https://alexpluch.github.io/devops-notes-site/** (dépôt public `AlexPluch/devops-notes-site`, branche `master` = code sans les notes, `gh-pages` = site généré, Pages activé automatiquement au premier push de `gh-pages`, HTTPS forcé). Vérifié en ligne : pages clés en 200, polices auto-hébergées, Mermaid rendu, 16 images de la galerie chargées, aucune valeur personnelle dans `static/contentIndex.json`.
 - Mettre à jour le site : `bash deploy.sh` (simulation), puis `bash deploy.sh --apply`.
@@ -39,6 +44,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 ## Prochaines étapes
 1. Corriger le `title:` de `AWS - Storage.md` dans le coffre (guillemets) ; régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
    Renommer `Le cycle DevoOps.md` en `Le cycle DevOps.md` dans le coffre (Obsidian met les liens à jour).
+3. Quand d'autres chaînes YouTube DevOps seront triées (relevé des abonnements avec Claude in Chrome, à reconnecter d'abord) : ajouter leurs vidéos dans `liens-videos.txt`, puis `deploy.sh` et `deploy.sh --apply` ici **et** dans devops-drill.
 2. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
 
 ## Idée pour la suite (2026-12-21)
