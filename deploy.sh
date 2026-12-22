@@ -77,6 +77,9 @@ fi
 
 echo "== 4. Publication sur gh-pages"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/devops-notes-pages.XXXXXX")"
+# Supprimé à la sortie, même en cas d'erreur ; garde-fou : seulement un dossier créé par ce mktemp
+nettoyer() { [[ "$TMP" == */devops-notes-pages.?????? && -d "$TMP" ]] && rm -rf -- "$TMP"; }
+trap nettoyer EXIT
 cp -a public/. "$TMP/"
 touch "$TMP/.nojekyll"   # sinon Jekyll ignore les fichiers en _ (_recap-docker…)
 git -C "$TMP" init -q -b gh-pages
@@ -84,5 +87,5 @@ git -C "$TMP" add -A
 git -C "$TMP" -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" \
   commit -q -m "site: build du $(date '+%Y-%m-%d %H:%M') depuis $(git rev-parse --short HEAD)"
 git -C "$TMP" push -q --force "$DEPOT" gh-pages
-echo "Publié. Dossier temporaire laissé en place : $TMP"
+echo "Publié (dossier temporaire supprimé)."
 echo "Site : https://alexpluch.github.io/devops-notes-site/ (1 à 2 minutes de délai)"
