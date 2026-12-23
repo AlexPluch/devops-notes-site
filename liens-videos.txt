@@ -20,3 +20,25 @@ accueil | Stéphane Robert · Comment apprendre en pratiquant avec DSOXLab ? | h
 11 - AWS | Stéphane Robert · C'est quoi l'Infrastructure as Code ? | https://www.youtube.com/watch?v=EjCYIFEkeM0
 11 - AWS | Stéphane Robert · Ansible ou Terraform : lequel choisir ? | https://www.youtube.com/watch?v=OysIfxoE1lE
 11 - AWS | Stéphane Robert · Terraform : vos secrets sont en clair dans le state | https://www.youtube.com/watch?v=VWjhY0YDC1Y
+# Sélection du 2026-12-23 (recherche YouTube, chaînes francophones)
+01 - Terminal & scripting | IT-Connect · Introduction aux scripts Bash sur Linux | https://www.youtube.com/watch?v=gBCGeLjYBgQ
+01 - Terminal & scripting | cocadmin · Bash : des scripts solides | https://www.youtube.com/watch?v=K5sxW4PR_b4
+02 - Git | Bande de Codeurs · Comprendre Git en 5 minutes | https://www.youtube.com/watch?v=gGKZLfPYORs
+02 - Git | codeur-pro · Git merge vs Git rebase | https://www.youtube.com/watch?v=E0xhJLJxgaY
+02 - Git | Delicious Insights · Le rebase, le couper/coller de l'historique | https://www.youtube.com/watch?v=5iPU51gJcCY
+03 - Python | Docstring · Apprendre Python de A à Z (7 h, à suivre par chapitres) | https://www.youtube.com/watch?v=LamjAFnybo0
+03 - Python | Docstring · La programmation orientée objet | https://www.youtube.com/watch?v=h6jciR8K43E
+04 - Réseau | Cookie connecté · Comprendre les modèles OSI et TCP/IP | https://www.youtube.com/watch?v=26jazyc7VNk
+04 - Réseau | IT-Connect · Débuter avec le calcul des masques de sous-réseaux | https://www.youtube.com/watch?v=qJIXgl0EjtI
+04 - Réseau | cocadmin · Le minimum de réseau à savoir pour un dev | https://www.youtube.com/watch?v=mdxKBz5QUTo
+05 - Backend | Kodaps · C'est quoi une API REST ? | https://www.youtube.com/watch?v=SC4sEiBje1Q
+05 - Backend | tonygo_ · Tout sur les méthodes HTTP en 12 minutes | https://www.youtube.com/watch?v=B-3TGySiSLo
+06 - Bases de données | Dataseito · Apprendre SQL pour débutant | https://www.youtube.com/watch?v=eL80VI4QGTg
+06 - Bases de données | Grafikart · SQL : clés étrangères et jointures | https://www.youtube.com/watch?v=0vJoRP6_5tI
+06 - Bases de données | Kodaps · SQL vs NoSQL et les principes ACID | https://www.youtube.com/watch?v=Cq0yyYid-5Y
+08 - Kubernetes | Cookie connecté · Kubernetes : l'essentiel en 7 minutes | https://www.youtube.com/watch?v=NChhdOZV4sY
+09 - Gestion de projet & Agile | Scrum Life · Scrum : cours de 8 minutes | https://www.youtube.com/watch?v=Hxj47ie_Flw
+09 - Gestion de projet & Agile | Scrum Life · Kanban, Scrum : lequel choisir ? | https://www.youtube.com/watch?v=6RVSM5faiPc
+10 - CI-CD | Cookie connecté · CI/CD : comprendre l'essentiel en 8 minutes | https://www.youtube.com/watch?v=ws1qGuFMYlc
+10 - CI-CD | chillotech · GitLab CI/CD expliqué simplement (2 h 40, à suivre par chapitres) | https://www.youtube.com/watch?v=mxucWhlawCo
+11 - AWS | cocadmin · Formation complète réseau AWS (VPC, 3 h) | https://www.youtube.com/watch?v=bweJ3TZ5ynI

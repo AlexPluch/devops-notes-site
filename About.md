@@ -8,6 +8,11 @@ updated: 2026-12-23
 Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source reste le coffre Obsidian (`~/Documents/Obsidian Vault/Formation La Capsule DevOps`) ; le site ne fait que le lire.
 
 ## État (2026-12-23)
+- **Schémas Hackatweet 1 et 3 régénérés sans IP** (« IP fixe », `http://IP-de-la-prod:3000`) dans `la-capsule-devops/output/hackatweet-schemas/` et dans le coffre ; retirés de `images-bloquees.txt`. Originaux dans `~/projets/archives/devops-notes-site/2026-12-23/` (`schemas/` et `coffre/`).
+- **21 vidéos francophones ajoutées** dans `liens-videos.txt` : les 11 modules en ont maintenant. Choisies sur leur fiche (sujet, chapitres, date, langue, audience), pas visionnées. Écartées : traductions automatiques, contenus promotionnels, tutoriels propres à un outil hors programme.
+- Build en simulation : 933 fichiers, 21 images, scan sans alerte. Publié le 2026-12-23. devops-drill lit aussi `liens-videos.txt` : à régénérer.
+- Abonnements YouTube non relevés : Claude in Chrome non connecté, navigateur intégré sans session Google.
+- **Mermaid est déjà hébergé avec le site** (vérifié en ligne) : le plugin utilise Pele, servi depuis `static/plugins/`, le CDN ne sert qu'en secours. Tiers restants : KaTeX (jsDelivr) sur chaque page, alors qu'aucune note n'a de formule ; d3 et pixi (jsDelivr) dans le script du graphe.
 - Coffre corrigé : `title:` de `AWS - Storage.md` mis entre guillemets, `Le cycle DevoOps.md` renommé en `Le cycle DevOps.md` (le lien depuis `Matériel informatique` fonctionne). Originaux et ancienne copie de `content/` dans `~/projets/archives/devops-notes-site/2026-12-23/`.
 - Copie locale et build à jour (931 fichiers, scan sans alerte, 37 liens morts). **Publié le 2026-12-23** et vérifié en ligne (pages corrigées, lien, polices en 200) ; la page « Le cycle DevOps » a changé d'adresse (ancienne en 404). Suppression du dossier temporaire par `deploy.sh` confirmée.
 - **Build en échec deux fois** : `Failed to emit from plugin Fonts: fetch failed` (polices téléchargées au build). Réussi avec `NODE_OPTIONS="--network-family-autoselection-attempt-timeout=5000"`. Cause probable : délai de connexion de Node trop court pendant le build, sur une machine sans IPv6.
@@ -48,9 +53,9 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
-1. Régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
-2. Quand d'autres chaînes YouTube DevOps seront triées (relevé des abonnements avec Claude in Chrome, à reconnecter d'abord) : ajouter leurs vidéos dans `liens-videos.txt`, puis `deploy.sh` et `deploy.sh --apply` ici **et** dans devops-drill.
-3. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
+1. Régénérer devops-drill (nouvelles vidéos du 2026-12-23).
+2. Relever les abonnements YouTube (connexion à Google ou à Claude in Chrome nécessaire) et compléter `liens-videos.txt`, ici **et** dans devops-drill.
+3. Désactiver le plugin `latex` dans `quartz.config.yaml` (KaTeX inutilisé, chargé depuis jsDelivr sur chaque page).
 
 ## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
