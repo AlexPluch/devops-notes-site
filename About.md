@@ -9,7 +9,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 
 ## État (2026-12-23)
 - Coffre corrigé : `title:` de `AWS - Storage.md` mis entre guillemets, `Le cycle DevoOps.md` renommé en `Le cycle DevOps.md` (le lien depuis `Matériel informatique` fonctionne). Originaux et ancienne copie de `content/` dans `~/projets/archives/devops-notes-site/2026-12-23/`.
-- Copie locale et build à jour (931 fichiers, scan sans alerte, 37 liens morts). **Pas encore publié** ; l'adresse de la page « Le cycle DevOps » changera en ligne (ancienne adresse en 404).
+- Copie locale et build à jour (931 fichiers, scan sans alerte, 37 liens morts). **Publié le 2026-12-23** et vérifié en ligne (pages corrigées, lien, polices en 200) ; la page « Le cycle DevOps » a changé d'adresse (ancienne en 404). Suppression du dossier temporaire par `deploy.sh` confirmée.
 - **Build en échec deux fois** : `Failed to emit from plugin Fonts: fetch failed` (polices téléchargées au build). Réussi avec `NODE_OPTIONS="--network-family-autoselection-attempt-timeout=5000"`. Cause probable : délai de connexion de Node trop court pendant le build, sur une machine sans IPv6.
 - `deploy.sh` corrigé : il s'arrête si le build échoue (avant, l'erreur était ignorée et un site incomplet aurait pu être publié) et porte le délai de connexion à 5 s. Testé en simulation : échec provoqué → code 1, build réel → 931 fichiers.
 
@@ -48,10 +48,9 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
-1. Publier (`bash deploy.sh --apply`) les corrections du 2026-12-23.
-2. Régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
-3. Quand d'autres chaînes YouTube DevOps seront triées (relevé des abonnements avec Claude in Chrome, à reconnecter d'abord) : ajouter leurs vidéos dans `liens-videos.txt`, puis `deploy.sh` et `deploy.sh --apply` ici **et** dans devops-drill.
-4. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
+1. Régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
+2. Quand d'autres chaînes YouTube DevOps seront triées (relevé des abonnements avec Claude in Chrome, à reconnecter d'abord) : ajouter leurs vidéos dans `liens-videos.txt`, puis `deploy.sh` et `deploy.sh --apply` ici **et** dans devops-drill.
+3. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
 
 ## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
