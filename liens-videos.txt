@@ -42,3 +42,17 @@ accueil | Stéphane Robert · Comment apprendre en pratiquant avec DSOXLab ? | h
 10 - CI-CD | Cookie connecté · CI/CD : comprendre l'essentiel en 8 minutes | https://www.youtube.com/watch?v=ws1qGuFMYlc
 10 - CI-CD | chillotech · GitLab CI/CD expliqué simplement (2 h 40, à suivre par chapitres) | https://www.youtube.com/watch?v=mxucWhlawCo
 11 - AWS | cocadmin · Formation complète réseau AWS (VPC, 3 h) | https://www.youtube.com/watch?v=bweJ3TZ5ynI
+# Sélection du 2026-12-23 (chaînes suivies par Alexandre)
+04 - Réseau | Hafnium · Le protocole SSH pour débutants | https://www.youtube.com/watch?v=SQVigDEc-Dk
+04 - Réseau | Hafnium · Wireshark pour débutants | https://www.youtube.com/watch?v=uEa1HLQRsfQ
+04 - Réseau | Cookie connecté · VLAN : comprendre l'essentiel en 5 minutes | https://www.youtube.com/watch?v=Eh9INNkMM4I
+04 - Réseau | cocadmin · Proxy, load balancer ou API gateway : ne plus confondre | https://www.youtube.com/watch?v=h4z6ly0Kd7s
+07 - Docker | cocadmin · La vraie différence entre une machine virtuelle et un conteneur | https://www.youtube.com/watch?v=aN4PCILrbBg
+08 - Kubernetes | khgcode · Kubernetes 01 : historique et architecture | https://www.youtube.com/watch?v=ogFn4s36XHc
+08 - Kubernetes | khgcode · Kubernetes 04 : les pods | https://www.youtube.com/watch?v=QiuV-49frh8
+08 - Kubernetes | khgcode · Kubernetes 10 : les services | https://www.youtube.com/watch?v=Te9Xit1m2IU
+10 - CI-CD | Cookie connecté · DevSecOps : comprendre l'essentiel en 8 minutes | https://www.youtube.com/watch?v=pnkeQ_olSz0
+10 - CI-CD | devops REX · La pratique DevSecOps chez Orange (retour d'expérience) | https://www.youtube.com/watch?v=1sx_ldbsbv4
+11 - AWS | Cookie connecté · Stockage bloc, fichier et objet en 7 minutes | https://www.youtube.com/watch?v=EykkhLzV6fc
+11 - AWS | Cookie connecté · Observabilité : comprendre l'essentiel en 6 minutes | https://www.youtube.com/watch?v=gB4C0L3u3cA
+11 - AWS | cocadmin · La vraie raison du crash d'AWS | https://www.youtube.com/watch?v=565fkoevF0Y
