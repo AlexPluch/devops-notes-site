@@ -8,7 +8,7 @@
 # Étapes :
 #   1. python3 sync.py --apply : copie filtrée et masquée du coffre vers content/
 #      (s'arrête si une note est bloquée)
-#   2. npx quartz build : génère public/
+#   2. npx quartz build : génère public/ (s'arrête si le build échoue)
 #   3. scan final de public/ : valeurs de ~/.config/devops-notes-site/sensibles.txt,
 #      ID de compte AWS, clés et jetons. Un seul résultat arrête tout.
 #   4. (--apply) dépôt git jetable dans le scratch, commit de public/ + .nojekyll,
@@ -37,7 +37,15 @@ if ! echo "$SORTIE" | grep -q '^== Bloquées (motif sensible) : 0$'; then
 fi
 
 echo "== 2. Build"
-npx quartz build 2>&1 | grep -E 'Parsed|Emitted|ERROR' || true
+# Quartz télécharge les polices pendant le build : délai de connexion porté à 5 s par tentative
+# (sans IPv6, le délai par défaut de Node peut expirer : « Fonts: fetch failed »).
+if ! BUILD="$(NODE_OPTIONS="${NODE_OPTIONS:-} --network-family-autoselection-attempt-timeout=5000" \
+    npx quartz build 2>&1)"; then
+  tail -n 20 <<< "$BUILD" >&2
+  echo "ARRÊT : le build a échoué, public/ est incomplet, rien n'est publié." >&2
+  exit 1
+fi
+grep -E 'Parsed|Emitted' <<< "$BUILD" || true
 [[ -f public/index.html ]] || { echo "ARRÊT : public/index.html absent, build raté." >&2; exit 1; }
 
 echo "== 3. Scan final de public/"

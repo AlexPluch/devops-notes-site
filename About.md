@@ -1,11 +1,17 @@
 ---
 status: active
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # devops-notes-site
 
 Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source reste le coffre Obsidian (`~/Documents/Obsidian Vault/Formation La Capsule DevOps`) ; le site ne fait que le lire.
+
+## État (2026-12-23)
+- Coffre corrigé : `title:` de `AWS - Storage.md` mis entre guillemets, `Le cycle DevoOps.md` renommé en `Le cycle DevOps.md` (le lien depuis `Matériel informatique` fonctionne). Originaux et ancienne copie de `content/` dans `~/projets/archives/devops-notes-site/2026-12-23/`.
+- Copie locale et build à jour (931 fichiers, scan sans alerte, 37 liens morts). **Pas encore publié** ; l'adresse de la page « Le cycle DevOps » changera en ligne (ancienne adresse en 404).
+- **Build en échec deux fois** : `Failed to emit from plugin Fonts: fetch failed` (polices téléchargées au build). Réussi avec `NODE_OPTIONS="--network-family-autoselection-attempt-timeout=5000"`. Cause probable : délai de connexion de Node trop court pendant le build, sur une machine sans IPv6.
+- `deploy.sh` corrigé : il s'arrête si le build échoue (avant, l'erreur était ignorée et un site incomplet aurait pu être publié) et porte le délai de connexion à 5 s. Testé en simulation : échec provoqué → code 1, build réel → 931 fichiers.
 
 ## État (2026-12-22)
 - Site republié le 2026-12-22 avec les **vidéos « Pour aller plus loin »** (`liens-videos.txt`, 17 liens sur 5 modules) et « Pour pratiquer » sur l'accueil ; vérifié en ligne (page 07 · Docker : 3 liens, accueil : 2).
@@ -42,15 +48,16 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
-1. Corriger le `title:` de `AWS - Storage.md` dans le coffre (guillemets) ; régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
-   Renommer `Le cycle DevoOps.md` en `Le cycle DevOps.md` dans le coffre (Obsidian met les liens à jour).
+1. Publier (`bash deploy.sh --apply`) les corrections du 2026-12-23.
+2. Régénérer les schémas Hackatweet 1 et 3 sans IP (`la-capsule-devops/output/hackatweet-schemas/schemas.py`) puis les retirer de `images-bloquees.txt`.
 3. Quand d'autres chaînes YouTube DevOps seront triées (relevé des abonnements avec Claude in Chrome, à reconnecter d'abord) : ajouter leurs vidéos dans `liens-videos.txt`, puis `deploy.sh` et `deploy.sh --apply` ici **et** dans devops-drill.
-2. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
+4. Mermaid est chargé depuis `cdnjs.cloudflare.com` à chaque visite (plugin obsidian-flavored-markdown) : l'auto-héberger si on veut un site sans aucun tiers.
 
-## Idée pour la suite (2026-12-21)
+## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
 
 ## Décisions
+- **`deploy.sh` s'arrête si `quartz build` échoue** (2026-12-23) : vérifier `public/index.html` ne suffit pas, ce fichier est écrit avant l'étape des polices. Délai réglé par `NODE_OPTIONS` dans le script seulement ; pas de modification du code de Quartz (écrasée à la prochaine mise à jour).
 - **`deploy.sh` supprime son dossier temporaire** (2026-12-22) : `trap nettoyer EXIT`, avec un garde-fou qui ne supprime qu'un dossier `*/devops-notes-pages.??????` (même correction que devops-drill). Auparavant le dossier restait dans `/tmp`.
 - **Vidéos « Pour aller plus loin »** (2026-12-22) : `liens-videos.txt` (module | titre | URL), lu par `sync.py` (section en bas de chaque page de module, « Pour pratiquer » en bas de l'accueil) **et par devops-drill/extraire.py**. Seulement titres et liens YouTube : le contenu des vidéos (Stéphane Robert) reste privé dans le coffre (droits d'auteur). Premier lot : 17 liens sur 5 modules + 2 sur l'accueil. Un module inconnu dans le fichier est signalé par `sync.py`.
 - **Quartz** comme moteur (2026-12-21) : gère nativement wikilinks, callouts, Mermaid, rétroliens, graphe, recherche. Rejetés : MkDocs Material (plugins pour wikilinks/callouts, pas de graphe), script Python maison (tout le rendu à réécrire).
