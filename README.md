@@ -13,7 +13,7 @@ Site statique de mes notes de la formation **DevOps de La Capsule** : concepts, 
 
 ```bash
 python3 sync.py            # simulation de la copie
-npx quartz build --serve   # aperçu sur http://localhost:8080
+NODE_OPTIONS=--network-family-autoselection-attempt-timeout=5000 npx quartz build --serve   # aperçu sur http://localhost:8080
 bash deploy.sh             # simulation de la publication
 ```
 

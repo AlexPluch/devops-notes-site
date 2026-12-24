@@ -54,12 +54,13 @@ Site statique qui met en forme mes notes de la formation DevOps (La Capsule) : c
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
-- Aucune tâche ouverte. Au besoin : l'aperçu `npx quartz build --serve` plante (`EMFILE`, limite inotify de 128 instances par utilisateur, cause probable) ; la publication n'est pas touchée.
+- Aucune tâche ouverte.
 
 ## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
 
 ## Décisions
+- **Aperçu local réparé** (2026-12-24) : même délai de connexion de 5 s que `deploy.sh` (`NODE_OPTIONS`) dans `.claude/launch.json`, pour le téléchargement des polices. Le plantage `EMFILE` venait de la limite inotify du poste, passée à 1024 (voir `poste-thinkpad/About.md`).
 - **Plugin `latex` désactivé** (2026-12-23) : il chargeait KaTeX depuis jsDelivr sur chaque page alors qu'aucune note n'a de formule. À remettre sur `enabled: true` si une note en contient un jour.
 - **`deploy.sh` s'arrête si `quartz build` échoue** (2026-12-23) : vérifier `public/index.html` ne suffit pas, ce fichier est écrit avant l'étape des polices. Délai réglé par `NODE_OPTIONS` dans le script seulement ; pas de modification du code de Quartz (écrasée à la prochaine mise à jour).
 - **`deploy.sh` supprime son dossier temporaire** (2026-12-22) : `trap nettoyer EXIT`, avec un garde-fou qui ne supprime qu'un dossier `*/devops-notes-pages.??????` (même correction que devops-drill). Auparavant le dossier restait dans `/tmp`.

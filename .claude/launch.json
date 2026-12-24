@@ -4,7 +4,7 @@
     {
       "name": "quartz",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "cd /home/alexandre/projets/devops-notes-site && npx quartz build --serve"],
+      "runtimeArgs": ["-c", "cd /home/alexandre/projets/devops-notes-site && NODE_OPTIONS=--network-family-autoselection-attempt-timeout=5000 npx quartz build --serve"],
       "port": 8080
     }
   ]

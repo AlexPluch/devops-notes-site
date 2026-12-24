@@ -6,7 +6,7 @@ Site Quartz v5 de mes notes de formation DevOps. Suivi : `About.md`.
 - `python3 sync.py` : simulation de la copie des notes → `content/` (`--detail` pour les alertes)
 - `python3 sync.py --apply` : copie réelle (ne supprime rien)
 - `bash deploy.sh` : simulation de publication (synchro, build, scan) ; `--apply` pousse sur `gh-pages`
-- `npx quartz build --serve` : aperçu local sur http://localhost:8080 (ou `.claude/launch.json`, nom `quartz`)
+- `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=5000 npx quartz build --serve` : aperçu local sur http://localhost:8080 (ou `.claude/launch.json`, nom `quartz`) ; sans ce délai, le téléchargement des polices peut échouer
 
 ## Règles
 - La source est `../la-capsule-devops/files/notes/` (dépôt privé), plus Obsidian. Ne jamais modifier les notes depuis `content/`.
