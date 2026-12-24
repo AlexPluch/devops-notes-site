@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sync.py : copie les notes publiables du coffre Obsidian vers content/ (Quartz).
+"""sync.py : copie les notes publiables de la-capsule-devops/files/notes vers content/ (Quartz).
 
 Usage :
   python3 sync.py            simulation (par défaut) : liste ce qui serait copié, exclu, bloqué
@@ -9,7 +9,7 @@ Usage :
 Règles :
   - Publiés : les dossiers Cours/ et Récap/ de chaque module « NN - Nom ».
   - Exclus : « 00 - Infos & liens », les Quizz/, les journaux d'exercices.
-  - Masqués dans la copie (la note Obsidian n'est jamais modifiée) : les valeurs personnelles
+  - Masqués dans la copie (la note d'origine n'est jamais modifiée) : les valeurs personnelles
     de ~/.config/devops-notes-site/sensibles.txt (→ x.x.x.x ou <masqué>) et les ID de
     compte AWS (→ <compte-aws>).
   - Bloqués : les notes où il reste un motif sensible après masquage (clé, jeton, mot de
@@ -36,7 +36,7 @@ from pathlib import Path
 
 SOURCE = Path(os.environ.get(
     "NOTES_SOURCE",
-    Path.home() / "Documents/Obsidian Vault/Formation La Capsule DevOps"))
+    Path(__file__).resolve().parent.parent / "la-capsule-devops/files/notes"))
 DEST = Path(__file__).resolve().parent / "content"
 SENSIBLES = Path.home() / ".config/devops-notes-site/sensibles.txt"
 EXEMPLES = Path(__file__).resolve().parent / "exemples-autorises.txt"
@@ -186,8 +186,8 @@ def titre_de(texte, defaut):
 
 def date_de(texte, source):
     """Clé de tri chronologique : date: du frontmatter, sinon date de création du fichier
-    dans le coffre (stat %W : Python 3.12 n'expose pas st_birthtime sous Linux)."""
-    m = re.search(r"^date:\s*\"?(\d{4}-\d{2}-\d{2})", texte[:2000], re.M)
+    d'origine (stat %W : Python 3.12 n'expose pas st_birthtime sous Linux)."""
+    m = re.search(r"^date:\s*\"?(\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2})?)", texte[:2000], re.M)
     if m:
         return m.group(1)
     try:
@@ -363,7 +363,7 @@ def generer_pages(publies_rel, textes_rel, images_ok):
         "",
         "",
         *section_videos("Pour pratiquer", videos.get("accueil")),
-        f"*{total} notes au total. Générée par `sync.py` depuis le coffre Obsidian.*",
+        f"*{total} notes au total. Générée par `sync.py` depuis les notes de formation.*",
         "",
     ])
     inconnus = set(videos) - set(par_module) - {"accueil"}

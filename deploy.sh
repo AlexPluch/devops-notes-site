@@ -6,7 +6,7 @@
 #   bash deploy.sh --apply    idem, puis pousse public/ sur la branche gh-pages (force)
 #
 # Étapes :
-#   1. python3 sync.py --apply : copie filtrée et masquée du coffre vers content/
+#   1. python3 sync.py --apply : copie filtrée et masquée des notes (la-capsule-devops/files/notes) vers content/
 #      (s'arrête si une note est bloquée)
 #   2. npx quartz build : génère public/ (s'arrête si le build échoue)
 #   3. scan final de public/ : valeurs de ~/.config/devops-notes-site/sensibles.txt,
@@ -28,7 +28,7 @@ for a in "$@"; do
 done
 cd "$ICI"
 
-echo "== 1. Synchro du coffre"
+echo "== 1. Synchro des notes"
 SORTIE="$(python3 -I sync.py --apply)"
 echo "$SORTIE" | grep -E '^== |^Copié'
 if ! echo "$SORTIE" | grep -q '^== Bloquées (motif sensible) : 0$'; then

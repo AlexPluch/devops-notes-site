@@ -5,7 +5,7 @@ updated: 2026-12-23
 
 # devops-notes-site
 
-Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source reste le coffre Obsidian (`~/Documents/Obsidian Vault/Formation La Capsule DevOps`) ; le site ne fait que le lire.
+Site statique qui met en forme mes notes de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source est `~/projets/la-capsule-devops/files/notes` depuis le 2026-12-24 (avant : le coffre Obsidian ; « coffre » plus bas désigne maintenant ce dossier) ; le site ne fait que le lire.
 
 ## État (2026-12-23)
 - **Schémas Hackatweet 1 et 3 régénérés sans IP** (« IP fixe », `http://IP-de-la-prod:3000`) dans `la-capsule-devops/output/hackatweet-schemas/` et dans le coffre ; retirés de `images-bloquees.txt`. Originaux dans `~/projets/archives/devops-notes-site/2026-12-23/` (`schemas/` et `coffre/`).
@@ -39,7 +39,7 @@ Site statique qui met en forme mes notes Obsidian de la formation DevOps (La Cap
   - `content/index.md` : titre « Formation DevOps », alias `La Capsule` (les 56 liens `[[La Capsule]]` mènent à l'accueil ; la note du coffre est vide), tableau du parcours (n°, module, description de `modules.txt`, lien « Synthèse », nombre de notes).
   - `content/<module>/index.md` : « En une phrase » repris de la synthèse (sinon la description de `modules.txt`), puis synthèses, cours, autres fiches ; Quartz ajoute la liste des sous-dossiers.
   - Synthèse principale : 3e colonne de `modules.txt` si présente (01 → `Fiche révision QCM`), sinon la note `Récap/_*` au nom le plus court.
-  - Cours triés par ordre chronologique : `date:` du frontmatter, sinon date de création du fichier dans le coffre (`stat %W`) ; 13 cours n'ont pas de frontmatter.
+  - Cours triés par ordre chronologique : `date:` du frontmatter, sinon date de création du fichier (`stat %W`). Les 13 cours sans date ont reçu une ligne `date:` avec l'heure le 2026-12-24, car une copie ou un clone perd la date de création.
   - Vérifié dans le navigateur : les 22 liens du tableau répondent 200, `[[La Capsule]]` → `/`.
 - **Galerie des schémas (2026-12-21)**, `content/Galerie des schémas.md`, générée par `sync.py` : 81 schémas (65 Mermaid + 16 images), une section par module, un titre par schéma (titre de la section d'origine) et un lien « Source » vers `note#section`. Captures d'écran écartées, images bloquées écartées, doublons affichés une fois. Lien depuis l'accueil, alias `Schémas`. Vérifié : 65 diagrammes rendus sans erreur, 16 images chargées, 81 liens source en 200.
 - **Style « doc technique » (2026-12-21, choix d'Alexandre)** :
