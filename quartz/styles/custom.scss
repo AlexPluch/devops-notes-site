@@ -3,11 +3,6 @@
 // Style « doc technique » (2026-12-21) : couleurs et polices dans quartz.config.yaml,
 // ici seulement les corrections de lisibilité.
 
-// Accueil : l'encadré Properties n'affiche que l'alias « La Capsule », inutile au lecteur
-body[data-slug="index"] .note-properties {
-  display: none;
-}
-
 // Tableaux : plus compacts (Quartz met 2rem de hauteur de ligne), en-tête teinté, lignes alternées
 .table-container > table {
   margin: 1rem 0;
@@ -95,6 +90,246 @@ article .mermaid {
     th:nth-child(5),
     td:nth-child(5) {
       display: none;
+    }
+  }
+}
+
+// ---- Lisibilité et accessibilité (2026-12-25) ----
+
+// 100vw compte la barre de défilement : la page dépassait de 15 px sur ordinateur
+html {
+  width: 100%;
+}
+
+// Contraste : titres des encadrés foncés en thème clair (minimum 4,5:1 sur leur fond teinté)
+:root:not([saved-theme="dark"]) .callout {
+  &[data-callout] {
+    --color: #1d4ed8;
+  }
+  &[data-callout="abstract"] {
+    --color: #0369a1;
+  }
+  &[data-callout="info"],
+  &[data-callout="todo"] {
+    --color: #0e7490;
+  }
+  &[data-callout="tip"] {
+    --color: #0f766e;
+  }
+  &[data-callout="success"] {
+    --color: #047857;
+  }
+  &[data-callout="question"] {
+    --color: #854d0e;
+  }
+  &[data-callout="warning"] {
+    --color: #9a3412;
+  }
+  &[data-callout="failure"],
+  &[data-callout="danger"],
+  &[data-callout="bug"] {
+    --color: #b91c1c;
+  }
+  &[data-callout="example"] {
+    --color: #6d28d9;
+  }
+}
+
+:root[saved-theme="dark"] .callout {
+  &[data-callout="failure"],
+  &[data-callout="danger"],
+  &[data-callout="bug"] {
+    --color: #f87171;
+  }
+  &[data-callout="example"] {
+    --color: #c4b5fd;
+  }
+}
+
+footer,
+footer a {
+  opacity: 1 !important;
+}
+
+// Lien vers une note volontairement non publiée : texte simple, pas un lien mort
+.non-publiee {
+  border-bottom: 1px dotted var(--gray);
+  cursor: help;
+}
+
+// Sommaire : la section en cours ressort (Quartz ne les distinguait presque pas)
+ul.toc-content.overflow > li > a {
+  opacity: 1;
+  color: var(--gray);
+  font-weight: 400;
+
+  &.in-view {
+    opacity: 1;
+  }
+}
+
+// Quartz marque « in-view » toutes les sections déjà atteintes : seule la dernière est la bonne
+ul.toc-content.overflow > li:not(:has(~ li > a.in-view)) > a.in-view {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.sommaire-mobile {
+  display: none;
+}
+
+@media all and not ($desktop) {
+  .sommaire-mobile {
+    display: block;
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 5px;
+
+    & > summary {
+      padding: 0.7rem 1rem;
+      color: var(--dark);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    & > ul {
+      list-style: none;
+      margin: 0;
+      padding: 0 1rem 0.7rem;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    li > a {
+      display: block;
+      padding: 0.35rem 0;
+      background: none;
+      font-weight: 400;
+    }
+
+    .niveau-1 {
+      padding-left: 1rem;
+    }
+  }
+}
+
+// Aperçus au survol et recherche : sommaire inutile
+.popover .sommaire-mobile,
+.search .sommaire-mobile {
+  display: none;
+}
+
+// Clavier : contour de focus net, aux couleurs du site
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+main:focus,
+article:focus {
+  outline: none;
+}
+
+.lien-evitement {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  border-radius: 5px;
+  background: var(--secondary);
+  color: var(--light);
+  transform: translateY(-200%);
+
+  &:focus {
+    color: var(--light);
+    transform: none;
+  }
+}
+
+// Page 404 : centrée, avec la liste des modules
+body[data-slug="404"] article {
+  max-width: 40rem;
+  margin: 10vh auto;
+  padding: 0 1.25rem;
+}
+
+.modules-404 li > a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+@media #{$mobile} {
+  // l'en-tête collant (84 px) cachait le titre visé par un lien
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  // titre sur une ligne : c'est la recherche qui cède la place
+  .page-title,
+  .page-title a {
+    font-size: 1.05rem;
+    text-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .sidebar.left > .flex-component {
+    flex: 1 1 0 !important;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .sidebar.left .spacer {
+    flex: 0 0 0.5rem !important;
+  }
+
+  // zones tactiles plus confortables
+  .darkmode,
+  .readermode {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+
+  body[data-slug="index"] .table-container td a {
+    display: inline-block;
+    padding: 0.35rem 0.1rem;
+  }
+}
+
+// Réglage système « réduire les animations »
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+// Téléphone : la recherche se réduit à sa loupe (le mot reste lu par les lecteurs d'écran)
+@media (max-width: 480px) {
+  .search {
+    min-width: 2.25rem;
+    flex-grow: 0;
+  }
+
+  .search > .search-button {
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: 0;
+
+    & > p {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 }

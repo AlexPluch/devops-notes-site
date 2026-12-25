@@ -22,17 +22,17 @@ configuration:
       lightMode:
         light: "#fafbfc"
         lightgray: "#e5e7eb"
-        gray: "#9ca3af"
+        gray: "#6b7280"
         darkgray: "#374151"
         dark: "#111827"
-        secondary: "#2563eb"
-        tertiary: "#0891b2"
+        secondary: "#1d4ed8"
+        tertiary: "#0e7490"
         highlight: rgba(37, 99, 235, 0.08)
         textHighlight: "#fde04788"
       darkMode:
         light: "#0f172a"
         lightgray: "#1e293b"
-        gray: "#64748b"
+        gray: "#94a3b8"
         darkgray: "#cbd5e1"
         dark: "#f1f5f9"
         secondary: "#60a5fa"
@@ -59,8 +59,8 @@ plugins:
     enabled: true
     options:
       theme:
-        light: github-light
-        dark: github-dark
+        light: github-light-high-contrast
+        dark: github-dark-default
       keepBackground: false
     order: 20
   - source: "@quartz-community/obsidian-flavored-markdown"
@@ -176,6 +176,7 @@ plugins:
     layout:
       position: right
       priority: 50
+      condition: not-index
   - source: "@quartz-community/article-title"
     enabled: true
     layout:
@@ -187,10 +188,10 @@ plugins:
       position: beforeBody
       priority: 20
   - source: "@quartz-community/tag-list"
-    enabled: false
+    enabled: true
     layout:
-      position: beforeBody
-      priority: 30
+      position: afterBody
+      priority: 5
   - source: "@quartz-community/page-title"
     enabled: true
     layout:
@@ -210,6 +211,9 @@ plugins:
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
+    options:
+      rootName: Accueil
+      showCurrentPage: false
     layout:
       position: beforeBody
       priority: 5
@@ -252,7 +256,7 @@ plugins:
         - tags
         - aliases
       excludedProperties: []
-      hidePropertiesView: false
+      hidePropertiesView: true
     order: 5
     layout:
       position: beforeBody

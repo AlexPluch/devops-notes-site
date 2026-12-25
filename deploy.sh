@@ -7,7 +7,7 @@
 #
 # Étapes :
 #   1. python3 sync.py --apply : copie filtrée et masquée des notes (la-capsule-devops/files/notes) vers content/
-#      (s'arrête si une note est bloquée)
+#      (s'arrête si une note est bloquée ou contient une image externe)
 #   2. npx quartz build : génère public/ (s'arrête si le build échoue)
 #   3. scan final de public/ : valeurs de ~/.config/devops-notes-site/sensibles.txt,
 #      ID de compte AWS, clés et jetons. Un seul résultat arrête tout.
@@ -33,6 +33,11 @@ SORTIE="$(python3 -I sync.py --apply)"
 echo "$SORTIE" | grep -E '^== |^Copié'
 if ! echo "$SORTIE" | grep -q '^== Bloquées (motif sensible) : 0$'; then
   echo "ARRÊT : des notes sont bloquées (python3 sync.py --detail pour voir)." >&2
+  exit 1
+fi
+
+if ! echo "$SORTIE" | grep -q '^== Images externes .* : 0$'; then
+  echo "ARRÊT : des images viennent d'un autre site (python3 sync.py pour la liste)." >&2
   exit 1
 fi
 

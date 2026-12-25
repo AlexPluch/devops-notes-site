@@ -22,6 +22,10 @@ Règles :
     module (résumé « En une phrase » de sa synthèse, puis par où commencer), et
     « Galerie des schémas.md » (blocs Mermaid et images des notes, hors captures d'écran).
     Descriptions de l'accueil : modules.txt.
+  - Mis en forme dans la copie : le titre « # » en double de celui affiché par Quartz est
+    retiré, et une image sans texte alternatif reçoit le titre de sa section.
+  - Images externes (![](https://…)) : signalées, car elles échappent aux contrôles et
+    transmettent l'adresse IP du lecteur à un tiers.
   - Rien n'est supprimé dans content/ : les fichiers en trop sont seulement signalés.
 """
 import argparse
@@ -69,6 +73,8 @@ IP_ANODINES = {"8.8.8.8", "8.8.4.4", "1.1.1.1", "9.9.9.9"}
 # Valeurs d'exemple de la documentation AWS : jamais de vrais comptes
 EXEMPLES_DOC = {"111111111111", "222222222222", "123456789012", "1111-2222-3333"}
 EMBED = re.compile(r"!\[\[([^\]|#]+)")
+IMAGE_EXTERNE = re.compile(r"!\[[^\]]*\]\(\s*<?https?://|<img[^>]+src=[\"']https?://", re.I)
+MOTS_PAR_MINUTE = 200  # même vitesse de lecture que Quartz
 EXT_MEDIA = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf"}
 
 
@@ -125,6 +131,64 @@ def reparer_frontmatter(texte):
     entete = TITRE_A_CITER.sub(lambda m: f'{m.group(1)}: "{m.group(2).replace(chr(34), chr(92) + chr(34))}"',
                                texte[:fin])
     return entete + texte[fin:]
+
+
+def mots(titre):
+    return set(re.findall(r"\w+", titre.lower()))
+
+
+def fixer_titre(texte):
+    """Quartz affiche déjà title: en titre principal : retire le premier « # » de la note s'il le
+    répète, et passe les autres « # » en « ## » (un seul titre principal par page). Un titre plus
+    complet que title: le remplace (« Awk » → « Awk — traitement de texte par colonnes »)."""
+    m = FRONTMATTER.match(texte)
+    entete, corps = (m.group(0), texte[m.end():]) if m else ("", texte)
+    titre = titre_de(entete, "")
+    lignes, premier, dans_code = [], None, False
+    for ligne in corps.splitlines(keepends=True):
+        if ligne.lstrip().startswith("```"):
+            dans_code = not dans_code
+        if not dans_code and ligne.startswith("# "):
+            if premier is None and not any(re.match(r"#{2,6} ", l) for l in lignes):
+                premier = ligne[2:].strip()
+                continue
+            ligne = "#" + ligne
+        lignes.append(ligne)
+    corps = "".join(lignes)
+    if premier and (not titre or mots(titre) < mots(premier)):
+        ligne_titre = 'title: "' + premier.replace('"', '\\"') + '"\n'
+        if titre:
+            entete = re.sub(r"^title:.*\n", lambda _: ligne_titre, entete, count=1, flags=re.M)
+        elif entete:
+            entete = "---\n" + ligne_titre + entete[4:]
+        else:
+            entete = f"---\n{ligne_titre}---\n"
+    return entete + corps
+
+
+def decrire_images(texte):
+    """Donne aux images intégrées sans texte alternatif le titre de leur section."""
+    section, dans_code, lignes = titre_de(texte, ""), False, []
+    for ligne in texte.splitlines(keepends=True):
+        if ligne.lstrip().startswith("```"):
+            dans_code = not dans_code
+        elif not dans_code:
+            if m := TITRE_MD.match(ligne):
+                section = re.sub(r"[*_`|\[\]]", "", m.group(2)).strip() or section
+            elif section:
+                ligne = IMAGE_NUE.sub(lambda m: f"![[{m.group(1)}|Schéma : {section}]]", ligne)
+        lignes.append(ligne)
+    return "".join(lignes)
+
+
+def minutes_de_lecture(texte):
+    # signes seuls (puces, barres de tableau) comptés pour moitié : durée proche de celle de Quartz
+    nb = sum(2 if re.search(r"\w", m) else 1 for m in FRONTMATTER.sub("", texte).split()) // 2
+    return max(1, -(-nb // MOTS_PAR_MINUTE))
+
+
+def duree(minutes):
+    return f"≈\u00a0{minutes}\u00a0min" if minutes < 60 else f"≈\u00a0{minutes // 60} h {minutes % 60:02d}"
 
 
 def masquer(texte):
@@ -215,6 +279,9 @@ def synthese(notes, imposee=None):
 
 TITRE_MD = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 IMAGE_EMBED = re.compile(r"!\[\[([^\]|#]+\.(?:png|svg|jpe?g|gif|webp))(?:\|[^\]]*)?\]\]", re.I)
+IMAGE_NUE = re.compile(r"!\[\[([^\]|#]+\.(?:png|svg|jpe?g|gif|webp))\]\]", re.I)
+# hors de la galerie : captures d'écran et illustrations des supports de cours
+HORS_GALERIE = re.compile(r"capture|^cours-", re.I)
 
 
 def schemas_de(texte, images_ok):
@@ -240,15 +307,16 @@ def schemas_de(texte, images_ok):
         if m:
             section = re.sub(r"[*_`]", "", m.group(2)).strip()
             continue
-        for img in IMAGE_EMBED.findall(ligne):
-            nom = Path(img.strip()).name
-            if "capture" not in nom.lower() and nom in images_ok:
-                trouves.append((section, f"![[{nom}]]"))
+        for m in IMAGE_EMBED.finditer(ligne):
+            nom = Path(m.group(1).strip()).name
+            if not HORS_GALERIE.search(nom) and nom in images_ok:
+                trouves.append((section, nom))
     return trouves
 
 
 def page_galerie(par_module, textes_rel, images_ok):
-    corps = ["---", "title: Galerie des schémas", "aliases: [Schémas]", "---", "",
+    corps = ["---", "title: Galerie des schémas", "aliases: [Schémas]",
+             "description: Tous les schémas des notes de formation DevOps, module par module.", "---", "",
              "Tous les schémas des notes, module par module : diagrammes Mermaid et illustrations. "
              "Chaque titre renvoie à la section de la note d'où vient le schéma.", ""]
     vus, total = set(), 0
@@ -257,17 +325,19 @@ def page_galerie(par_module, textes_rel, images_ok):
         section_module = []
         for n in sorted(notes, key=lambda n: (n.parts[1] != "Récap", n.stem)):
             for section, contenu in schemas_de(textes_rel[n], images_ok):
-                if contenu in vus:
+                if contenu in vus:  # bloc Mermaid ou nom d'image
                     continue
                 vus.add(contenu)
                 titre_note = titre_de(textes_rel[n], n.stem)
+                if not contenu.startswith("```"):
+                    contenu = f"![[{contenu}|Schéma : {re.sub(r'[|\[\]]', '', section or titre_note)}]]"
                 cible = n.with_suffix("").as_posix() + (f"#{section}" if section else "")
                 section_module += [f"### {section or titre_note}", "",
                                    f"*Source : [[{cible}|{titre_note}]]*", "", contenu, ""]
                 total += 1
         if section_module:
             corps += [f"## {num} · {nom}", ""] + section_module
-    corps.insert(6, f"*{total} schémas.*\n")
+    corps.insert(7, f"*{total} schémas.*\n")
     return "\n".join(corps)
 
 
@@ -317,12 +387,15 @@ def generer_pages(publies_rel, textes_rel, images_ok):
         cours = sorted((n for n in notes if n.parts[1] == "Cours"), key=chrono)
         autres = sorted((n for n in notes if n.parts[1] == "Récap" and n not in syntheses), key=chrono)
         # dans un tableau, le | d'un wikilink s'échappe en \| (comme dans Obsidian)
-        debut = lien(syntheses[0], "Synthèse").replace("|", "\\|") if syntheses else "–"
+        debut = (lien(syntheses[0], "Synthèse").replace("|", "\\|") +
+                 f" · {duree(minutes_de_lecture(textes_rel[syntheses[0]]))}" if syntheses else "–")
         module_lien = lien(Path(module) / "index", nom).replace("|", "\\|")
         lignes.append(f"| {num} | {module_lien} | "
                       f"{descriptions.get(module, '')} | {debut} | {len(notes)} |")
 
-        corps = [f"---\ntitle: \"{num} · {nom}\"\n---\n"]
+        resume = descriptions.get(module, "").replace('"', "'")
+        corps = [f'---\ntitle: "{num} · {nom}"\n' +
+                 (f'description: "{resume}"\n' if resume else "") + "---\n"]
         phrase = next((m.group(1) for s in syntheses if (m := PHRASE.search(textes_rel[s]))), None)
         if phrase:
             corps.append(f"> [!abstract] En une phrase\n{phrase.rstrip()}\n")
@@ -332,7 +405,8 @@ def generer_pages(publies_rel, textes_rel, images_ok):
                               ("Les cours", cours), ("Autres fiches et projets", autres)):
             if groupe:
                 corps.append(f"## {titre}\n")
-                corps += [f"- {lien(n, titre_de(textes_rel[n], n.stem))}" for n in groupe]
+                corps += [f"- {lien(n, titre_de(textes_rel[n], n.stem))}"
+                          f" · {duree(minutes_de_lecture(textes_rel[n]))}" for n in groupe]
                 corps.append("")
         corps += section_videos("Pour aller plus loin", videos.get(module))
         pages[Path(module) / "index.md"] = "\n".join(corps)
@@ -343,14 +417,16 @@ def generer_pages(publies_rel, textes_rel, images_ok):
         "---",
         "title: Formation DevOps",
         "aliases: [La Capsule]",
+        'description: "Notes de la formation DevOps de La Capsule, module par module : concepts, '
+        'synthèses et schémas."',
         "---",
         "",
         "Mes notes de la formation **DevOps de La Capsule** (6 mois, cours du soir), mises en forme : "
         "les concepts, les synthèses et les schémas, module par module.",
         "",
         "> [!tip] Comment lire ce site",
-        "> Chaque module commence par une **synthèse** (l'essentiel en une page), puis les **cours** "
-        "détaillés. Les liens entre notes, le **graphe** et la **recherche** (Ctrl+K) relient les "
+        "> Chaque module commence par une **synthèse** (sa durée de lecture est indiquée), puis "
+        "viennent les **cours** détaillés. Les liens entre notes, le **graphe** et la **recherche** (Ctrl+K) relient les "
         "idées d'un module à l'autre.",
         "",
         "Tous les schémas sont aussi réunis dans la [[Galerie des schémas]].",
@@ -363,7 +439,7 @@ def generer_pages(publies_rel, textes_rel, images_ok):
         "",
         "",
         *section_videos("Pour pratiquer", videos.get("accueil")),
-        f"*{total} notes au total. Générée par `sync.py` depuis les notes de formation.*",
+        f"*{total} notes au total.*",
         "",
     ])
     inconnus = set(videos) - set(par_module) - {"accueil"}
@@ -387,7 +463,7 @@ def main():
     medias = {p.name: p for p in SOURCE.rglob("*") if p.suffix.lower() in EXT_MEDIA}
 
     publies, exclus, bloques, alertes, images = [], [], [], {}, {}
-    textes, masques = {}, {}
+    textes, masques, externes = {}, {}, {}
     for note in sorted(SOURCE.rglob("*.md")):
         raison = classer(note)
         if raison:
@@ -400,7 +476,9 @@ def main():
             bloques.append((note, bloq))
             continue
         publies.append(note)
-        textes[note] = texte
+        textes[note] = decrire_images(fixer_titre(texte))
+        if n_ext := len(IMAGE_EXTERNE.findall(texte)):
+            externes[note] = n_ext
         if nb:
             masques[note] = nb
         if verif:
@@ -441,6 +519,10 @@ def main():
     print(f"\n== Images bloquées (images-bloquees.txt) : {len(images_refusees)}")
     for nom in sorted(images_refusees):
         print(f"  {nom}")
+
+    print(f"\n== Images externes (à rapatrier dans attachments/) : {sum(externes.values())}")
+    for n, nb in externes.items():
+        print(f"  {rel(n)} : {nb}")
 
     print(f"\n== Pages générées : {len(pages)} (accueil, galerie, {len(pages) - 2} modules)")
 

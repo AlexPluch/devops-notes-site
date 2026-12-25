@@ -14,6 +14,8 @@ Site Quartz v5 de mes notes de formation DevOps. Suivi : `About.md`.
 - Accueil et `index.md` de module : générés par `sync.py`, ne pas les éditer dans `content/` ; textes dans `modules.txt`.
 - Fichiers du filtrage : `exemples-autorises.txt` (mots de passe fictifs publiables), `images-bloquees.txt` (images avec des données perso), `~/.config/devops-notes-site/sensibles.txt` (valeurs masquées, hors dépôt).
 - `content/` est ignoré par `.git/info/exclude`, jamais par `.gitignore` (Quartz ne lirait plus rien).
+- Adaptations du site (script, sommaire mobile, polices, graphe) : `personnalisation.ts` et `quartz/styles/custom.scss`, jamais dans le cœur de Quartz.
+- Aucune image externe dans les notes publiées : `deploy.sh` s'arrête. Les ranger dans `attachments/` (préfixe `cours-` : hors galerie).
 - Config du site : `quartz.config.yaml` (ne pas toucher `quartz.config.default.yaml`, il vient de Quartz).
 
 ## Interdits

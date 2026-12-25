@@ -1,11 +1,19 @@
 ---
 status: active
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # devops-notes-site
 
 Site statique qui met en forme mes notes de la formation DevOps (La Capsule) : concepts, synthèses, schémas. La source est `~/projets/la-capsule-devops/files/notes` depuis le 2026-12-24 (avant : le coffre Obsidian ; « coffre » plus bas désigne maintenant ce dossier) ; le site ne fait que le lire.
+
+## État (2026-12-25)
+Site passé au crible (`/impeccable` : design 24/40, technique 12/20), puis corrigé et **publié le 2026-12-25**. Build : 1000 fichiers, 479 pages comme avant, scan sans alerte.
+- **Images** : les 53 images de cours chargées depuis `googleusercontent.com` (07 et 08) sont rapatriées dans `la-capsule-devops/files/notes/<module>/Cours/attachments/cours-*`, avec un texte alternatif. Couleur de texte fixée dans le schéma « Le cycle DevOps complet » (illisible en sombre).
+- **`sync.py`** : titre « # » en double retiré, durée de lecture à côté de chaque note (à 1 min près de celle de Quartz), description des pages générées, texte alternatif des images, images externes signalées (`deploy.sh` s'arrête s'il en reste).
+- **`personnalisation.ts`** (branché dans `quartz.ts`) : sommaire repliable sur mobile et tablette, liens vers les notes non publiées en texte simple (49), dossiers et menu utilisables au clavier, lien « Aller au contenu », modules sur la page 404, polices WOFF2, d3 et pixi servis depuis `quartz/static/vendor/`.
+- **Styles et configuration** : contrastes d'au moins 4,5:1 (mesurés sur 4 pages, en clair et/ou en sombre), encadré Properties masqué, tags en bas de page, section en cours visible dans le sommaire, « réduire les animations » respecté.
+- Non testé : lecteur d'écran, vrai téléphone, autre navigateur que celui de l'application.
 
 ## État (2026-12-23)
 - **Schémas Hackatweet 1 et 3 régénérés sans IP** (« IP fixe », `http://IP-de-la-prod:3000`) dans `la-capsule-devops/output/hackatweet-schemas/` et dans le coffre ; retirés de `images-bloquees.txt`. Originaux dans `~/projets/archives/devops-notes-site/2026-12-23/` (`schemas/` et `coffre/`).
@@ -54,12 +62,14 @@ Site statique qui met en forme mes notes de la formation DevOps (La Capsule) : c
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
-- Aucune tâche ouverte.
+- Fiches courtes par module (« 10 minutes avant l'examen ») : à rédiger. Les synthèses actuelles vont de 7 à 48 min.
 
 ## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
 
 ## Décisions
+- **`personnalisation.ts` plutôt que modifier Quartz ou ses plugins** (2026-12-25) : une mise à jour écraserait les changements. Si le plugin `graph` change de version de d3 ou pixi, le build affiche un avertissement : remplacer alors les fichiers de `quartz/static/vendor/` et les adresses dans `personnalisation.ts`.
+- **Images de cours nommées `cours-*`** (2026-12-25) : exclues de la galerie des schémas (surtout des pictogrammes).
 - **Aperçu local réparé** (2026-12-24) : même délai de connexion de 5 s que `deploy.sh` (`NODE_OPTIONS`) dans `.claude/launch.json`, pour le téléchargement des polices. Le plantage `EMFILE` venait de la limite inotify du poste, passée à 1024 (voir `poste-thinkpad/About.md`).
 - **Plugin `latex` désactivé** (2026-12-23) : il chargeait KaTeX depuis jsDelivr sur chaque page alors qu'aucune note n'a de formule. À remettre sur `enabled: true` si une note en contient un jour.
 - **`deploy.sh` s'arrête si `quartz build` échoue** (2026-12-23) : vérifier `public/index.html` ne suffit pas, ce fichier est écrit avant l'étape des polices. Délai réglé par `NODE_OPTIONS` dans le script seulement ; pas de modification du code de Quartz (écrasée à la prochaine mise à jour).
