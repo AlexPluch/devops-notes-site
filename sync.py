@@ -264,12 +264,17 @@ def date_de(texte, source):
     return datetime.fromtimestamp(naissance).strftime("%Y-%m-%dT%H:%M:%S")
 
 
+def est_fiche(note):
+    """« Récap/Fiche <module>.md » : révision courte, placée en tête de la page du module."""
+    return note.parts[1] == "Récap" and note.name.startswith("Fiche ")
+
+
 def synthese(notes, imposee=None):
     """Les synthèses d'un module, la principale d'abord : celle imposée par modules.txt,
     sinon les Récap/_*.md du nom le plus court au plus long (« _Recap Docker » avant
     « _Recap Docker Compose »), sinon les notes de Récap/."""
     recaps = [n for n in notes if n.parts[1] == "Récap"]
-    soulignees = [n for n in recaps if n.name.startswith("_")] or recaps
+    soulignees = [n for n in recaps if n.name.startswith("_")] or [n for n in recaps if not est_fiche(n)]
     ordre = sorted(soulignees, key=lambda n: (len(n.stem), n.stem))
     if imposee:
         choix = [n for n in recaps if n.stem == imposee]
@@ -385,7 +390,8 @@ def generer_pages(publies_rel, textes_rel, images_ok):
         # ordre chronologique (date: du frontmatter) : l'ordre où les cours ont été suivis
         chrono = lambda n: (date_de(textes_rel[n], SOURCE / n), n.stem)
         cours = sorted((n for n in notes if n.parts[1] == "Cours"), key=chrono)
-        autres = sorted((n for n in notes if n.parts[1] == "Récap" and n not in syntheses), key=chrono)
+        fiches = [n for n in notes if est_fiche(n) and n not in syntheses]
+        autres = sorted((n for n in notes if n.parts[1] == "Récap" and n not in syntheses + fiches), key=chrono)
         # dans un tableau, le | d'un wikilink s'échappe en \| (comme dans Obsidian)
         debut = (lien(syntheses[0], "Synthèse").replace("|", "\\|") +
                  f" · {duree(minutes_de_lecture(textes_rel[syntheses[0]]))}" if syntheses else "–")
@@ -401,7 +407,7 @@ def generer_pages(publies_rel, textes_rel, images_ok):
             corps.append(f"> [!abstract] En une phrase\n{phrase.rstrip()}\n")
         elif module in descriptions:
             corps.append(f"> [!abstract] En une phrase\n> {descriptions[module]}\n")
-        for titre, groupe in (("Commencer par la synthèse", syntheses),
+        for titre, groupe in (("Réviser en 10 minutes", fiches), ("Commencer par la synthèse", syntheses),
                               ("Les cours", cours), ("Autres fiches et projets", autres)):
             if groupe:
                 corps.append(f"## {titre}\n")

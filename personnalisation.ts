@@ -134,6 +134,11 @@ const SCRIPT = `
       poser(icone, "aria-expanded", String(contenu.classList.contains("open")))
       poser(icone, "aria-label", "Dossier " + ligne.textContent.trim())
     })
+    document.querySelectorAll(".callout.is-collapsible > .callout-title").forEach((titre) => {
+      poser(titre, "role", "button")
+      poser(titre, "tabindex", "0")
+      poser(titre, "aria-expanded", String(!titre.parentElement.classList.contains("is-collapsed")))
+    })
     const cache = Boolean(ouvert())
     document.querySelectorAll("#quartz-body > .center, #quartz-body > .right, #quartz-body > footer").forEach((el) => { if (el.inert !== cache) el.inert = cache })
   }
@@ -143,7 +148,7 @@ const SCRIPT = `
   addEventListener("resize", planifier)
 
   document.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target instanceof Element && e.target.matches(".folder-icon")) {
+    if ((e.key === "Enter" || e.key === " ") && e.target instanceof Element && e.target.matches(".folder-icon, .is-collapsible > .callout-title")) {
       e.preventDefault()
       e.target.click()
     }

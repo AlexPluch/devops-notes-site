@@ -62,12 +62,14 @@ Site passé au crible (`/impeccable` : design 24/40, technique 12/20), puis corr
 - Les captures GitLab montrent le nom « Alexandre Pluchot » : sans importance en local, à revoir avant toute publication en ligne.
 
 ## Prochaines étapes
-- Fiches courtes par module (« 10 minutes avant l'examen ») : à rédiger. Les synthèses actuelles vont de 7 à 48 min.
+- Fiche CI-CD (`Récap/Fiche CI-CD.md`, 9 min) : rédigée et publiée le 2026-12-25.
+- Fiches courtes des 10 autres modules, sur le même modèle (9 parties, 10 questions repliées), si le format convient.
 
 ## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
 
 ## Décisions
+- **Fiches courtes « Récap/Fiche <module>.md »** (2026-12-25) : `sync.py` les place en tête de la page du module, sous « Réviser en 10 minutes ». Elles ne reprennent que les notes, renvoient aux sections de la synthèse et finissent par des questions (encadrés `[!question]-`, titre « Question N : » car « N. » serait lu comme une liste).
 - **`personnalisation.ts` plutôt que modifier Quartz ou ses plugins** (2026-12-25) : une mise à jour écraserait les changements. Si le plugin `graph` change de version de d3 ou pixi, le build affiche un avertissement : remplacer alors les fichiers de `quartz/static/vendor/` et les adresses dans `personnalisation.ts`.
 - **Images de cours nommées `cours-*`** (2026-12-25) : exclues de la galerie des schémas (surtout des pictogrammes).
 - **Aperçu local réparé** (2026-12-24) : même délai de connexion de 5 s que `deploy.sh` (`NODE_OPTIONS`) dans `.claude/launch.json`, pour le téléchargement des polices. Le plantage `EMFILE` venait de la limite inotify du poste, passée à 1024 (voir `poste-thinkpad/About.md`).
