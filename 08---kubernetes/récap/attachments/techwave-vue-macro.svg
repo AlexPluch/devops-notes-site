@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-weight:800; font-size:24px; fill:#0f172a; }
+      .sub   { font-size:14px; fill:#475569; }
+      .big   { font-weight:800; font-size:18px; }
+      .role  { font-size:13px; fill:#475569; }
+      .flow  { font-size:12.5px; font-weight:700; fill:#334155; }
+      .pill  { font-weight:700; font-size:13px; fill:#334155; }
+      .user  { fill:#eef2f7; stroke:#334155; stroke-width:2.5; }
+      .proxy { fill:#e3efff; stroke:#1e6fd9; stroke-width:2.5; }
+      .app   { fill:#e4f6ec; stroke:#1f9d55; stroke-width:2.5; }
+      .db    { fill:#efe6fe; stroke:#7b3fe4; stroke-width:2.5; }
+      .flowline { stroke:#334155; stroke-width:2.6; fill:none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="600" fill="#ffffff"/>
+  <text x="40" y="44" class="title">TechWave — Vue macro (infrastructure)</text>
+  <text x="40" y="67" class="sub">Le projet en un coup d'œil — pour le présenter simplement à une autre équipe.</text>
+
+  <!-- User -->
+  <rect x="330" y="88" width="240" height="50" rx="12" class="user"/>
+  <text x="450" y="112" text-anchor="middle" class="big" fill="#0f172a" font-size="16">Utilisateur</text>
+  <text x="450" y="130" text-anchor="middle" class="role">ouvre le site web</text>
+
+  <path d="M450,138 L450,172" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- Cluster -->
+  <rect x="120" y="176" width="660" height="328" rx="18" fill="#f5f9ff" stroke="#1e6fd9" stroke-width="2.5"/>
+  <rect x="138" y="190" width="300" height="30" rx="8" fill="#1e6fd9"/>
+  <text x="152" y="211" class="pill" fill="#ffffff">Cluster Kubernetes (notre plateforme)</text>
+
+  <!-- Proxy -->
+  <rect x="230" y="238" width="440" height="62" rx="12" class="proxy"/>
+  <text x="450" y="264" text-anchor="middle" class="big" fill="#1e3a8a">Proxy — la porte d'entrée</text>
+  <text x="450" y="286" text-anchor="middle" class="role">reçoit les visiteurs et les oriente vers l'application</text>
+
+  <path d="M450,300 L450,330" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- App -->
+  <rect x="230" y="332" width="440" height="62" rx="12" class="app"/>
+  <text x="450" y="358" text-anchor="middle" class="big" fill="#14532d">Application ×2 — le site</text>
+  <text x="450" y="380" text-anchor="middle" class="role">fait tourner le site · 2 copies pour rester en ligne si l'une tombe</text>
+
+  <path d="M450,394 L450,424" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- DB -->
+  <rect x="230" y="426" width="440" height="62" rx="12" class="db"/>
+  <text x="450" y="452" text-anchor="middle" class="big" fill="#5b21b6">Base de données</text>
+  <text x="450" y="474" text-anchor="middle" class="role">stocke les informations · stockage persistant (les données restent)</text>
+
+  <!-- side note -->
+  <text x="450" y="534" text-anchor="middle" class="sub" fill="#64748b">Réglages et mots de passe sont gérés à part, en dehors de l'application.</text>
+
+  <!-- atouts -->
+  <rect x="120" y="552" width="200" height="36" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="220" y="575" text-anchor="middle" class="pill" fill="#1e3a8a">Conteneurisé</text>
+  <rect x="340" y="552" width="230" height="36" rx="18" fill="#ecfdf5" stroke="#86efac" stroke-width="1.5"/>
+  <text x="455" y="575" text-anchor="middle" class="pill" fill="#14532d">Haute disponibilité</text>
+  <rect x="590" y="552" width="230" height="36" rx="18" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="705" y="575" text-anchor="middle" class="pill" fill="#5b21b6">Données persistantes</text>
+</svg>

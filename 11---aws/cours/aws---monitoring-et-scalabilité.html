@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>AWS — Monitoring et scalabilité (CloudWatch, disponibilité, ELB, EC2 Auto Scaling)</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="AWS — Monitoring et scalabilité (CloudWatch, disponibilité, ELB, EC2 Auto Scaling)"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-12-09T23:00:00.000Z"/><meta property="article:modified_time" content="2026-12-09T23:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="AWS — Monitoring et scalabilité (CloudWatch, disponibilité, ELB, EC2 Auto Scaling)"/><meta name="twitter:description" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Databases."/><meta property="og:description" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Databases."/><meta property="og:image:alt" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Databases."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---monitoring-et-scalabilit%C3%A9"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---monitoring-et-scalabilit%C3%A9"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---monitoring-et-scalabilit%C3%A9"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Databases."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---monitoring-et-scalabilité-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---monitoring-et-scalabilité-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---monitoring-et-scalabilité-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="11---aws/cours/aws---monitoring-et-scalabilité" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-83" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-83" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../11---aws/">11 · AWS</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../11---aws/cours/">Cours</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">AWS — Monitoring et scalabilité (CloudWatch, disponibilité, ELB, EC2 Auto Scaling)</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-09T23:00:00.000Z">10 déc. 2026</time><span>18 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#ce-que-tu-sauras-faire">Ce que tu sauras faire</a></li><li class="niveau-0"><a href="#le-monitoring">Le monitoring</a></li><li class="niveau-1"><a href="#des-métriques-différentes-selon-la-ressource">Des métriques différentes selon la ressource</a></li><li class="niveau-1"><a href="#pourquoi-surveiller">Pourquoi surveiller</a></li><li class="niveau-0"><a href="#amazon-cloudwatch">Amazon CloudWatch</a></li><li class="niveau-1"><a href="#surveillance-de-base-et-détaillée">Surveillance de base et détaillée</a></li><li class="niveau-1"><a href="#les-concepts">Les concepts</a></li><li class="niveau-1"><a href="#les-métriques-personnalisées">Les métriques personnalisées</a></li><li class="niveau-1"><a href="#les-tableaux-de-bord">Les tableaux de bord</a></li><li class="niveau-1"><a href="#cloudwatch-logs">CloudWatch Logs</a></li><li class="niveau-1"><a href="#les-alarmes">Les alarmes</a></li><li class="niveau-0"><a href="#optimiser-la-solution--la-disponibilité">Optimiser la solution : la disponibilité</a></li><li class="niveau-1"><a href="#les--9-">Les « 9 »</a></li><li class="niveau-1"><a href="#supprimer-le-point-de-défaillance-unique">Supprimer le point de défaillance unique</a></li><li class="niveau-0"><a href="#elastic-load-balancing-elb">Elastic Load Balancing (ELB)</a></li><li class="niveau-1"><a href="#les-health-checks">Les health checks</a></li><li class="niveau-1"><a href="#les-composants">Les composants</a></li><li class="niveau-1"><a href="#les-trois-types">Les trois types</a></li><li class="niveau-0"><a href="#amazon-ec2-auto-scaling">Amazon EC2 Auto Scaling</a></li><li class="niveau-1"><a href="#verticale-ou-horizontale">Verticale ou horizontale</a></li><li class="niveau-1"><a href="#pourquoi--auto-">Pourquoi « auto »</a></li><li class="niveau-1"><a href="#les-trois-composants">Les trois composants</a></li><li class="niveau-0"><a href="#le-tout-ensemble">Le tout ensemble</a></li><li class="niveau-0"><a href="#coûts--les-pièges">Coûts : les pièges</a></li><li class="niveau-0"><a href="#pense-bête-cli">Pense-bête CLI</a></li><li class="niveau-0"><a href="#voir-aussi">Voir aussi</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Contexte</div></div><div class="callout-content">
+<p>Module AWS — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a>. Cours du 2026-12-10. Récap du module : <a href="../../11---aws/récap/_recap-aws" class="internal internal-link" data-slug="11---aws/récap/_recap-aws">_Recap AWS</a>. Avant : <a href="../../11---aws/cours/aws---databases" class="internal internal-link" data-slug="11---aws/cours/aws---databases">AWS - Databases</a>. Bases : <a href="../../11---aws/cours/aws---compute" class="internal internal-link" data-slug="11---aws/cours/aws---compute">AWS - Compute</a> (EC2, AMI), <a href="../../11---aws/cours/aws---networking" class="internal internal-link" data-slug="11---aws/cours/aws---networking">AWS - Networking</a> (sous-réseaux, AZ). Révision : <span class="non-publiee" title="Note non publiée sur ce site">Quizz AWS Monitoring et scalabilité</span>, <span class="non-publiee" title="Note non publiée sur ce site">Flashcards AWS</span>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Ce que le cours a de daté ou d’imprécis (vérifié le 2026-12-10)</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>La mémoire n’est pas une métrique EC2 par défaut.</strong> L’hyperviseur voit le CPU, le réseau et les disques, mais pas l’intérieur de l’OS : RAM et espace disque libre exigent l’<strong>agent CloudWatch</strong> dans l’instance.</li>
+<li><span class="list-bullet"></span><strong>« CloudWatch Logs agent »</strong> : l’ancien agent est obsolète. On installe l’<strong>agent CloudWatch unifié</strong> (<code>amazon-cloudwatch-agent</code>), qui envoie <strong>logs et métriques</strong>.</li>
+<li><span class="list-bullet"></span><strong>« CloudWatch Events »</strong> s’appelle <strong>Amazon EventBridge</strong> depuis 2019.</li>
+<li><span class="list-bullet"></span><strong>Règles d’un listener</strong> : le cours les résume à « IP source + groupe cible ». En réalité, une règle = une <strong>priorité</strong>, des <strong>conditions</strong> (chemin, hôte, en-tête, méthode, chaîne de requête, IP source) et une <strong>action</strong> (transférer vers un groupe cible, rediriger, réponse fixe, authentifier).</li>
+<li><span class="list-bullet"></span><strong>« Connection draining »</strong> est l’ancien nom (Classic Load Balancer). Sur ALB/NLB : <strong>deregistration delay</strong>, 300 s par défaut.</li>
+<li><span class="list-bullet"></span><strong>ELB et Auto Scaling</strong> : un groupe Auto Scaling ne remplace une instance jugée malsaine <strong>par l’ELB</strong> que si on active la <strong>vérification de santé de type ELB</strong> sur le groupe. Par défaut, il ne regarde que les <em>status checks</em> EC2.</li>
+<li><span class="list-bullet"></span><strong>Politiques de mise à l’échelle</strong> : le cours en cite trois, mais il y en a aussi deux autres, <strong>planifiée</strong> (<em>scheduled</em>) et <strong>prédictive</strong>. <strong>Target tracking</strong> est la recommandation par défaut.</li>
+</ul>
+</div></div></div>
+<div class="el-h2"><h2 id="ce-que-tu-sauras-faire" data-heading="Ce que tu sauras faire"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Ce que tu sauras faire<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#ce-que-tu-sauras-faire" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Expliquer pourquoi surveiller, et ce que sont <strong>métrique</strong>, <strong>dimension</strong>, <strong>statistique</strong>, <strong>ligne de base</strong>.</li>
+<li><span class="list-bullet"></span>Utiliser <strong>CloudWatch</strong> : métriques (de base, détaillées, personnalisées), <strong>tableaux de bord</strong>, <strong>Logs</strong>, <strong>filtres de métriques</strong>, <strong>alarmes</strong> et leurs actions.</li>
+<li><span class="list-bullet"></span>Calculer une <strong>disponibilité</strong> en « nombre de 9 » et supprimer un <strong>point de défaillance unique</strong>.</li>
+<li><span class="list-bullet"></span>Choisir entre <strong>actif-passif</strong> et <strong>actif-actif</strong>, <strong>scalabilité verticale</strong> et <strong>horizontale</strong>.</li>
+<li><span class="list-bullet"></span>Choisir un type d’<strong>ELB</strong> (ALB, NLB, GWLB) et le configurer : listener, règles, groupe cible, health check.</li>
+<li><span class="list-bullet"></span>Configurer <strong>EC2 Auto Scaling</strong> : launch template, groupe (min, désiré, max), politiques.</li>
+</ul></div>
+<div class="el-h2"><h2 id="le-monitoring" data-heading="Le monitoring"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le monitoring<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-monitoring" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Surveiller</strong> = collecter, analyser et utiliser des données sur ses ressources pour prendre des décisions ou répondre à des questions : combien de visiteurs ? Le site est-il lent ? Que se passe-t-il si l’instance sature ? Serai-je prévenu d’une panne ?</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Métrique</strong> : une donnée produite par une ressource (CPU d’une instance).</li>
+<li><span class="list-bullet"></span><strong>Statistique</strong> : les métriques <strong>agrégées dans le temps</strong> (CPU moyen sur 5 min) : on y voit les pics.</li>
+<li><span class="list-bullet"></span><strong>Ligne de base</strong> (<em>baseline</em>) : ce qui est <strong>normal</strong>. Tout écart (pic de trafic, IP inconnue) est une <strong>anomalie</strong> à examiner.</li>
+</ul></div>
+<div class="el-p"><p>Un CPU élevé peut signifier un afflux de requêtes <strong>ou</strong> un processus planté qui boucle. Le réflexe : un <strong>seuil</strong> dépassé pendant une <strong>durée</strong> anormale → action manuelle ou automatique (ajouter une instance).</p></div>
+<div class="el-h3"><h3 id="des-métriques-différentes-selon-la-ressource" data-heading="Des métriques différentes selon la ressource"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Des métriques différentes selon la ressource<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#des-métriques-différentes-selon-la-ressource" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Service</th><th>Exemples de métriques</th></tr></thead><tbody><tr><td><strong>S3</strong></td><td>Taille du bucket, nombre d’objets, nombre de requêtes HTTP</td></tr><tr><td><strong>RDS</strong></td><td>Connexions, CPU, espace disque libre</td></tr><tr><td><strong>EC2</strong></td><td>CPU, réseau, disque, <strong>status checks</strong> (et, avec l’agent, mémoire et logs applicatifs)</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="pourquoi-surveiller" data-heading="Pourquoi surveiller"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pourquoi surveiller<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pourquoi-surveiller" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Bénéfice</th><th>Exemple</th></tr></thead><tbody><tr><td><strong>Réagir avant les utilisateurs</strong></td><td>Le taux d’erreurs et la latence montent : on corrige avant la panne, au lieu d’attendre les plaintes</td></tr><tr><td><strong>Performance et fiabilité</strong></td><td>La vue d’ensemble révèle les goulets d’étranglement</td></tr><tr><td><strong>Sécurité</strong></td><td>Écart à la ligne de base → alerte</td></tr><tr><td><strong>Décisions fondées sur les données</strong></td><td>Combien d’utilisateurs se servent de la nouvelle fonctionnalité ?</td></tr><tr><td><strong>Coûts</strong></td><td>Repérer les ressources sous-utilisées et les <strong>redimensionner</strong> (<em>rightsizing</em>)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Côté sysadmin</div></div><div class="callout-content">
+<p>C’est ce que fait déjà une supervision de parc (Zabbix, Prometheus + Grafana, Uptime Kuma) : des <strong>sondes</strong>, des <strong>seuils</strong>, des <strong>alertes</strong>, des <strong>tableaux de bord</strong>. CloudWatch est la version managée et intégrée à AWS, sans serveur de supervision à maintenir.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="amazon-cloudwatch" data-heading="Amazon CloudWatch"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Amazon CloudWatch<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#amazon-cloudwatch" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Service <strong>géré</strong> de surveillance et d’observabilité : il centralise les métriques, les logs et les événements de toutes les ressources, AWS ou sur site. Il suffit d’un compte AWS.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Étape</th><th>Ce que fait CloudWatch</th></tr></thead><tbody><tr><td><strong>Collecter</strong></td><td>Métriques et logs des ressources AWS et des serveurs sur site</td></tr><tr><td><strong>Surveiller</strong></td><td>Tableaux de bord, logs et métriques corrélés, alarmes</td></tr><tr><td><strong>Agir</strong></td><td>Réponses automatiques : EventBridge, Auto Scaling, actions EC2</td></tr><tr><td><strong>Analyser</strong></td><td>Métriques jusqu’à <strong>1 seconde</strong>, conservation <strong>15 mois</strong>, <em>metric math</em></td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="surveillance-de-base-et-détaillée" data-heading="Surveillance de base et détaillée"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Surveillance de base et détaillée<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#surveillance-de-base-et-détaillée" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>De base</strong> (<em>basic</em>)</th><th><strong>Détaillée</strong> (<em>detailed</em>)</th><th><strong>Haute résolution</strong> (personnalisée)</th></tr></thead><tbody><tr><td>Fréquence</td><td>1 point / <strong>5 min</strong></td><td>1 point / <strong>1 min</strong></td><td>Jusqu’à 1 point / <strong>1 s</strong></td></tr><tr><td>Prix</td><td><strong>Gratuit</strong>, automatique</td><td>Payant, à activer par instance</td><td>Payant</td></tr><tr><td>Suffit pour</td><td>Beaucoup d’applications</td><td>Réagir plus vite (Auto Scaling plus réactif)</td><td>Besoins très fins</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="les-concepts" data-heading="Les concepts"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les concepts<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-concepts" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Métrique</strong> : une suite de points <strong>ordonnés dans le temps</strong>. C’est la variable surveillée ; les points sont ses valeurs.</li>
+<li><span class="list-bullet"></span><strong>Horodatage</strong> : obligatoire pour chaque point. Absent ? CloudWatch prend l’heure de réception.</li>
+<li><span class="list-bullet"></span><strong>Espace de noms</strong> (<em>namespace</em>) : le conteneur des métriques d’un service, comme <code>AWS/EC2</code> ou <code>AWS/RDS</code>.</li>
+<li><span class="list-bullet"></span><strong>Dimension</strong> : une paire <strong>nom = valeur</strong> qui fait partie de l’identité de la métrique et sert à filtrer. Exemple : <code>InstanceId = i-0abc…</code> : le CPU <strong>de cette instance</strong>.</li>
+<li><span class="list-bullet"></span><strong>Période et statistique</strong> : CloudWatch agrège selon la période choisie (moyenne, max, somme, percentile p99 sur 1 min, 5 min…).</li>
+</ul></div>
+<div class="el-h3"><h3 id="les-métriques-personnalisées" data-heading="Les métriques personnalisées"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les métriques personnalisées<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-métriques-personnalisées" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Ce que l’instance ne publie pas d’elle-même, parce que c’est <strong>applicatif</strong> : pages vues, temps de chargement, taux d’erreurs, nombre de processus, travail effectué. On les publie par l’API (<code>PutMetricData</code>), la CLI ou l’agent. <strong>Haute résolution</strong> possible : 1 point par seconde.</p></div>
+<div class="el-h3"><h3 id="les-tableaux-de-bord" data-heading="Les tableaux de bord"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les tableaux de bord<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-tableaux-de-bord" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Pages d’accueil personnalisables faites de <strong>widgets</strong> (graphe, nombre, texte).</li>
+<li><span class="list-bullet"></span>Plusieurs tableaux de bord possibles, chacun pour une vue ; ils peuvent mêler <strong>plusieurs Régions</strong> (vue globale).</li>
+<li><span class="list-bullet"></span><em>Live data</em> : les points de la dernière minute, pas encore entièrement agrégés.</li>
+<li><span class="list-bullet"></span>On peut aussi lire les métriques avec un autre outil (Grafana…) par l’API <strong><code>GetMetricData</code></strong>.</li>
+<li><span class="list-bullet"></span>L’accès aux tableaux de bord se contrôle par <strong>IAM</strong>.</li>
+</ul></div>
+<div class="el-h3"><h3 id="cloudwatch-logs" data-heading="CloudWatch Logs"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>CloudWatch Logs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#cloudwatch-logs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Stockage <strong>centralisé</strong> des logs, avec <strong>recherche</strong>, <strong>filtres</strong> et requêtes (<strong>Logs Insights</strong>).</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Terme</th><th>Définition</th><th>Exemple</th></tr></thead><tbody><tr><td><strong>Événement de log</strong> (<em>log event</em>)</td><td>Une ligne : horodatage + message</td><td><code>2026-12-10 21:03 ERROR db timeout</code></td></tr><tr><td><strong>Flux de logs</strong> (<em>log stream</em>)</td><td>Suite d’événements d’<strong>une même source</strong></td><td>Les logs de l’instance <code>i-0abc</code></td></tr><tr><td><strong>Groupe de logs</strong> (<em>log group</em>)</td><td>Ensemble de flux qui partagent <strong>conservation</strong> et <strong>droits</strong></td><td><code>/app/employee-directory</code>, un flux par instance</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Lambda</strong> : il suffit de donner à la fonction le <strong>droit IAM</strong> d’écrire dans CloudWatch Logs.</li>
+<li><span class="list-bullet"></span><strong>EC2</strong> : installer et configurer l’<strong>agent CloudWatch</strong> dans l’instance (+ un rôle IAM avec <code>CloudWatchAgentServerPolicy</code>).</li>
+<li><span class="list-bullet"></span><strong>Filtre de métrique</strong> (<em>metric filter</em>) : transforme des lignes de log en <strong>métrique</strong> chiffrée (compter les <code>HTTP 500</code>), qu’on peut tracer ou surveiller par une alarme.</li>
+</ul></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Conservation par défaut : « jamais expirer »</div></div><div class="callout-content">
+<p>Un nouveau groupe de logs garde tout <strong>indéfiniment</strong>, et le stockage est facturé. Fixer une <strong>durée de conservation</strong> (7, 30, 90 jours…) sur chaque groupe.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="les-alarmes" data-heading="Les alarmes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les alarmes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-alarmes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Une alarme surveille <strong>une métrique</strong>, et réagit à un changement d’état <strong>soutenu</strong>, pas à un pic passager.</p></div>
+<div class="el-p"><p>On définit : <strong>métrique</strong> + <strong>seuil</strong> + <strong>durée</strong> (par exemple : CPU > 80 % pendant 5 minutes ou plus).</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>État</th><th>Sens</th></tr></thead><tbody><tr><td><code>OK</code></td><td>La métrique est dans le seuil</td></tr><tr><td><code>ALARM</code></td><td>La métrique est hors du seuil : problème possible</td></tr><tr><td><code>INSUFFICIENT_DATA</code></td><td>L’alarme vient de démarrer, la métrique n’existe pas, ou pas assez de points</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Actions</strong> déclenchées par un changement d’état :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>notification SNS</strong> (e-mail, SMS) vers un humain ;</li>
+<li><span class="list-bullet"></span><strong>action EC2</strong> : arrêter, redémarrer, résilier, <strong>récupérer</strong> l’instance ;</li>
+<li><span class="list-bullet"></span><strong>action Auto Scaling</strong> : ajouter ou retirer des instances ;</li>
+<li><span class="list-bullet"></span><strong>SNS → Lambda</strong> : une fonction qui appelle n’importe quelle API AWS pour <strong>corriger automatiquement</strong>.</li>
+</ul></div>
+<div class="el-p"><p><strong>Exemple du cours</strong> (annuaire des employés) :</p></div>
+<div class="el-ol"><ol>
+<li><strong>Filtre de métrique</strong> sur les réponses HTTP 500 dans les logs.</li>
+<li><strong>Alarme</strong> : état <code>ALARM</code> si les 500 persistent pendant une durée donnée.</li>
+<li><strong>Action</strong> : notification SNS par e-mail ou SMS → on enquête avant que ça empire.</li>
+</ol></div>
+<div class="el-h2"><h2 id="optimiser-la-solution--la-disponibilité" data-heading="Optimiser la solution : la disponibilité"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="optimiser-la-solution-la-disponibilité" class="heading-alias"></span>Optimiser la solution : la disponibilité<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#optimiser-la-solution--la-disponibilité" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="les--9-" data-heading="Les « 9 »"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les « 9 »<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les--9-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Disponibilité</th><th>Indisponibilité par an</th></tr></thead><tbody><tr><td>90 % (un 9)</td><td>36,53 jours</td></tr><tr><td>99 % (deux 9)</td><td>3,65 jours</td></tr><tr><td>99,9 % (trois 9)</td><td>8,77 heures</td></tr><tr><td>99,95 %</td><td>4,38 heures</td></tr><tr><td>99,99 % (quatre 9)</td><td>52,60 minutes</td></tr><tr><td>99,995 %</td><td>26,30 minutes</td></tr><tr><td>99,999 % (cinq 9)</td><td>5,26 minutes</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Calcul rapide</div></div><div class="callout-content">
+<p>Indisponibilité = (1 − disponibilité) × 8 766 h. Chaque 9 ajouté <strong>divise par 10</strong> l’indisponibilité, et coûte plus cher : plus de serveurs, de bases, de réplication. On s’arrête quand la redondance coûte plus que ce qu’elle rapporte.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="supprimer-le-point-de-défaillance-unique" data-heading="Supprimer le point de défaillance unique"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Supprimer le point de défaillance unique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#supprimer-le-point-de-défaillance-unique" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Dans l’application d’exemple, S3 et DynamoDB sont hautement disponibles, mais <strong>une seule instance EC2</strong> sert l’appli : c’est un <strong>SPOF</strong> (<em>single point of failure</em>). Si elle tombe, plus personne n’accède à rien.</p></div>
+<div class="el-p"><p>Solution : une <strong>deuxième instance dans une deuxième AZ</strong>. Elle protège contre les pannes logicielles (OS, appli) <strong>et</strong> physiques (serveur, baie, datacenter, AZ entière).</p></div>
+<div class="el-p"><p>Trois nouveaux problèmes :</p></div>
+<div class="el-ol"><ol>
+<li><strong>Réplication</strong> : configuration, correctifs et code doivent être identiques partout → <strong>automatiser</strong> (AMI, launch template, user data, outils de configuration).</li>
+<li><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Redirection des clients</strong> :
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>par <strong>DNS</strong> (un nom → les IP de tous les serveurs) : simple, mais la <strong>propagation</strong> et le cache DNS (TTL) retardent les changements, et le DNS ne sait pas si un serveur est mort ;</li>
+<li><span class="list-bullet"></span>par <strong>répartiteur de charge</strong> : il vérifie la santé des serveurs et répartit la charge, sans délai de propagation. <strong>C’est la solution retenue.</strong></li>
+</ul>
+</li>
+<li><strong>Type de haute disponibilité</strong> :</li>
+</ol></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Actif-passif</strong></th><th><strong>Actif-actif</strong></th></tr></thead><tbody><tr><td>Fonctionnement</td><td>Une seule instance sert ; l’autre attend</td><td>Les deux servent en même temps</td></tr><tr><td>Applications <strong>avec état</strong> (session sur le serveur)</td><td>OK : le client va toujours au même serveur</td><td>Problème si la session n’existe que sur un serveur</td></tr><tr><td>Montée en charge</td><td><strong>Faible</strong> : la seconde instance ne sert à rien en temps normal</td><td><strong>Bonne</strong> : chaque instance prend sa part</td></tr><tr><td>Va bien avec</td><td>Scalabilité <strong>verticale</strong></td><td>Scalabilité <strong>horizontale</strong>, applis <strong>sans état</strong></td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Rendre une appli sans état</div></div><div class="callout-content">
+<p>Sortir la session du serveur : dans <strong>ElastiCache</strong> (Valkey/Redis), <strong>DynamoDB</strong>, ou un jeton côté client (JWT). Ensuite, 2 ou 20 serveurs, c’est pareil pour l’appli.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="elastic-load-balancing-elb" data-heading="Elastic Load Balancing (ELB)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Elastic Load Balancing (ELB)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#elastic-load-balancing-elb" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Répartir la charge</strong> = distribuer les requêtes sur un ensemble de ressources. L’algorithme le plus courant : <strong>round robin</strong> (chacun son tour). L’ALB propose aussi <em>least outstanding requests</em> (le serveur le moins occupé).</p></div>
+<div class="el-p"><p>Chemin d’une requête : navigateur → <strong>load balancer</strong> → une instance EC2 → réponse par le load balancer → navigateur. Le load balancer est <strong>dans le chemin du trafic</strong>.</p></div>
+<div class="el-p"><p>On pourrait installer son propre répartiteur sur EC2 (HAProxy, Nginx), mais <strong>ELB est géré</strong> :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Cibles</strong> : instances EC2, conteneurs, <strong>adresses IP</strong>, fonctions <strong>Lambda</strong>.</li>
+<li><span class="list-bullet"></span><strong>Mode hybride</strong> : comme il accepte des IP, il répartit aussi vers des <strong>serveurs sur site</strong> (via VPN ou Direct Connect).</li>
+<li><span class="list-bullet"></span><strong>Haute disponibilité</strong> : à toi seulement de placer les cibles dans <strong>plusieurs AZ</strong>.</li>
+<li><span class="list-bullet"></span><strong>Scalabilité</strong> : il grandit tout seul avec le trafic.</li>
+</ul></div>
+<div class="el-h3"><h3 id="les-health-checks" data-heading="Les health checks"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les health checks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-health-checks" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Le load balancer n’envoie le trafic qu’aux cibles <strong>saines</strong>.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Type</th><th>Vérifie</th><th>Limite</th></tr></thead><tbody><tr><td><strong>TCP</strong></td><td>La connexion au port s’établit</td><td>Port ouvert ≠ application qui marche</td></tr><tr><td><strong>HTTP/HTTPS</strong></td><td>Une page précise renvoie le bon code (200)</td><td>Il faut choisir <strong>la bonne page</strong></td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Bonne pratique</strong> : une page dédiée, par exemple <strong><code>/monitor</code></strong>, qui teste vraiment les dépendances (connexion à la base, lecture d’une donnée, appel à S3) et ne répond 200 que si tout va bien. Le health check du groupe cible pointe dessus.</p></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Un health check trop profond peut tout faire tomber</div></div><div class="callout-content">
+<p>Si la base a un hoquet, <strong>toutes</strong> les instances échouent <code>/monitor</code> en même temps, et le load balancer n’a plus aucune cible saine. Garder <code>/monitor</code> léger et avec un délai court, et régler les seuils (nombre d’échecs avant de déclarer malsain). Si <strong>toutes</strong> les cibles sont malsaines, l’ALB envoie quand même le trafic à toutes (<em>fail open</em>).</p>
+</div></div></div>
+<div class="el-p"><p><strong>Avec Auto Scaling</strong> :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Une nouvelle instance ne reçoit du trafic <strong>qu’après avoir passé</strong> le health check.</li>
+<li><span class="list-bullet"></span>Instance malsaine → l’ELB arrête de lui envoyer du trafic ; si le groupe Auto Scaling utilise le <strong>health check ELB</strong>, il la <strong>remplace</strong>.</li>
+<li><span class="list-bullet"></span>Avant une suppression (<em>scale in</em>), le load balancer cesse d’envoyer de <strong>nouvelles</strong> connexions et laisse finir les connexions en cours : c’est le <strong>deregistration delay</strong> (ex-<em>connection draining</em>), 300 s par défaut.</li>
+</ul></div>
+<div class="el-h3"><h3 id="les-composants" data-heading="Les composants"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les composants<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-composants" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><pre><code>Client ──► Listener (HTTPS:443) ──► Règles (par priorité)
+                                     ├─ path /api/*  ──► Groupe cible &quot;api&quot;  (health check /monitor)
+                                     ├─ host img.*   ──► Groupe cible &quot;img&quot;
+                                     └─ défaut       ──► Groupe cible &quot;web&quot;
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Composant</th><th>Rôle</th><th>À retenir</th></tr></thead><tbody><tr><td><strong>Listener</strong></td><td>Côté <strong>client</strong> : le port et le protocole écoutés</td><td>Plusieurs listeners par load balancer (80 et 443)</td></tr><tr><td><strong>Règle</strong></td><td>Relie un listener à un groupe cible</td><td><strong>Priorité</strong> + <strong>conditions</strong> (chemin, hôte, en-tête, méthode, IP source…) + <strong>action</strong> ; une règle par défaut</td></tr><tr><td><strong>Groupe cible</strong></td><td>Côté <strong>serveur</strong> : les cibles d’un même type</td><td>Type de cible (instance, IP, Lambda) + <strong>un health check par groupe</strong></td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="les-trois-types" data-heading="Les trois types"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les trois types<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-trois-types" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Application Load Balancer</strong></th><th><strong>Network Load Balancer</strong></th><th><strong>Gateway Load Balancer</strong></th></tr></thead><tbody><tr><td>Couche OSI</td><td><strong>7</strong> (application)</td><td><strong>4</strong> (transport)</td><td><strong>3</strong> (réseau), répartition en couche 4</td></tr><tr><td>Protocoles</td><td>HTTP, HTTPS, gRPC</td><td>TCP, UDP, TLS</td><td>IP (paquets encapsulés en <strong>GENEVE</strong>, port 6081)</td></tr><tr><td>Cibles</td><td>IP, instance, <strong>Lambda</strong></td><td>IP, instance, <strong>ALB</strong></td><td>IP, instance</td></tr><tr><td>IP source du client</td><td>Non : dans l’en-tête <strong><code>X-Forwarded-For</code></strong></td><td><strong>Conservée</strong></td><td>Conservée</td></tr><tr><td>IP fixe / Elastic IP</td><td>Non : on utilise son <strong>nom DNS</strong></td><td><strong>Oui</strong>, une par AZ</td><td>Non</td></tr><tr><td>Réponse fixe, redirection</td><td>Oui</td><td>Non</td><td>Non</td></tr><tr><td>Authentification</td><td>Oui (OIDC, Cognito)</td><td>Non</td><td>Non</td></tr><tr><td>Usage type</td><td>Sites web et API : routage par chemin ou hôte, HTTPS</td><td>Trafic non HTTP, très faible latence, IP fixes</td><td>Pare-feux, IDS/IPS, inspection de paquets <strong>tiers</strong></td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>ALB</strong> en détail :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Routage selon la requête</strong> : chemin (<code>/upload</code>), hôte, en-têtes, méthode, IP source.</li>
+<li><span class="list-bullet"></span><strong>Répond lui-même</strong> : réponse fixe (page HTML) ou <strong>redirection</strong> (HTTP → HTTPS), sans déranger les serveurs.</li>
+<li><span class="list-bullet"></span><strong>Terminaison TLS</strong> (<em>TLS offloading</em>) : le certificat est sur l’ALB, importé dans <strong>ACM</strong> ou IAM, ou <strong>créé gratuitement par ACM</strong>. Le chiffrement se fait entre client et ALB, et les serveurs n’ont pas à gérer HTTPS.</li>
+<li><span class="list-bullet"></span><strong>Authentifie les utilisateurs</strong> avant de les laisser passer : <strong>OIDC</strong>, ou <strong>Cognito</strong> (qui fédère SAML, annuaires LDAP et Active Directory, Google…).</li>
+<li><span class="list-bullet"></span><strong>Security group</strong> sur l’ALB : par exemple, 443 depuis <code>0.0.0.0/0</code>. Les instances n’acceptent que le trafic <strong>venant du SG de l’ALB</strong>.</li>
+<li><span class="list-bullet"></span><strong>Sessions persistantes</strong> (<em>sticky sessions</em>) : un <strong>cookie</strong> renvoie le client vers le même serveur, pour les applis <strong>avec état</strong>. C’est une béquille : mieux vaut rendre l’appli sans état.</li>
+</ul></div>
+<div class="el-p"><p><strong>NLB</strong> en détail : sessions persistantes, <strong>très faible latence</strong>, <strong>IP source conservée</strong>, une <strong>IP statique par AZ</strong> (ou ta propre Elastic IP), bascule DNS via Route 53 vers les nœuds des autres AZ. Accepte un security group (depuis 2023).</p></div>
+<div class="el-p"><p><strong>GWLB</strong> en détail : déploie et fait évoluer des <strong>appliances virtuelles tierces</strong> (pare-feu, IDS/IPS, inspection en profondeur), achetées dans l’<strong>AWS Marketplace</strong>. Le trafic est envoyé dans l’appliance via des <strong>Gateway Load Balancer Endpoints</strong>, puis renvoyé, de façon transparente.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le Classic Load Balancer</div></div><div class="callout-content">
+<p>L’ancêtre (couches 4 et 7 à la fois, sans règles). <strong>Ancienne génération</strong> : à ne plus utiliser. AWS pousse à migrer vers ALB ou NLB.</p>
+</div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Côté sysadmin</div></div><div class="callout-content">
+<p>ALB = un <strong>Nginx/HAProxy en reverse proxy</strong> (<code>location /api { proxy_pass … }</code>), géré, avec ses health checks. NLB = un <strong>HAProxy en mode <code>tcp</code></strong> ou un LVS. GWLB = l’équivalent d’un pare-feu en coupure, mais distribué.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="amazon-ec2-auto-scaling" data-heading="Amazon EC2 Auto Scaling"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Amazon EC2 Auto Scaling<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#amazon-ec2-auto-scaling" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="verticale-ou-horizontale" data-heading="Verticale ou horizontale"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Verticale ou horizontale<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#verticale-ou-horizontale" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Verticale</strong> (<em>scale up</em>)</th><th><strong>Horizontale</strong> (<em>scale out</em>)</th></tr></thead><tbody><tr><td>Principe</td><td>Une <strong>plus grosse</strong> instance</td><td><strong>Plus</strong> d’instances</td></tr><tr><td>Va avec</td><td>Actif-passif</td><td>Actif-actif, appli <strong>sans état</strong></td></tr><tr><td>Comment</td><td>Arrêter l’instance, changer son type, la redémarrer (instance passive d’abord, puis bascule, puis l’autre)</td><td>Ajouter ou retirer des instances derrière le load balancer</td></tr><tr><td>Interruption</td><td>Oui pour l’instance concernée</td><td>Non</td></tr><tr><td>Limite</td><td>La plus grosse instance existante ; au-delà, il faut <strong>réécrire</strong> l’appli</td><td>Quasi aucune</td></tr><tr><td>Automatisable</td><td>Difficilement (beaucoup de manuel)</td><td><strong>Oui : EC2 Auto Scaling</strong></td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="pourquoi--auto-" data-heading="Pourquoi « auto »"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pourquoi « auto »<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pourquoi--auto-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Approche traditionnelle</strong> : acheter assez de serveurs pour le <strong>pic</strong>. La nuit, la capacité dort et l’argent aussi.</li>
+<li><span class="list-bullet"></span><strong>Cloud</strong> : on paie à l’usage, donc on <strong>éteint</strong> ce qui ne sert pas. À la main, on se trompe : trop (gaspillage) ou trop peu (clients perdus).</li>
+<li><span class="list-bullet"></span><strong>EC2 Auto Scaling</strong> ajoute et retire des instances selon des conditions, pour garder des performances stables <strong>au moindre coût</strong>.</li>
+</ul></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Fonction</th><th>Rôle</th></tr></thead><tbody><tr><td>Mise à l’échelle <strong>automatique</strong></td><td>Selon la demande (métriques CloudWatch)</td></tr><tr><td><strong>Planifiée</strong></td><td>Selon un calendrier (tous les lundis à 8 h)</td></tr><tr><td><strong>Gestion de flotte</strong></td><td>Remplace automatiquement les instances <strong>malsaines</strong></td></tr><tr><td><strong>Prédictive</strong></td><td>Le machine learning anticipe la charge d’après l’historique</td></tr><tr><td><strong>Options d’achat</strong></td><td>Mélange On-Demand et <strong>Spot</strong>, plusieurs types d’instances, plusieurs AZ</td></tr><tr><td>Prix</td><td><strong>Gratuit</strong> : on ne paie que les instances</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="les-trois-composants" data-heading="Les trois composants"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les trois composants<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-trois-composants" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Composant</th><th>Question</th><th>Contenu</th></tr></thead><tbody><tr><td><strong>Launch template</strong></td><td><strong>Quoi</strong> lancer ?</td><td>AMI, type d’instance, paire de clés, security groups, stockage, tags, user data, profil IAM</td></tr><tr><td><strong>Groupe Auto Scaling</strong> (ASG)</td><td><strong>Où</strong> lancer, et <strong>combien</strong> ?</td><td>VPC, sous-réseaux (<strong>au moins 2 AZ</strong>), min / désiré / max, achat On-Demand / Spot, groupe cible ELB</td></tr><tr><td><strong>Politique de mise à l’échelle</strong></td><td><strong>Quand</strong> ajouter ou retirer ?</td><td>Alarmes CloudWatch, cible à suivre, calendrier</td></tr></tbody></table></div></div>
+<div class="el-h4"><h4 id="le-launch-template" data-heading="Le launch template"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le launch template<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-launch-template" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Contient tout ce qu’il faut pour créer une instance.</li>
+<li><span class="list-bullet"></span><strong>Versionné</strong> : une version <strong>par défaut</strong> pour tout le monde pendant qu’on prépare la suivante, et <strong>retour arrière</strong> rapide.</li>
+<li><span class="list-bullet"></span>Se crée <strong>à partir d’une instance existante</strong>, d’un <strong>template existant</strong> (ou d’une version précédente), ou <strong>de zéro</strong>.</li>
+<li><span class="list-bullet"></span>Le <strong>launch configuration</strong> (l’ancêtre : non versionné, non modifiable) est <strong>obsolète</strong> : les comptes créés après le 1er octobre 2024 ne peuvent plus en créer.</li>
+</ul></div>
+<div class="el-h4"><h4 id="le-groupe-auto-scaling" data-heading="Le groupe Auto Scaling"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le groupe Auto Scaling<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-groupe-auto-scaling" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Capacité</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>Minimum</strong></td><td>En dessous, jamais : le groupe <strong>remplace</strong> les instances malsaines pour rester au-dessus</td></tr><tr><td><strong>Désirée</strong></td><td>Le nombre d’instances <strong>maintenant</strong>. Les politiques la modifient, toujours entre min et max</td></tr><tr><td><strong>Maximum</strong></td><td>Au-dessus, jamais : c’est aussi le <strong>plafond de coût</strong></td></tr></tbody></table></div></div>
+<div class="el-p"><p>Exemple : min 1, désiré 1, max 2 → démarre avec une instance, monte à deux si la charge augmente, ne descend jamais sous une.</p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Min = désiré = max</div></div><div class="callout-content">
+<p>Un groupe à <strong>1/1/1</strong> ne fait pas de mise à l’échelle, mais il <strong>remplace automatiquement</strong> une instance qui meurt : c’est de l’auto-réparation gratuite pour un serveur unique.</p>
+</div></div></div>
+<div class="el-h4"><h4 id="les-politiques" data-heading="Les politiques"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les politiques<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-politiques" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Politique</th><th>Fonctionnement</th><th>Quand</th></tr></thead><tbody><tr><td><strong>Simple</strong></td><td>Une alarme → une action (+N instances, −N, ou N %, ou fixer la capacité). Puis <strong>temps de recharge</strong> (<em>cooldown</em>, 300 s par défaut) pendant lequel elle ne fait rien</td><td>Cas simples, historique</td></tr><tr><td><strong>Par paliers</strong> (<em>step</em>)</td><td>Plusieurs paliers selon l’écart : CPU > 85 % → +2, > 95 % → +4. Réagit <strong>même pendant</strong> une activité en cours</td><td>Réaction proportionnée</td></tr><tr><td><strong>Suivi de cible</strong> (<em>target tracking</em>)</td><td>On donne une <strong>valeur cible</strong> (CPU moyen 50 %, requêtes par cible), il <strong>crée et gère les alarmes</strong> tout seul, comme un thermostat</td><td><strong>Le choix par défaut</strong></td></tr><tr><td><strong>Planifiée</strong> (<em>scheduled</em>)</td><td>Change min/désiré/max à heure fixe</td><td>Charge prévisible (heures de bureau)</td></tr><tr><td><strong>Prédictive</strong></td><td>Anticipe d’après l’historique (au moins 24 h de données)</td><td>Charge cyclique (quotidienne, hebdomadaire)</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Métriques prédéfinies du suivi de cible : <code>ASGAverageCPUUtilization</code>, <code>ASGAverageNetworkIn</code>/<code>Out</code>, <strong><code>ALBRequestCountPerTarget</code></strong>.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En coulisses : pourquoi un temps de recharge</div></div><div class="callout-content">
+<p>Une instance met quelques minutes à démarrer et à passer le health check. Pendant ce temps, le CPU moyen reste haut et l’alarme reste en <code>ALARM</code>. Sans pause, la politique simple ajouterait une instance à chaque évaluation. Les politiques par paliers et de suivi de cible utilisent plutôt un <strong>temps de chauffe</strong> (<em>instance warmup</em>) : une instance qui démarre ne compte pas encore dans la moyenne.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="le-tout-ensemble" data-heading="Le tout ensemble"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le tout ensemble<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-tout-ensemble" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><pre><code>            Internet
+               │
+      ALB (SG : 443 depuis 0.0.0.0/0), sous-réseaux publics AZ a + AZ b
+               │  health check /monitor
+      ┌────────┴────────┐
+  EC2 (AZ a)        EC2 (AZ b)     ← groupe Auto Scaling 2/2/4, launch template v3
+      │  SG : 80 depuis sg-alb     ← suivi de cible : CPU moyen 50 %
+      └────────┬────────┘
+   RDS Multi-AZ / DynamoDB, S3      ← données hors des instances = appli sans état
+               │
+   CloudWatch : métriques, logs (agent), alarmes → SNS (e-mail)
+</code></pre></div>
+<div class="el-h2"><h2 id="coûts--les-pièges" data-heading="Coûts : les pièges"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="coûts-les-pièges" class="heading-alias"></span>Coûts : les pièges<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#coûts--les-pièges" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Ressource</th><th>Piège</th></tr></thead><tbody><tr><td><strong>ALB / NLB</strong></td><td>Facturé <strong>à l’heure</strong> (≈ 16 à 20 $/mois au minimum) + unités de capacité (LCU/NLCU), <strong>même sans trafic</strong>. Plus l’<strong>IPv4 publique</strong> de chacun de ses nœuds</td></tr><tr><td><strong>Groupe Auto Scaling</strong></td><td>Supprimer une instance ne sert à rien : le groupe la <strong>recrée</strong>. Mettre <strong>min = désiré = 0</strong> ou supprimer le groupe</td></tr><tr><td><strong>Logs CloudWatch</strong></td><td>Conservation « <strong>jamais expirer</strong> » par défaut</td></tr><tr><td><strong>Surveillance détaillée, métriques personnalisées, alarmes</strong></td><td>Payantes au-delà de l’offre gratuite (10 métriques personnalisées et 10 alarmes)</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="pense-bête-cli" data-heading="Pense-bête CLI"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pense-bête CLI<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pense-bête-cli" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># CloudWatch</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cloudwatch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> list-metrics</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --namespace</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> AWS/EC2</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --metric-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> CPUUtilization</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cloudwatch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> get-metric-statistics</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --namespace</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> AWS/EC2</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --metric-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> CPUUtilization</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --dimensions</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Name=InstanceId,Value=i-0abc</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --start-time</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 2026-12-10T18:00:00Z</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --end-time</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 2026-12-10T20:00:00Z</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --period</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 300</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --statistics</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Average</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Maximum</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cloudwatch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> put-metric-alarm</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --alarm-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cpu-high</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --namespace</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> AWS/EC2</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --metric-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> CPUUtilization</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --dimensions</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Name=InstanceId,Value=i-0abc</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --statistic</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Average</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --period</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 300</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --evaluation-periods</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --threshold</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 80</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --comparison-operator</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> GreaterThanThreshold</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --alarm-actions</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> arn:aws:sns:eu-north-1:ACCOUNT:alerts</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cloudwatch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-alarms</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --query</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'MetricAlarms[].[AlarmName,StateValue]'</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --output</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> table</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> logs</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-log-groups</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --query</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'logGroups[].[logGroupName,retentionInDays]'</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --output</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> table</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> logs</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> put-retention-policy</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --log-group-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /app/web</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --retention-in-days</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 7</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> logs</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> tail</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /app/web</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --follow</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # like tail -f</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># ELB (v2 = ALB, NLB, GWLB)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> elbv2</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-load-balancers</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --query</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'LoadBalancers[].[LoadBalancerName,Type,DNSName,State.Code]'</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --output</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> table</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> elbv2</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-target-health</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --target-group-arn</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> ARN</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Auto Scaling</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> autoscaling</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-auto-scaling-groups</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --query</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'AutoScalingGroups[].[AutoScalingGroupName,MinSize,DesiredCapacity,MaxSize]'</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --output</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> table</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> autoscaling</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> update-auto-scaling-group</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --auto-scaling-group-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> my-asg</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --min-size</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 0</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --desired-capacity</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 0</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # stop paying for instances</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> autoscaling</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-scaling-activities</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --auto-scaling-group-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> my-asg</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --max-items</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 5</span></span></code></pre></figure></div>
+<div class="el-h2"><h2 id="voir-aussi" data-heading="Voir aussi"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Voir aussi<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#voir-aussi" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><a href="../../11---aws/cours/aws---compute" class="internal internal-link" data-slug="11---aws/cours/aws---compute">AWS - Compute</a> (EC2, AMI, types d’instances)</li>
+<li><span class="list-bullet"></span><a href="../../11---aws/cours/aws---networking" class="internal internal-link" data-slug="11---aws/cours/aws---networking">AWS - Networking</a> (sous-réseaux publics et privés, security groups)</li>
+<li><span class="list-bullet"></span><a href="../../11---aws/cours/aws---databases" class="internal internal-link" data-slug="11---aws/cours/aws---databases">AWS - Databases</a></li>
+<li><span class="list-bullet"></span><a href="../../11---aws/récap/_recap-aws" class="internal internal-link" data-slug="11---aws/récap/_recap-aws">_Recap AWS</a></li>
+</ul></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/aws" class="internal tag-link">aws</a></li><li><a href="../../tags/monitoring" class="internal tag-link">monitoring</a></li><li><a href="../../tags/cloudwatch" class="internal tag-link">cloudwatch</a></li><li><a href="../../tags/elb" class="internal tag-link">elb</a></li><li><a href="../../tags/auto-scaling" class="internal tag-link">auto-scaling</a></li><li><a href="../../tags/haute-disponibilite" class="internal tag-link">haute-disponibilite</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#ce-que-tu-sauras-faire" data-for="ce-que-tu-sauras-faire">Ce que tu sauras faire</a></li><li class="depth-0"><a href="#le-monitoring" data-for="le-monitoring">Le monitoring</a></li><li class="depth-1"><a href="#des-métriques-différentes-selon-la-ressource" data-for="des-métriques-différentes-selon-la-ressource">Des métriques différentes selon la ressource</a></li><li class="depth-1"><a href="#pourquoi-surveiller" data-for="pourquoi-surveiller">Pourquoi surveiller</a></li><li class="depth-0"><a href="#amazon-cloudwatch" data-for="amazon-cloudwatch">Amazon CloudWatch</a></li><li class="depth-1"><a href="#surveillance-de-base-et-détaillée" data-for="surveillance-de-base-et-détaillée">Surveillance de base et détaillée</a></li><li class="depth-1"><a href="#les-concepts" data-for="les-concepts">Les concepts</a></li><li class="depth-1"><a href="#les-métriques-personnalisées" data-for="les-métriques-personnalisées">Les métriques personnalisées</a></li><li class="depth-1"><a href="#les-tableaux-de-bord" data-for="les-tableaux-de-bord">Les tableaux de bord</a></li><li class="depth-1"><a href="#cloudwatch-logs" data-for="cloudwatch-logs">CloudWatch Logs</a></li><li class="depth-1"><a href="#les-alarmes" data-for="les-alarmes">Les alarmes</a></li><li class="depth-0"><a href="#optimiser-la-solution--la-disponibilité" data-for="optimiser-la-solution--la-disponibilité">Optimiser la solution : la disponibilité</a></li><li class="depth-1"><a href="#les--9-" data-for="les--9-">Les « 9 »</a></li><li class="depth-1"><a href="#supprimer-le-point-de-défaillance-unique" data-for="supprimer-le-point-de-défaillance-unique">Supprimer le point de défaillance unique</a></li><li class="depth-0"><a href="#elastic-load-balancing-elb" data-for="elastic-load-balancing-elb">Elastic Load Balancing (ELB)</a></li><li class="depth-1"><a href="#les-health-checks" data-for="les-health-checks">Les health checks</a></li><li class="depth-1"><a href="#les-composants" data-for="les-composants">Les composants</a></li><li class="depth-1"><a href="#les-trois-types" data-for="les-trois-types">Les trois types</a></li><li class="depth-0"><a href="#amazon-ec2-auto-scaling" data-for="amazon-ec2-auto-scaling">Amazon EC2 Auto Scaling</a></li><li class="depth-1"><a href="#verticale-ou-horizontale" data-for="verticale-ou-horizontale">Verticale ou horizontale</a></li><li class="depth-1"><a href="#pourquoi--auto-" data-for="pourquoi--auto-">Pourquoi « auto »</a></li><li class="depth-1"><a href="#les-trois-composants" data-for="les-trois-composants">Les trois composants</a></li><li class="depth-0"><a href="#le-tout-ensemble" data-for="le-tout-ensemble">Le tout ensemble</a></li><li class="depth-0"><a href="#coûts--les-pièges" data-for="coûts--les-pièges">Coûts : les pièges</a></li><li class="depth-0"><a href="#pense-bête-cli" data-for="pense-bête-cli">Pense-bête CLI</a></li><li class="depth-0"><a href="#voir-aussi" data-for="voir-aussi">Voir aussi</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../11---aws/cours/aws---databases" class="internal">AWS — Databases (relationnel, RDS, Aurora, DynamoDB, bases spécialisées)</a></li><li><a href="../../11---aws/récap/_recap-aws" class="internal">AWS — Récap global (cloud, IAM, EC2, conteneurs, serverless, VPC, stockage, CDN, bases de données, monitoring, ELB, Auto Scaling)</a></li><li><a href="../../11---aws/" class="internal">11 · AWS</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

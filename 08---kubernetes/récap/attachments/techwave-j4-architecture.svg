@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1000" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowFeed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .t  { font-weight:700; font-size:15px; }
+      .ts { font-weight:700; font-size:13.5px; }
+      .s  { font-size:12px; fill:#475569; }
+      .flow { font-size:12px; fill:#334155; font-weight:600; }
+      .svc   { fill:#e3efff; stroke:#1e6fd9; stroke-width:2; }
+      .pod   { fill:#e4f6ec; stroke:#1f9d55; stroke-width:2; }
+      .cm    { fill:#fff3dc; stroke:#d98a00; stroke-width:2; }
+      .sec   { fill:#fde4f0; stroke:#c2367a; stroke-width:2; }
+      .pv    { fill:#efe6fe; stroke:#7b3fe4; stroke-width:2; }
+      .user  { fill:#eef2f7; stroke:#334155; stroke-width:2; }
+      .b-svc { fill:#1e6fd9; } .b-pod { fill:#1f9d55; } .b-cm { fill:#d98a00; }
+      .b-sec { fill:#c2367a; } .b-pv { fill:#7b3fe4; } .b-user { fill:#334155; }
+      .feed  { stroke:#64748b; stroke-width:1.6; stroke-dasharray:5 4; fill:none; }
+      .flowline { stroke:#334155; stroke-width:2.4; fill:none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="1000" fill="#ffffff"/>
+  <text x="40" y="40" class="t" font-size="24" fill="#0f172a">TechWave — Architecture Kubernetes (Jour 4)</text>
+  <text x="40" y="64" class="s" font-size="14">Reverse proxy → backend → base de données, durci avec Namespace, Labels, Secrets &amp; ConfigMap</text>
+
+  <!-- Utilisateur -->
+  <rect x="330" y="92" width="320" height="64" rx="12" class="user"/>
+  <text x="490" y="120" text-anchor="middle" class="t" fill="#0f172a">Utilisateur / curl</text>
+  <text x="490" y="140" text-anchor="middle" class="s">requête HTTP depuis l'extérieur</text>
+
+  <!-- arrow user -> namespace -->
+  <path d="M490,156 L490,196" class="flowline" marker-end="url(#arrow)"/>
+  <text x="505" y="180" class="flow">NodePort 31163  →  proxy:80</text>
+
+  <!-- Namespace container -->
+  <rect x="40" y="200" width="830" height="760" rx="16" fill="#f8fafc" stroke="#1e6fd9" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="56" y="214" width="250" height="30" rx="8" fill="#1e6fd9"/>
+  <text x="70" y="234" class="ts" fill="#ffffff">Namespace : techwave</text>
+
+  <!-- Service proxy (LoadBalancer) -->
+  <rect x="150" y="262" width="360" height="60" rx="10" class="svc"/>
+  <text x="330" y="287" text-anchor="middle" class="t" fill="#1e3a8a">Service proxy — type LoadBalancer</text>
+  <text x="330" y="307" text-anchor="middle" class="s">point d'entrée externe (port 80)</text>
+
+  <path d="M330,322 L330,352" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- Pod proxy -->
+  <rect x="150" y="354" width="360" height="72" rx="10" class="pod"/>
+  <text x="330" y="382" text-anchor="middle" class="t" fill="#14532d">Pod proxy (nginx)</text>
+  <text x="330" y="403" text-anchor="middle" class="s">reverse proxy — relaie vers le backend</text>
+
+  <!-- ConfigMap feeding proxy -->
+  <rect x="560" y="354" width="280" height="72" rx="10" class="cm"/>
+  <text x="700" y="380" text-anchor="middle" class="ts" fill="#7c4a00">ConfigMap · proxy-config</text>
+  <text x="700" y="400" text-anchor="middle" class="s">nginx.conf (proxy_pass → backend)</text>
+  <text x="700" y="416" text-anchor="middle" class="s">monté en subPath</text>
+  <path d="M560,390 L512,390" class="feed" marker-end="url(#arrowFeed)"/>
+
+  <path d="M330,426 L330,456" class="flowline" marker-end="url(#arrow)"/>
+  <text x="345" y="446" class="flow">proxy_pass  →  backend:8080</text>
+
+  <!-- Service backend -->
+  <rect x="150" y="458" width="360" height="58" rx="10" class="svc"/>
+  <text x="330" y="482" text-anchor="middle" class="t" fill="#1e3a8a">Service backend — ClusterIP</text>
+  <text x="330" y="501" text-anchor="middle" class="s">interne au cluster (port 8080)</text>
+
+  <path d="M330,516 L330,544" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- Pods backend -->
+  <rect x="150" y="546" width="360" height="74" rx="10" class="pod"/>
+  <text x="330" y="574" text-anchor="middle" class="t" fill="#14532d">Pods backend ×2 (ASP.NET)</text>
+  <text x="330" y="595" text-anchor="middle" class="s">écoutent sur :8080 — haute dispo</text>
+
+  <!-- Secret backend -->
+  <rect x="560" y="546" width="280" height="74" rx="10" class="sec"/>
+  <text x="700" y="573" text-anchor="middle" class="ts" fill="#8a1e5a">Secret · backend-secret</text>
+  <text x="700" y="593" text-anchor="middle" class="s">DB_USER / DB_PASSWORD / DB_NAME</text>
+  <text x="700" y="609" text-anchor="middle" class="s">injecté via envFrom</text>
+  <path d="M560,583 L512,583" class="feed" marker-end="url(#arrowFeed)"/>
+
+  <path d="M330,620 L330,648" class="flowline" marker-end="url(#arrow)"/>
+  <text x="345" y="639" class="flow">connexion  →  mariadb:3306</text>
+
+  <!-- Service mariadb -->
+  <rect x="150" y="650" width="360" height="58" rx="10" class="svc"/>
+  <text x="330" y="674" text-anchor="middle" class="t" fill="#1e3a8a">Service mariadb — ClusterIP</text>
+  <text x="330" y="693" text-anchor="middle" class="s">interne au cluster (port 3306)</text>
+
+  <path d="M330,708 L330,736" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- Pod mariadb -->
+  <rect x="150" y="738" width="360" height="72" rx="10" class="pod"/>
+  <text x="330" y="766" text-anchor="middle" class="t" fill="#14532d">Pod mariadb</text>
+  <text x="330" y="787" text-anchor="middle" class="s">base de données (:3306)</text>
+
+  <!-- Secret mariadb -->
+  <rect x="560" y="712" width="280" height="44" rx="10" class="sec"/>
+  <text x="700" y="733" text-anchor="middle" class="ts" fill="#8a1e5a">Secret · mariadb-secret</text>
+  <text x="700" y="749" text-anchor="middle" class="s">MARIADB_* (root/user/pwd/db)</text>
+  <path d="M560,742 L512,756" class="feed" marker-end="url(#arrowFeed)"/>
+
+  <!-- PVC -->
+  <rect x="560" y="766" width="280" height="44" rx="10" class="pv"/>
+  <text x="700" y="787" text-anchor="middle" class="ts" fill="#5b21b6">PVC · mydatabase-pvc → PV</text>
+  <text x="700" y="803" text-anchor="middle" class="s">persistance des données</text>
+  <path d="M512,780 L560,788" class="feed" marker-start="url(#arrowFeed)" marker-end="url(#arrowFeed)"/>
+
+  <!-- Labels note -->
+  <rect x="150" y="836" width="690" height="42" rx="10" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="495" y="862" text-anchor="middle" class="ts" fill="#334155">Labels sur tous les objets : env=production · team=devops</text>
+
+  <text x="56" y="928" class="s" font-size="11.5" fill="#64748b">Testé sur Minikube : l'IP de pod n'est pas joignable depuis l'hôte → accès via « minikube service proxy -n techwave --url ».</text>
+
+  <!-- ===== Légende ===== -->
+  <rect x="900" y="200" width="300" height="214" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="920" y="230" class="t" fill="#0f172a">Légende</text>
+  <g font-size="13" fill="#334155">
+    <rect x="920" y="244" width="22" height="16" rx="4" class="svc"/><text x="952" y="257">Service (ClusterIP / LoadBalancer)</text>
+    <rect x="920" y="272" width="22" height="16" rx="4" class="pod"/><text x="952" y="285">Pod / workload</text>
+    <rect x="920" y="300" width="22" height="16" rx="4" class="cm"/><text x="952" y="313">ConfigMap (config non sensible)</text>
+    <rect x="920" y="328" width="22" height="16" rx="4" class="sec"/><text x="952" y="341">Secret (données sensibles, base64)</text>
+    <rect x="920" y="356" width="22" height="16" rx="4" class="pv"/><text x="952" y="369">Stockage (PVC → PV)</text>
+    <rect x="920" y="384" width="22" height="16" rx="4" fill="#f8fafc" stroke="#1e6fd9" stroke-width="2" stroke-dasharray="5 4"/><text x="952" y="397">Namespace (cloisonnement)</text>
+  </g>
+
+  <!-- ===== En résumé ===== -->
+  <rect x="900" y="430" width="300" height="470" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="920" y="460" class="t" fill="#0f172a">En résumé</text>
+  <g font-size="12.5" fill="#1e293b">
+    <circle cx="930" cy="486" r="11" class="b-svc"/><text x="930" y="490" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">1</text>
+    <text x="950" y="483"><tspan x="950" dy="0">curl externe → Service proxy</tspan><tspan x="950" dy="15">(LoadBalancer, NodePort 31163).</tspan></text>
+
+    <circle cx="930" cy="528" r="11" class="b-cm"/><text x="930" y="532" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">2</text>
+    <text x="950" y="525"><tspan x="950" dy="0">Le ConfigMap fournit le nginx.conf</tspan><tspan x="950" dy="15">(monté en subPath) → proxy_pass.</tspan></text>
+
+    <circle cx="930" cy="570" r="11" class="b-pod"/><text x="930" y="574" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">3</text>
+    <text x="950" y="567"><tspan x="950" dy="0">nginx relaie vers le Service</tspan><tspan x="950" dy="15">backend (ClusterIP :8080).</tspan></text>
+
+    <circle cx="930" cy="612" r="11" class="b-sec"/><text x="930" y="616" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">4</text>
+    <text x="950" y="609"><tspan x="950" dy="0">Les 2 pods backend lisent leurs</tspan><tspan x="950" dy="15">identifiants dans un Secret.</tspan></text>
+
+    <circle cx="930" cy="654" r="11" class="b-svc"/><text x="930" y="658" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">5</text>
+    <text x="950" y="651"><tspan x="950" dy="0">Le backend interroge MariaDB via</tspan><tspan x="950" dy="15">son Service (:3306), creds en Secret.</tspan></text>
+
+    <circle cx="930" cy="696" r="11" class="b-pv"/><text x="930" y="700" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">6</text>
+    <text x="950" y="693"><tspan x="950" dy="0">MariaDB persiste les données dans</tspan><tspan x="950" dy="15">un PVC (→ PV).</tspan></text>
+  </g>
+  <line x1="920" y1="728" x2="1180" y2="728" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="920" y="752" class="ts" fill="#1e3a8a">Résultat</text>
+  <text x="920" y="774" font-size="12.5" fill="#1e293b"><tspan x="920" dy="0">curl → </tspan><tspan font-family="monospace" font-size="11.5">["Blog post #0"…"#4"]</tspan></text>
+  <text x="920" y="796" font-size="12.5" fill="#1e293b"><tspan x="920" dy="0">Chaîne proxy → backend → mariadb</tspan><tspan x="920" dy="16">fonctionnelle.</tspan></text>
+  <text x="920" y="840" font-size="11.5" fill="#64748b"><tspan x="920" dy="0">Fix clés : backend port 5000 → 8080 ;</tspan><tspan x="920" dy="15">image chargée (minikube image load) ;</tspan><tspan x="920" dy="15">ConfigMap monté en subPath.</tspan></text>
+</svg>

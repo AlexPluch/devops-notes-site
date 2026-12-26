@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="match" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e6fd9"/>
+    </marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9d55"/>
+    </marker>
+    <style>
+      .title { font-weight:800; font-size:25px; fill:#0f172a; }
+      .sub   { font-size:14px; fill:#475569; }
+      .h     { font-weight:800; font-size:16px; fill:#0f172a; }
+      .t     { font-weight:700; font-size:14.5px; }
+      .s     { font-size:12px; fill:#475569; }
+      .chip  { font-family:monospace; font-size:11.5px; }
+      .ctrl  { fill:#e8edf7; stroke:#475569; stroke-width:2; }
+      .pod   { fill:#e4f6ec; stroke:#1f9d55; stroke-width:2; }
+      .svc   { fill:#e3efff; stroke:#1e6fd9; stroke-width:2.5; }
+      .flowline { stroke:#334155; stroke-width:2.4; fill:none; }
+      .matchline { stroke:#1e6fd9; stroke-width:2; stroke-dasharray:5 4; fill:none; }
+      .badline  { stroke:#dc2626; stroke-width:2; stroke-dasharray:5 4; fill:none; }
+      .goodline { stroke:#1f9d55; stroke-width:2; stroke-dasharray:5 4; fill:none; }
+      .tagc { fill:#dbeafe; stroke:#1e6fd9; stroke-width:1; }
+      .tagp { fill:#d1fae5; stroke:#1f9d55; stroke-width:1; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="700" fill="#ffffff"/>
+  <text x="40" y="44" class="title">Labels &amp; sélecteurs — comment un Service trouve ses pods</text>
+  <text x="40" y="68" class="sub">Un Service ne connaît pas ses pods par leur nom : il les trouve par leurs étiquettes (labels).</text>
+
+  <!-- ===== Haut : hiérarchie + matching ===== -->
+  <text x="40" y="104" class="h">1 · Le lien se fait par label</text>
+
+  <!-- Deployment -->
+  <rect x="40" y="120" width="210" height="60" rx="10" class="ctrl"/>
+  <text x="145" y="145" text-anchor="middle" class="t" fill="#1e293b">Deployment</text>
+  <text x="145" y="165" text-anchor="middle" class="s">replicas: 2 · état souhaité</text>
+
+  <path d="M145,180 L145,210" class="flowline" marker-end="url(#arrow)"/>
+  <text x="155" y="200" class="s">crée &amp; gère</text>
+
+  <!-- ReplicaSet -->
+  <rect x="40" y="212" width="210" height="60" rx="10" class="ctrl"/>
+  <text x="145" y="237" text-anchor="middle" class="t" fill="#1e293b">ReplicaSet</text>
+  <text x="145" y="257" text-anchor="middle" class="s">maintient 2 copies</text>
+
+  <path d="M250,242 L300,180" class="flowline" marker-end="url(#arrow)"/>
+  <path d="M250,242 L300,300" class="flowline" marker-end="url(#arrow)"/>
+
+  <!-- Pods -->
+  <rect x="300" y="150" width="250" height="60" rx="10" class="pod"/>
+  <text x="360" y="175" text-anchor="middle" class="t" fill="#14532d">Pod</text>
+  <rect x="432" y="162" width="106" height="20" rx="5" class="tagp"/>
+  <text x="485" y="176" text-anchor="middle" class="chip" fill="#14532d">app=blog</text>
+  <text x="360" y="195" text-anchor="middle" class="s">conteneur</text>
+
+  <rect x="300" y="270" width="250" height="60" rx="10" class="pod"/>
+  <text x="360" y="295" text-anchor="middle" class="t" fill="#14532d">Pod</text>
+  <rect x="432" y="282" width="106" height="20" rx="5" class="tagp"/>
+  <text x="485" y="296" text-anchor="middle" class="chip" fill="#14532d">app=blog</text>
+  <text x="360" y="315" text-anchor="middle" class="s">conteneur</text>
+
+  <!-- Service -->
+  <rect x="650" y="210" width="290" height="60" rx="10" class="svc"/>
+  <text x="795" y="234" text-anchor="middle" class="t" fill="#1e3a8a">Service blog</text>
+  <rect x="690" y="244" width="210" height="20" rx="5" class="tagc"/>
+  <text x="795" y="258" text-anchor="middle" class="chip" fill="#1e3a8a">selector: app=blog</text>
+
+  <!-- match lines -->
+  <path d="M650,232 C600,200 580,185 552,182" class="matchline" marker-end="url(#match)"/>
+  <path d="M650,250 C600,290 580,300 552,300" class="matchline" marker-end="url(#match)"/>
+  <text x="730" y="300" text-anchor="middle" class="s" fill="#1e6fd9">route vers tous les pods</text>
+  <text x="730" y="316" text-anchor="middle" class="s" fill="#1e6fd9">qui matchent son selector</text>
+
+  <line x1="40" y1="356" x2="940" y2="356" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ===== Bas : le piège ===== -->
+  <text x="40" y="388" class="h">2 · Le piège du label partagé (vécu sur le lab Drupal)</text>
+  <text x="40" y="410" class="s">Si la base ET la webapp portent toutes les deux app=drupal, un selector sur app=drupal seul touche les deux.</text>
+
+  <!-- Cas KO -->
+  <rect x="40" y="430" width="430" height="230" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="60" y="456" class="t" fill="#b91c1c">✗ selector: app=drupal (seul)</text>
+
+  <rect x="60" y="474" width="180" height="46" rx="9" class="svc"/>
+  <text x="150" y="502" text-anchor="middle" class="t" fill="#1e3a8a">Service webapp</text>
+
+  <rect x="290" y="474" width="160" height="46" rx="9" class="pod"/>
+  <text x="370" y="495" text-anchor="middle" class="s" fill="#14532d">Pod mysql</text>
+  <text x="370" y="511" text-anchor="middle" class="chip" fill="#14532d">app=drupal</text>
+  <rect x="290" y="560" width="160" height="46" rx="9" class="pod"/>
+  <text x="370" y="581" text-anchor="middle" class="s" fill="#14532d">Pod drupal</text>
+  <text x="370" y="597" text-anchor="middle" class="chip" fill="#14532d">app=drupal</text>
+
+  <path d="M240,494 L288,494" class="badline" marker-end="url(#bad)"/>
+  <path d="M240,500 C265,540 265,570 288,580" class="badline" marker-end="url(#bad)"/>
+  <text x="150" y="585" text-anchor="middle" class="s" fill="#b91c1c">touche les 2 types</text>
+  <text x="150" y="602" text-anchor="middle" class="s" fill="#b91c1c">→ trafic BDD mal routé</text>
+
+  <!-- Cas OK -->
+  <rect x="500" y="430" width="440" height="230" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="520" y="456" class="t" fill="#15803d">✓ selector: app=drupal + tier=frontend</text>
+
+  <rect x="520" y="474" width="190" height="46" rx="9" class="svc"/>
+  <text x="615" y="502" text-anchor="middle" class="t" fill="#1e3a8a">Service webapp</text>
+
+  <rect x="760" y="474" width="160" height="46" rx="9" class="pod"/>
+  <text x="840" y="492" text-anchor="middle" class="s" fill="#14532d">Pod mysql</text>
+  <text x="840" y="508" text-anchor="middle" class="chip" fill="#64748b">tier=database</text>
+  <rect x="760" y="560" width="160" height="46" rx="9" class="pod"/>
+  <text x="840" y="578" text-anchor="middle" class="s" fill="#14532d">Pod drupal</text>
+  <text x="840" y="594" text-anchor="middle" class="chip" fill="#14532d">tier=frontend</text>
+
+  <path d="M710,500 C735,540 735,570 758,580" class="goodline" marker-end="url(#good)"/>
+  <text x="615" y="590" text-anchor="middle" class="s" fill="#15803d">cible UNIQUEMENT</text>
+  <text x="615" y="607" text-anchor="middle" class="s" fill="#15803d">les pods frontend</text>
+
+  <text x="520" y="634" class="s" fill="#334155">Règle : les labels du pod et le selector du Service</text>
+  <text x="520" y="650" class="s" fill="#334155">doivent matcher. Deployments partageant app → ajouter tier.</text>
+</svg>

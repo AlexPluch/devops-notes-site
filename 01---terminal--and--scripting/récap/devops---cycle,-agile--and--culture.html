@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>DevOps - Cycle, Agile &amp; culture</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="DevOps - Cycle, Agile &amp; culture"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-10-07T22:00:00.000Z"/><meta property="article:modified_time" content="2026-10-07T22:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="DevOps - Cycle, Agile &amp; culture"/><meta name="twitter:description" content="Contexte Socle méthodologique du métier — La Capsule. La culture et le cycle qui chapeautent tout le reste de la formation."/><meta property="og:description" content="Contexte Socle méthodologique du métier — La Capsule. La culture et le cycle qui chapeautent tout le reste de la formation."/><meta property="og:image:alt" content="Contexte Socle méthodologique du métier — La Capsule. La culture et le cycle qui chapeautent tout le reste de la formation."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/r%C3%A9cap/devops---cycle,-agile--and--culture"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/r%C3%A9cap/devops---cycle,-agile--and--culture"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/r%C3%A9cap/devops---cycle,-agile--and--culture"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Contexte Socle méthodologique du métier — La Capsule. La culture et le cycle qui chapeautent tout le reste de la formation."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-13" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-13" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../01---terminal--and--scripting/">01 · Terminal &amp; scripting</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../01---terminal--and--scripting/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">DevOps - Cycle, Agile &amp; culture</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-10-07T22:00:00.000Z">08 oct. 2026</time><span>7 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#1-pourquoi-le-devops--avant--après">1. Pourquoi le DevOps ? (avant / après)</a></li><li class="niveau-0"><a href="#2-le-manifeste-agile">2. Le manifeste Agile</a></li><li class="niveau-0"><a href="#3-le-cycle-devops-complet">3. Le cycle DevOps complet</a></li><li class="niveau-1"><a href="#les-8-phases">Les 8 phases</a></li><li class="niveau-1"><a href="#les-activités-transverses">Les activités transverses</a></li><li class="niveau-0"><a href="#4-la-culture-devops-létat-desprit">4. La culture DevOps (l’état d’esprit)</a></li><li class="niveau-0"><a href="#5-où-le-reste-de-la-formation-sinscrit">5. Où le reste de la formation s’inscrit</a></li><li class="niveau-0"><a href="#à-retenir-absolument">À retenir absolument</a></li><li class="niveau-0"><a href="#flashcards-révision">Flashcards (révision)</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Contexte</div></div><div class="callout-content">
+<p>Socle méthodologique du métier — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a>. La culture et le cycle qui chapeautent tout le reste de la formation. Côté pratique, voir <a href="../../01---terminal--and--scripting/récap/uber-notes" class="internal internal-link" data-slug="01---terminal--and--scripting/récap/uber-notes">Uber notes</a> (terminal et automatisation), <a href="../../04---réseau/cours/administration-de-serveurs" class="internal internal-link" data-slug="04---réseau/cours/administration-de-serveurs">Administration de serveurs</a> (exploitation) et <a href="../../10---ci-cd/récap/_recap-ci-cd" class="internal internal-link" data-slug="10---ci-cd/récap/_recap-ci-cd">_Recap CI-CD</a> (Build → Deploy automatisés).</p>
+</div></div></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En une phrase</div></div><div class="callout-content">
+<p>Le <strong>DevOps</strong> rapproche les développeurs (Dev) et l’exploitation (Ops) pour livrer <strong>plus vite, plus souvent et plus sûrement</strong>, grâce à l’<strong>automatisation</strong> et à une boucle d’<strong>amélioration continue</strong> — porté par l’état d’esprit <strong>Agile</strong> (flexibilité, collaboration, feedback permanent).</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="1-pourquoi-le-devops--avant--après" data-heading="1. Pourquoi le DevOps ? (avant / après)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Pourquoi le DevOps ? (avant / après)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-pourquoi-le-devops--avant--après" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Historiquement, les équipes de <strong>développement</strong> (qui écrivent le code) et d’<strong>exploitation</strong> (qui le font tourner en production) travaillaient séparément — avec des objectifs opposés : les devs veulent livrer vite, les ops veulent de la stabilité. Résultat : le fameux « ça marche sur ma machine ». Le DevOps <strong>casse ce mur</strong>.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Avant DevOps</strong> ❌</th><th><strong>Après DevOps</strong> ✅</th></tr></thead><tbody><tr><td>Organisation</td><td>Dev et Ops <strong>séparés</strong></td><td>Équipes <strong>collaboratives et autonomes</strong></td></tr><tr><td>Cycles</td><td>longs et lents</td><td>raccourcis via <strong>automatisation</strong></td></tr><tr><td>Livraisons</td><td>rares, imprévisibles</td><td><strong>fréquentes et régulières</strong></td></tr><tr><td>Erreurs</td><td>humaines, fréquentes</td><td><strong>minimisées</strong> (tests auto)</td></tr><tr><td>Suivi</td><td>ponctuel</td><td><strong>monitoring temps réel</strong></td></tr><tr><td>Progrès</td><td>par à-coups</td><td><strong>amélioration continue</strong></td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Les 6 bénéfices à retenir</div></div><div class="callout-content">
+<p><strong>Collaboration</strong> (équipes soudées) · <strong>Rapidité</strong> (déploiements plus rapides) · <strong>Qualité</strong> (tests automatisés = moins de bugs) · <strong>Coûts</strong> (moins d’erreurs = moins de gaspillage) · <strong>Automatisation</strong> (tâches répétitives auto) · <strong>Monitoring</strong> (surveillance + amélioration continue).</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="2-le-manifeste-agile" data-heading="2. Le manifeste Agile"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Le manifeste Agile<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-le-manifeste-agile" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Le DevOps est l’héritier technique de l’<strong>Agile</strong>, une philosophie de gestion de projet (manifeste de 2001). Agile ne rejette pas la droite de chaque ligne — il <strong>privilégie</strong> la gauche.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>On privilégie…</th><th>…plutôt que</th><th>Pourquoi</th></tr></thead><tbody><tr><td><strong>Individus &amp; interactions</strong></td><td>les outils et processus</td><td>la communication directe est essentielle</td></tr><tr><td><strong>Logiciel fonctionnel</strong></td><td>une documentation excessive</td><td>livrer vite quelque chose d’utile</td></tr><tr><td><strong>Collaboration avec le client</strong></td><td>la négociation contractuelle</td><td>des solutions alignées sur les vrais besoins</td></tr><tr><td><strong>S’adapter au changement</strong></td><td>suivre un plan figé</td><td>la flexibilité rend compétitif</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Agile en 3 mots</div></div><div class="callout-content">
+<p><strong>Flexibilité · Collaboration · Feedback permanent.</strong> On avance par petits incréments, on montre tôt, on ajuste souvent.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="3-le-cycle-devops-complet" data-heading="3. Le cycle DevOps complet"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Le cycle DevOps complet<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-le-cycle-devops-complet" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Le cycle est une <strong>boucle infinie</strong> (symbole ∞) : on ne « finit » jamais, on itère. Les 8 étapes principales se lisent en deux moitiés — <strong>Dev</strong> (à gauche, construire) et <strong>Ops</strong> (à droite, exploiter) — plus des activités <strong>transverses</strong>.</p></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  subgraph DEV[\&quot;DEV : construire\&quot;]\n    P[\&quot;1. Plan\&quot;] --> C[\&quot;2. Code\&quot;] --> B[\&quot;3. Build\&quot;] --> T[\&quot;4. Test\&quot;]\n  end\n  subgraph OPS[\&quot;OPS : exploiter\&quot;]\n    R[\&quot;5. Release\&quot;] --> D[\&quot;6. Deploy\&quot;] --> O[\&quot;7. Operate\&quot;] --> M[\&quot;8. Monitor\&quot;]\n  end\n  T --> R\n  M -. \&quot;feedback : on recommence (boucle ∞)\&quot; .-> P\n  X[\&quot;Transverses : Manage · Secure · Defend\&quot;]\n  classDef ci fill:#dbeafe,stroke:#2563eb,color:#111827\n  classDef cd fill:#dcfce7,stroke:#16a34a,color:#111827\n  class B,T ci\n  class R,D cd&quot;">flowchart LR
+  subgraph DEV[&quot;DEV : construire&quot;]
+    P[&quot;1. Plan&quot;] --> C[&quot;2. Code&quot;] --> B[&quot;3. Build&quot;] --> T[&quot;4. Test&quot;]
+  end
+  subgraph OPS[&quot;OPS : exploiter&quot;]
+    R[&quot;5. Release&quot;] --> D[&quot;6. Deploy&quot;] --> O[&quot;7. Operate&quot;] --> M[&quot;8. Monitor&quot;]
+  end
+  T --> R
+  M -. &quot;feedback : on recommence (boucle ∞)&quot; .-> P
+  X[&quot;Transverses : Manage · Secure · Defend&quot;]
+  classDef ci fill:#dbeafe,stroke:#2563eb,color:#111827
+  classDef cd fill:#dcfce7,stroke:#16a34a,color:#111827
+  class B,T ci
+  class R,D cd</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Lecture du schéma</div></div><div class="callout-content">
+<p>En <strong>bleu</strong>, ce que la <strong>CI</strong> automatise (Build + Test). En <strong>vert</strong>, ce que le <strong>CD</strong> automatise (Release + Deploy). Les activités transverses (<strong>Manage, Secure, Defend</strong>) accompagnent <strong>toutes</strong> les phases.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="les-8-phases" data-heading="Les 8 phases"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les 8 phases<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-8-phases" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>#</th><th>Phase</th><th>Objectif</th><th>Actions clés</th></tr></thead><tbody><tr><td>1</td><td><strong>PLAN</strong></td><td>définir la vision</td><td>portée, exigences, plan stratégique, délais &amp; ressources</td></tr><tr><td>2</td><td><strong>CODE</strong></td><td>écrire le code</td><td>développement, normes, <strong>revues de code</strong>, lisibilité</td></tr><tr><td>3</td><td><strong>BUILD</strong></td><td>compiler/packager</td><td>code → exécutable, résoudre les dépendances, vérifier l’intégrité</td></tr><tr><td>4</td><td><strong>TEST</strong></td><td>garantir la qualité</td><td>unitaires, intégration, régression, performance</td></tr><tr><td>5</td><td><strong>RELEASE</strong></td><td>préparer la prod</td><td>packages, documentation, configs, approbations</td></tr><tr><td>6</td><td><strong>DEPLOY</strong></td><td>mettre en production</td><td>déploiement automatisé, <strong>zéro interruption</strong> si possible</td></tr><tr><td>7</td><td><strong>OPERATE</strong></td><td>exploiter</td><td>gestion système, scalabilité, sauvegardes, disponibilité</td></tr><tr><td>8</td><td><strong>MONITOR</strong></td><td>analyser</td><td>métriques &amp; logs temps réel, détecter vite, réagir vite</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="les-activités-transverses" data-heading="Les activités transverses"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les activités transverses<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-activités-transverses" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Activité</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>MANAGE</strong></td><td>orchestrer : coordination des équipes, ressources, budget, parties prenantes</td></tr><tr><td><strong>SECURE</strong></td><td>sécurité <strong>intégrée dès le départ</strong> (pas ajoutée après) : vulnérabilités, patchs, données sensibles</td></tr><tr><td><strong>DEFEND</strong></td><td>défense active : surveillance sécurité temps réel, réponse aux incidents, prévention des violations</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Les 5 types de tests (phase TEST)</div></div><div class="callout-content">
+<p><strong>Unitaires</strong> (une fonction isolée) · <strong>Intégration</strong> (plusieurs fonctions ensemble) · <strong>Régression</strong> (vérifier que rien d’existant n’est cassé) · <strong>Performance</strong> (charge, rapidité) · <strong>Utilisateur</strong> (l’expérience réelle).</p>
+</div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le lien avec la CI/CD</div></div><div class="callout-content">
+<p><strong>CI</strong> (Intégration Continue) = automatiser Build + Test à chaque commit. <strong>CD</strong> (Déploiement Continu) = automatiser Release + Deploy. C’est la mise en musique concrète des phases 3 à 6 du cycle.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 data-heading="4. La culture DevOps (l'état d'esprit)" id="4-la-culture-devops-létat-desprit"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. La culture DevOps (l’état d’esprit)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-la-culture-devops-létat-desprit" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Au-delà des outils, le DevOps est d’abord une <strong>culture</strong> :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Responsabilité partagée</strong> : « tu construis, tu exploites » — l’équipe qui code est aussi concernée par la prod.</li>
+<li><span class="list-bullet"></span><strong>Automatiser tout ce qui est répétitif</strong> : moins d’erreurs humaines, plus de temps pour les tâches à valeur.</li>
+<li><span class="list-bullet"></span><strong>Échouer vite, apprendre vite</strong> : des petits lots fréquents, faciles à corriger.</li>
+<li><span class="list-bullet"></span><strong>Mesurer pour décider</strong> : les métriques (monitoring) guident les améliorations.</li>
+<li><span class="list-bullet"></span><strong>Amélioration continue</strong> : chaque itération rend la suivante meilleure.</li>
+</ul></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">DevOps n’est pas un poste isolé</div></div><div class="callout-content">
+<p>Ce n’est pas « la personne qui fait les déploiements ». C’est une <strong>façon de travailler ensemble</strong> : briser le silo Dev ↔ Ops, pas créer un troisième silo.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 data-heading="5. Où le reste de la formation s'inscrit" id="5-où-le-reste-de-la-formation-sinscrit"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Où le reste de la formation s’inscrit<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-où-le-reste-de-la-formation-sinscrit" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Chaque brique technique vue en cours est un <strong>outil au service d’une phase</strong> du cycle :</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Brique (tes notes)</th><th>Phase DevOps servie</th></tr></thead><tbody><tr><td>Scripting Bash, awk, sed, cron</td><td>automatisation transverse (Build, Operate)</td></tr><tr><td>Git (<a href="../../02---git/récap/_récap-git" class="internal internal-link" data-slug="02---git/récap/_récap-git">_Récap Git</a> : rebase, revert, reflog)</td><td><strong>Code</strong></td></tr><tr><td>Docker, Vagrant (<a href="../../07---docker/récap/_recap-docker" class="internal internal-link" data-slug="07---docker/récap/_recap-docker">_Recap Docker</a>, <a href="../../01---terminal--and--scripting/cours/vagrant" class="internal internal-link" data-slug="01---terminal--and--scripting/cours/vagrant">Vagrant</a>)</td><td><strong>Build / Deploy</strong> (environnements reproductibles)</td></tr><tr><td>CI/CD : GitLab CI, Azure DevOps, Jest, Cypress (<a href="../../10---ci-cd/récap/_recap-ci-cd" class="internal internal-link" data-slug="10---ci-cd/récap/_recap-ci-cd">_Recap CI-CD</a>)</td><td><strong>Build / Test / Release / Deploy</strong> (automatisés)</td></tr><tr><td>Kubernetes, Helm (<a href="../../08---kubernetes/récap/_synthese-kubernetes" class="internal internal-link" data-slug="08---kubernetes/récap/_synthese-kubernetes">_Synthese Kubernetes</a>)</td><td><strong>Deploy / Operate</strong> (orchestration)</td></tr><tr><td>Jira, Agile (<a href="../../09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab" class="internal internal-link" data-slug="09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab">Jira - Ticketing &amp; Intégration GitLab</a>)</td><td><strong>Plan / Manage</strong></td></tr><tr><td>Bases de données (PostgreSQL…)</td><td><strong>Operate</strong> (données en prod)</td></tr><tr><td><code>pg_isready</code> + cron, monitoring</td><td><strong>Monitor</strong></td></tr><tr><td>SSH, Nginx, pare-feu</td><td><strong>Operate / Secure</strong></td></tr><tr><td>Réseau, VPN, DMZ</td><td><strong>Secure / Defend</strong></td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="à-retenir-absolument" data-heading="À retenir absolument"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>À retenir absolument<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#à-retenir-absolument" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ol"><ol>
+<li><strong>DevOps = Dev + Ops</strong> : casser le mur entre ceux qui codent et ceux qui exploitent, pour livrer <strong>vite, souvent, sûrement</strong>.</li>
+<li>Le cycle est une <strong>boucle infinie</strong> : Plan → Code → Build → Test → Release → Deploy → Operate → Monitor, puis on recommence.</li>
+<li><strong>Transverses</strong> : Manage (coordonner), Secure (sécurité intégrée), Defend (défense active).</li>
+<li><strong>Agile</strong> = flexibilité, collaboration, feedback — les 4 valeurs privilégient l’humain et le fonctionnel sur les process et la paperasse.</li>
+<li><strong>CI/CD</strong> = l’automatisation concrète des phases Build→Deploy.</li>
+<li>C’est d’abord une <strong>culture</strong> (responsabilité partagée, automatisation, amélioration continue), pas seulement des outils.</li>
+</ol></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="flashcards-révision" data-heading="Flashcards (révision)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Flashcards (révision)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#flashcards-révision" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Qu’est-ce que le DevOps en une phrase ?<br/>
+?<br/>
+Une culture et un ensemble de pratiques qui rapprochent développement (Dev) et exploitation (Ops) pour livrer plus vite, plus souvent et plus sûrement, via l’automatisation et l’amélioration continue.</p></div>
+<div class="el-p"><p>Quel problème le DevOps résout-il ?<br/>
+?<br/>
+Le silo entre Dev (qui veut livrer vite) et Ops (qui veut de la stabilité), source de cycles lents et d’erreurs — le fameux « ça marche sur ma machine ».</p></div>
+<div class="el-p"><p>Cite 3 bénéfices du DevOps. ? Parmi : collaboration, rapidité des déploiements, qualité (tests auto), réduction des coûts, automatisation, monitoring continu.</p></div>
+<div class="el-p"><p>Quelles sont les 4 valeurs du manifeste Agile ?<br/>
+?<br/>
+Individus &amp; interactions > outils ; logiciel fonctionnel > documentation ; collaboration client > négociation ; s’adapter au changement > suivre un plan.</p></div>
+<div class="el-p"><p>Quelles sont les 8 phases principales du cycle DevOps ?<br/>
+?<br/>
+Plan, Code, Build, Test, Release, Deploy, Operate, Monitor.</p></div>
+<div class="el-p"><p>Quelles sont les 3 activités transverses du cycle ?<br/>
+?<br/>
+Manage (coordonner), Secure (sécurité intégrée), Defend (défense active).</p></div>
+<div class="el-p"><p>Que fait la phase BUILD ?<br/>
+?<br/>
+Convertir le code source en exécutable/package, résoudre les dépendances et vérifier l’intégrité avant les tests.</p></div>
+<div class="el-p"><p>Quels sont les grands types de tests ?<br/>
+?<br/>
+Unitaires, intégration, régression, performance, utilisateur.</p></div>
+<div class="el-p"><p>Que signifie CI/CD et à quelles phases cela correspond-il ?<br/>
+?<br/>
+Intégration Continue (automatiser Build + Test) et Déploiement Continu (automatiser Release + Deploy) — soit les phases 3 à 6 du cycle.</p></div>
+<div class="el-p"><p>Pourquoi dit-on que la sécurité DevOps est « intégrée, pas ajoutée » ?<br/>
+?<br/>
+La phase Secure place la sécurité dès le départ et à chaque étape (vulnérabilités, patchs, données sensibles), au lieu de la traiter après coup.</p></div>
+<div class="el-p"><p>Le DevOps est-il un poste ou une façon de travailler ?<br/>
+?<br/>
+Une façon de travailler ensemble (culture de responsabilité partagée), pas un troisième silo ni « la personne des déploiements ».</p></div>
+<div class="el-p"><p>Pourquoi le cycle DevOps est-il représenté par une boucle infinie ?<br/>
+?<br/>
+Parce qu’on n’a jamais « fini » : on itère en continu (amélioration continue), chaque tour alimentant le suivant via le monitoring.</p></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/agile" class="internal tag-link">agile</a></li><li><a href="../../tags/ci-cd" class="internal tag-link">ci-cd</a></li><li><a href="../../tags/culture" class="internal tag-link">culture</a></li><li><a href="../../tags/methodologie" class="internal tag-link">methodologie</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#1-pourquoi-le-devops--avant--après" data-for="1-pourquoi-le-devops--avant--après">1. Pourquoi le DevOps ? (avant / après)</a></li><li class="depth-0"><a href="#2-le-manifeste-agile" data-for="2-le-manifeste-agile">2. Le manifeste Agile</a></li><li class="depth-0"><a href="#3-le-cycle-devops-complet" data-for="3-le-cycle-devops-complet">3. Le cycle DevOps complet</a></li><li class="depth-1"><a href="#les-8-phases" data-for="les-8-phases">Les 8 phases</a></li><li class="depth-1"><a href="#les-activités-transverses" data-for="les-activités-transverses">Les activités transverses</a></li><li class="depth-0"><a href="#4-la-culture-devops-létat-desprit" data-for="4-la-culture-devops-létat-desprit">4. La culture DevOps (l’état d’esprit)</a></li><li class="depth-0"><a href="#5-où-le-reste-de-la-formation-sinscrit" data-for="5-où-le-reste-de-la-formation-sinscrit">5. Où le reste de la formation s’inscrit</a></li><li class="depth-0"><a href="#à-retenir-absolument" data-for="à-retenir-absolument">À retenir absolument</a></li><li class="depth-0"><a href="#flashcards-révision" data-for="flashcards-révision">Flashcards (révision)</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../01---terminal--and--scripting/cours/cours-s1" class="internal">DevOps - Guide complet (cours S1)</a></li><li><a href="../../01---terminal--and--scripting/cours/le-cycle-devops" class="internal">Le cycle DevOps</a></li><li><a href="../../01---terminal--and--scripting/récap/uber-notes" class="internal">Uber notes - Terminal &amp; scripting</a></li><li><a href="../../01---terminal--and--scripting/" class="internal">01 · Terminal &amp; scripting</a></li><li><a href="../../09---gestion-de-projet--and--agile/récap/fiche-gestion-de-projet" class="internal">Fiche Gestion de projet</a></li><li><a href="../../09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab" class="internal">Jira — Ticketing &amp; Intégration GitLab</a></li><li><a href="../../galerie-des-schémas" class="internal">Galerie des schémas</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

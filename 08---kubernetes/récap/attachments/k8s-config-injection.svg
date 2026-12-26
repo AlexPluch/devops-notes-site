@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 770" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-weight:800; font-size:25px; fill:#0f172a; }
+      .sub   { font-size:14px; fill:#475569; }
+      .num   { font-weight:800; font-size:15px; fill:#7c4a00; }
+      .t     { font-weight:700; font-size:13.5px; }
+      .s     { font-size:12px; fill:#475569; }
+      .yk    { font-family:monospace; font-size:12px; fill:#fcd34d; }
+      .yv    { font-family:monospace; font-size:12px; fill:#e2e8f0; }
+      .mi    { font-family:monospace; font-size:12px; fill:#334155; }
+      .code  { fill:#1e293b; }
+      .rowcm { fill:#fffaf0; stroke:#d98a00; stroke-width:1.8; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="770" fill="#ffffff"/>
+  <text x="40" y="44" class="title">Injecter config &amp; secrets — les 3 méthodes</text>
+  <text x="40" y="68" class="sub">Un ConfigMap (non sensible) ou un Secret (sensible, base64) s'injecte de 3 façons dans un conteneur.</text>
+
+  <!-- source bar -->
+  <rect x="40" y="86" width="900" height="40" rx="10" fill="#fff3dc" stroke="#d98a00" stroke-width="1.5"/>
+  <text x="60" y="111" class="s" fill="#7c4a00"><tspan class="t" fill="#7c4a00">Source :</tspan>  ConfigMap = clés/valeurs de config · Secret = mêmes clés mais sensibles (base64). Les 3 méthodes ci-dessous valent pour les deux.</text>
+
+  <!-- ===== Méthode 1 : envFrom ===== -->
+  <rect x="40" y="140" width="900" height="104" rx="12" class="rowcm"/>
+  <text x="60" y="168" class="num">1 · envFrom</text>
+  <text x="60" y="188" class="t" fill="#1e293b">tout d'un coup</text>
+  <text x="60" y="208" class="s">toutes les clés →</text>
+  <text x="60" y="224" class="s">variables d'env</text>
+
+  <rect x="250" y="156" width="330" height="72" rx="8" class="code"/>
+  <text x="266" y="177" class="yk">envFrom:</text>
+  <text x="266" y="193" class="yv">-&#160;<tspan class="yk">secretRef:</tspan></text>
+  <text x="266" y="209" class="yv">&#160;&#160;&#160;&#160;name: mariadb-secret</text>
+
+  <path d="M600,192 L648,192" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="668" y="186" class="s" fill="#334155">Toutes les clés deviennent des</text>
+  <text x="668" y="203" class="s" fill="#334155">variables d'env d'un coup</text>
+  <text x="668" y="220" class="s" fill="#334155">(MYSQL_USER, MYSQL_PASSWORD…).</text>
+
+  <!-- ===== Méthode 2 : env/valueFrom ===== -->
+  <rect x="40" y="258" width="900" height="130" rx="12" class="rowcm"/>
+  <text x="60" y="286" class="num">2 · env / valueFrom</text>
+  <text x="60" y="306" class="t" fill="#1e293b">une clé précise</text>
+  <text x="60" y="326" class="s">une seule valeur →</text>
+  <text x="60" y="342" class="s">une variable nommée</text>
+
+  <rect x="250" y="274" width="330" height="98" rx="8" class="code"/>
+  <text x="266" y="295" class="yk">env:</text>
+  <text x="266" y="311" class="yv">- name: MESSAGE</text>
+  <text x="266" y="327" class="yv">&#160;&#160;<tspan class="yk">valueFrom:</tspan></text>
+  <text x="266" y="343" class="yv">&#160;&#160;&#160;&#160;configMapKeyRef:</text>
+  <text x="266" y="359" class="yv">&#160;&#160;&#160;&#160;&#160;&#160;name: motd-config</text>
+
+  <path d="M600,323 L648,323" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="668" y="317" class="s" fill="#334155">UNE clé choisie → UNE variable</text>
+  <text x="668" y="334" class="s" fill="#334155">précise. Pratique quand tu ne</text>
+  <text x="668" y="351" class="s" fill="#334155">veux pas tout importer.</text>
+
+  <!-- ===== Méthode 3 : volume subPath ===== -->
+  <rect x="40" y="402" width="900" height="166" rx="12" class="rowcm"/>
+  <text x="60" y="430" class="num">3 · volume</text>
+  <text x="60" y="450" class="t" fill="#1e293b">en fichier</text>
+  <text x="60" y="470" class="s">la clé devient</text>
+  <text x="60" y="486" class="s">un fichier monté</text>
+
+  <rect x="250" y="418" width="330" height="134" rx="8" class="code"/>
+  <text x="266" y="439" class="yk">volumeMounts:</text>
+  <text x="266" y="455" class="yv">- name: cfg</text>
+  <text x="266" y="471" class="yv">&#160;&#160;mountPath: /etc/nginx/nginx.conf</text>
+  <text x="266" y="487" class="yv">&#160;&#160;<tspan class="yk">subPath: nginx.conf</tspan></text>
+  <text x="266" y="507" class="yk">volumes:</text>
+  <text x="266" y="523" class="yv">- name: cfg</text>
+  <text x="266" y="539" class="yv">&#160;&#160;configMap: { name: proxy-config }</text>
+
+  <path d="M600,485 L648,485" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="668" y="470" class="s" fill="#334155">La clé devient un FICHIER dans</text>
+  <text x="668" y="487" class="s" fill="#334155">le conteneur (ex. nginx.conf).</text>
+  <text x="668" y="508" class="s" fill="#334155"><tspan class="t" fill="#7c4a00">subPath</tspan> = monte CE fichier seul,</text>
+  <text x="668" y="525" class="s" fill="#334155">sans écraser tout le dossier.</text>
+
+  <!-- ===== Pièges ===== -->
+  <rect x="40" y="584" width="900" height="166" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="60" y="610" class="t" fill="#b91c1c">Les 3 pièges vécus</text>
+
+  <text x="60" y="636" class="s" fill="#7f1d1d"><tspan class="t" fill="#b91c1c">• Indentation :</tspan> envFrom / env / volumeMounts vont DANS le conteneur (sous <tspan class="mi">- name:</tspan>, au niveau de <tspan class="mi">image:</tspan>).</text>
+  <text x="76" y="654" class="s" fill="#7f1d1d">Trop haut → <tspan class="mi">unknown field "spec.template.spec.envFrom"</tspan>.</text>
+
+  <text x="60" y="682" class="s" fill="#7f1d1d"><tspan class="t" fill="#b91c1c">• Objet absent :</tspan> référencer un Secret/ConfigMap qui n'existe pas → <tspan class="mi">CreateContainerConfigError</tspan>.</text>
+  <text x="76" y="700" class="s" fill="#7f1d1d">Diagnostic : <tspan class="mi">kubectl describe pod &lt;pod&gt;</tspan> → section Events dit lequel manque.</text>
+
+  <text x="60" y="728" class="s" fill="#7f1d1d"><tspan class="t" fill="#b91c1c">• Mise à jour :</tspan> modifier un ConfigMap/Secret ne se propage pas → <tspan class="mi">kubectl rollout restart deployment &lt;nom&gt;</tspan>.</text>
+</svg>

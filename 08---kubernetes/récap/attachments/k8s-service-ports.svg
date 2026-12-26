@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-weight:800; font-size:25px; fill:#0f172a; }
+      .sub   { font-size:14px; fill:#475569; }
+      .h     { font-weight:800; font-size:16px; fill:#0f172a; }
+      .t     { font-weight:700; font-size:14.5px; }
+      .s     { font-size:12px; fill:#475569; }
+      .mono  { font-family:monospace; font-size:12.5px; }
+      .flow  { font-size:12.5px; font-weight:700; fill:#334155; }
+      .svc   { fill:#e3efff; stroke:#1e6fd9; stroke-width:2.5; }
+      .pod   { fill:#e4f6ec; stroke:#1f9d55; stroke-width:2.5; }
+      .user  { fill:#eef2f7; stroke:#334155; stroke-width:2.5; }
+      .flowline { stroke:#334155; stroke-width:2.6; fill:none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="700" fill="#ffffff"/>
+  <text x="40" y="44" class="title">Les ports d'un Service &amp; les 3 types</text>
+  <text x="40" y="68" class="sub">Trois ports différents sur le chemin, et trois façons d'exposer un Service.</text>
+
+  <!-- ===== 1 · la chaîne de ports ===== -->
+  <text x="40" y="104" class="h">1 · La chaîne : port → targetPort → containerPort</text>
+
+  <!-- Client -->
+  <rect x="40" y="128" width="150" height="66" rx="12" class="user"/>
+  <text x="115" y="158" text-anchor="middle" class="t" fill="#0f172a">Client</text>
+  <text x="115" y="178" text-anchor="middle" class="s">curl / navigateur</text>
+
+  <path d="M190,161 L300,161" class="flowline" marker-end="url(#arrow)"/>
+  <text x="245" y="150" text-anchor="middle" class="flow" fill="#1e6fd9">port 80</text>
+
+  <!-- Service -->
+  <rect x="300" y="120" width="300" height="82" rx="12" class="svc"/>
+  <text x="450" y="147" text-anchor="middle" class="t" fill="#1e3a8a">Service backend</text>
+  <text x="450" y="172" text-anchor="middle" class="mono" fill="#1e3a8a">port: 80  →  targetPort: 8080</text>
+  <text x="450" y="191" text-anchor="middle" class="s">reçoit sur 80, renvoie vers 8080</text>
+
+  <path d="M600,161 L700,161" class="flowline" marker-end="url(#arrow)"/>
+  <text x="650" y="150" text-anchor="middle" class="flow" fill="#1f9d55">targetPort</text>
+
+  <!-- Pod -->
+  <rect x="700" y="128" width="240" height="66" rx="12" class="pod"/>
+  <text x="820" y="153" text-anchor="middle" class="t" fill="#14532d">Pod backend</text>
+  <text x="820" y="175" text-anchor="middle" class="mono" fill="#14532d">containerPort: 8080</text>
+  <text x="820" y="191" text-anchor="middle" class="s">l'appli écoute :8080</text>
+
+  <!-- definitions -->
+  <rect x="40" y="222" width="900" height="84" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="246" class="t" fill="#0f172a">Qui est qui</text>
+  <text x="60" y="270" class="s"><tspan class="mono" fill="#1e6fd9">port</tspan>  = la porte d'entrée du Service (ce que le client appelle).</text>
+  <text x="60" y="288" class="s"><tspan class="mono" fill="#1f9d55">targetPort</tspan>  = le port du pod visé — DOIT être égal au <tspan class="mono">containerPort</tspan>.</text>
+  <text x="520" y="270" class="s"><tspan class="mono" fill="#14532d">containerPort</tspan>  = le port réel où</text>
+  <text x="520" y="288" class="s">l'application écoute vraiment, dans le conteneur.</text>
+
+  <!-- bug callout -->
+  <rect x="40" y="316" width="900" height="56" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="60" y="339" class="t" fill="#92400e">Bug vécu (TechWave)</text>
+  <text x="60" y="360" class="s" fill="#78350f">L'appli écoutait :8080 mais targetPort/containerPort étaient à 5000 → 502 Bad Gateway. Vérifier le vrai port dans les logs : « Now listening on :8080 ».</text>
+
+  <line x1="40" y1="398" x2="940" y2="398" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ===== 2 · les 3 types ===== -->
+  <text x="40" y="430" class="h">2 · Les 3 types (chacun ÉTEND le précédent)</text>
+
+  <!-- ClusterIP -->
+  <rect x="40" y="448" width="900" height="62" rx="12" fill="#eff6ff" stroke="#1e6fd9" stroke-width="2"/>
+  <rect x="56" y="462" width="150" height="34" rx="8" fill="#1e6fd9"/>
+  <text x="131" y="484" text-anchor="middle" class="t" fill="#ffffff">ClusterIP</text>
+  <text x="224" y="474" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">défaut</tspan> — IP interne stable, joignable UNIQUEMENT dans le cluster.</text>
+  <text x="224" y="494" class="s">Pour les briques internes : base de données, backend. Pas d'accès depuis l'extérieur.</text>
+
+  <!-- NodePort -->
+  <rect x="40" y="520" width="900" height="62" rx="12" fill="#eff6ff" stroke="#1e6fd9" stroke-width="2"/>
+  <rect x="56" y="534" width="150" height="34" rx="8" fill="#2563eb"/>
+  <text x="131" y="556" text-anchor="middle" class="t" fill="#ffffff">NodePort</text>
+  <text x="224" y="546" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">= ClusterIP +</tspan> un port ouvert sur CHAQUE nœud (plage 30000–32767).</text>
+  <text x="224" y="566" class="s">Accès via <tspan class="mono">IP-du-noeud:nodePort</tspan> (ex. le 31163 de TechWave).</text>
+
+  <!-- LoadBalancer -->
+  <rect x="40" y="592" width="900" height="66" rx="12" fill="#eff6ff" stroke="#1e6fd9" stroke-width="2.5"/>
+  <rect x="56" y="606" width="150" height="38" rx="8" fill="#1d4ed8"/>
+  <text x="131" y="630" text-anchor="middle" class="t" fill="#ffffff">LoadBalancer</text>
+  <text x="224" y="620" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">= NodePort +</tspan> une IP externe fournie par le cloud, et répartit le trafic.</text>
+  <text x="224" y="640" class="s">Sur Minikube (pas de cloud) : EXTERNAL-IP reste &lt;pending&gt; → <tspan class="mono">minikube service &lt;svc&gt; --url</tspan></text>
+</svg>
