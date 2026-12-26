@@ -69,6 +69,7 @@ Site passé au crible (`/impeccable` : design 24/40, technique 12/20), puis corr
 - Fiche Réseau (`Récap/Fiche Réseau.md`, 9 min) : rédigée et publiée le 2026-12-26.
 - Fiche Git (`Récap/Fiche Git.md`, 8 min) : rédigée et publiée le 2026-12-26.
 - Fiches Terminal, Python, Backend, Bases de données et Gestion de projet (7 à 8 min chacune) : rédigées et publiées le 2026-12-26. **Les 11 modules ont leur fiche** (même modèle : 9 ou 10 parties, 10 questions repliées).
+- Notes corrigées et republiées le 2026-12-26 : guide Git (`git reset --hard <ID>` après `git reflog`, définition d'une branche), synthèse Kubernetes (rolling update réglé par `maxSurge` et `maxUnavailable`, rôle de la `readinessProbe`). Les deux flashcards Git correspondantes sont corrigées dans `devops-drill` : le site ne contient pas les `Quizz/`.
 
 ## Idée pour la suite (2026-12-21) : réalisée, voir le projet `devops-drill`
 Après le site : une petite app d'apprentissage DevOps aux mécaniques type Duolingo (leçons courtes, série de jours, répétition espacée, progression par module), nourrie par les quiz et flashcards du coffre (`Quizz/`, exclus du site pour l'instant). Projet à part, à cadrer (plan + choix techniques) quand le site sera fini. App originale, pas une copie de Duolingo (ni nom, ni visuel, ni mascotte).
