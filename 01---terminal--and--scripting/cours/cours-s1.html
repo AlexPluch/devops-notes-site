@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>DevOps - Guide complet (cours S1)</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="DevOps - Guide complet (cours S1)"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-10-07T22:00:00.000Z"/><meta property="article:modified_time" content="2026-10-07T22:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="DevOps - Guide complet (cours S1)"/><meta name="twitter:description" content="À savoir Cette note est un cours (cycle DevOps, OS, droits Linux, matériel) rangé dans le dossier Quizz."/><meta property="og:description" content="À savoir Cette note est un cours (cycle DevOps, OS, droits Linux, matériel) rangé dans le dossier Quizz."/><meta property="og:image:alt" content="À savoir Cette note est un cours (cycle DevOps, OS, droits Linux, matériel) rangé dans le dossier Quizz."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/cours/cours-s1"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/cours/cours-s1"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/cours/cours-s1"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="À savoir Cette note est un cours (cycle DevOps, OS, droits Linux, matériel) rangé dans le dossier Quizz."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/cours/cours-s1-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/cours/cours-s1-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/cours/cours-s1-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="01---terminal--and--scripting/cours/cours-s1" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-1" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-1" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../01---terminal--and--scripting/">01 · Terminal &amp; scripting</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../01---terminal--and--scripting/cours/">Cours</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">DevOps - Guide complet (cours S1)</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-10-07T22:00:00.000Z">08 oct. 2026</time><span>9 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#-table-des-matières">📚 Table des matières</a></li><li class="niveau-0"><a href="#-avantaprès-devops">🎯 Avant/Après DevOps</a></li><li class="niveau-1"><a href="#avant-devops-">Avant DevOps ❌</a></li><li class="niveau-1"><a href="#après-devops-">Après DevOps ✅</a></li><li class="niveau-1"><a href="#avantages-devops">Avantages DevOps</a></li><li class="niveau-0"><a href="#-manifeste-agile">📋 Manifeste Agile</a></li><li class="niveau-1"><a href="#4-valeurs-fondamentales">4 Valeurs Fondamentales</a></li><li class="niveau-0"><a href="#-cycle-devops-complet">🔁 Cycle DevOps Complet</a></li><li class="niveau-1"><a href="#1️⃣-plan-planification">1️⃣ PLAN (Planification)</a></li><li class="niveau-1"><a href="#2️⃣-code-développement">2️⃣ CODE (Développement)</a></li><li class="niveau-1"><a href="#3️⃣-build-construction">3️⃣ BUILD (Construction)</a></li><li class="niveau-1"><a href="#4️⃣-test-tests">4️⃣ TEST (Tests)</a></li><li class="niveau-1"><a href="#5️⃣-release-publication">5️⃣ RELEASE (Publication)</a></li><li class="niveau-1"><a href="#6️⃣-deploy-déploiement">6️⃣ DEPLOY (Déploiement)</a></li><li class="niveau-1"><a href="#7️⃣-operate-exploitation">7️⃣ OPERATE (Exploitation)</a></li><li class="niveau-1"><a href="#8️⃣-monitor-surveillance">8️⃣ MONITOR (Surveillance)</a></li><li class="niveau-1"><a href="#️-manage-gestion">🎛️ MANAGE (Gestion)</a></li><li class="niveau-1"><a href="#-secure-sécurité">🔐 SECURE (Sécurité)</a></li><li class="niveau-1"><a href="#️-defend-défense">🛡️ DEFEND (Défense)</a></li><li class="niveau-0"><a href="#️-systèmes-dexploitation">🖥️ Systèmes d’Exploitation</a></li><li class="niveau-1"><a href="#les-trois-grandes-familles">Les Trois Grandes Familles</a></li><li class="niveau-0"><a href="#-distributions-linux">📦 Distributions Linux</a></li><li class="niveau-1"><a href="#famille-debian">Famille Debian</a></li><li class="niveau-1"><a href="#famille-red-hat">Famille Red Hat</a></li><li class="niveau-1"><a href="#famille-arch">Famille Arch</a></li><li class="niveau-1"><a href="#famille-suse">Famille SUSE</a></li><li class="niveau-1"><a href="#-debian-13--trixie-">🎯 Debian 13 « Trixie »</a></li><li class="niveau-0"><a href="#-utilisateurs-groupes-et-droits-linux">👥 Utilisateurs, Groupes et Droits Linux</a></li><li class="niveau-1"><a href="#-pourquoi-les-droits-">🔐 Pourquoi les droits ?</a></li><li class="niveau-1"><a href="#-types-dutilisateurs">👤 Types d’utilisateurs</a></li><li class="niveau-1"><a href="#-groupes">🎯 Groupes</a></li><li class="niveau-1"><a href="#-trois-types-dutilisateurs-dans-les-droits">📊 Trois types d’utilisateurs dans les droits</a></li><li class="niveau-1"><a href="#-les-trois-droits-possibles">🔑 Les trois droits possibles</a></li><li class="niveau-1"><a href="#-afficher-les-droits">📋 Afficher les droits</a></li><li class="niveau-1"><a href="#️-modifier-les-droits">⚙️ Modifier les droits</a></li><li class="niveau-1"><a href="#-modifier-propriétairegroupe">👤 Modifier propriétaire/groupe</a></li><li class="niveau-1"><a href="#-connaître-ses-groupes">🔍 Connaître ses groupes</a></li><li class="niveau-1"><a href="#-utiliser-sudo">🚀 Utiliser sudo</a></li><li class="niveau-0"><a href="#️-matériel-informatique">🖨️ Matériel Informatique</a></li><li class="niveau-1"><a href="#histoire">Histoire</a></li><li class="niveau-1"><a href="#6-composants-essentiels">6 Composants Essentiels</a></li><li class="niveau-0"><a href="#-résumé-complet">📚 Résumé complet</a></li><li class="niveau-0"><a href="#-droits-linux---pense-bête">🔐 Droits Linux - Pense-bête</a></li><li class="niveau-0"><a href="#-points-clés-à-retenir">🎯 Points clés à retenir</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">À savoir</div></div><div class="callout-content">
+<p>Cette note est un <strong>cours</strong> (cycle DevOps, OS, droits Linux, matériel) rangé dans le dossier <code>Quizz</code>. Elle double en partie <a href="../../01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture" class="internal internal-link" data-slug="01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture">DevOps - Cycle, Agile &amp; culture</a> et <a href="../../01---terminal--and--scripting/récap/uber-notes" class="internal internal-link" data-slug="01---terminal--and--scripting/récap/uber-notes">Uber notes</a>, plus complets et à jour. Tu peux la déplacer dans <code>Cours/</code> si tu veux.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-table-des-matières" data-heading="📚 Table des matières"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>📚 Table des matières<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-table-des-matières" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ol"><ol>
+<li>Avant/Après DevOps</li>
+<li>Manifeste Agile</li>
+<li>Cycle DevOps Complet</li>
+<li>Systèmes d’Exploitation</li>
+<li>Utilisateurs &amp; Droits Linux</li>
+<li>Matériel Informatique</li>
+</ol></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-avantaprès-devops" data-heading="🎯 Avant/Après DevOps"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🎯 Avant/Après DevOps<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-avantaprès-devops" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="avant-devops-" data-heading="Avant DevOps ❌"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Avant DevOps ❌<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#avant-devops-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Développement et exploitation <strong>séparés</strong></li>
+<li><span class="list-bullet"></span>Cycles <strong>longs et lents</strong></li>
+<li><span class="list-bullet"></span>Communication fragmentée</li>
+<li><span class="list-bullet"></span>Erreurs humaines fréquentes</li>
+<li><span class="list-bullet"></span>Délais imprévisibles</li>
+</ul></div>
+<div class="el-h3"><h3 id="après-devops-" data-heading="Après DevOps ✅"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Après DevOps ✅<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#après-devops-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Équipes <strong>collaboratives et autonomes</strong></li>
+<li><span class="list-bullet"></span>Cycles raccourcis via <strong>automatisation</strong></li>
+<li><span class="list-bullet"></span>Livraisons <strong>fréquentes et régulières</strong></li>
+<li><span class="list-bullet"></span>Erreurs humaines <strong>minimisées</strong></li>
+<li><span class="list-bullet"></span>Surveillance <strong>temps réel</strong></li>
+<li><span class="list-bullet"></span>Amélioration <strong>continue</strong></li>
+</ul></div>
+<div class="el-h3"><h3 id="avantages-devops" data-heading="Avantages DevOps"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Avantages DevOps<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#avantages-devops" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Avantage</th><th>Description</th></tr></thead><tbody><tr><td><strong>Collaboration</strong></td><td>Équipes soudées et fluides</td></tr><tr><td><strong>Rapidité</strong></td><td>Déploiements plus rapides</td></tr><tr><td><strong>Qualité</strong></td><td>Tests automatisés = moins de bugs</td></tr><tr><td><strong>Coûts</strong></td><td>Moins d’erreurs = moins de gaspillage</td></tr><tr><td><strong>Automatisation</strong></td><td>Tâches répétitives auto-exécutées</td></tr><tr><td><strong>Monitoring</strong></td><td>Surveillance et amélioration continue</td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-manifeste-agile" data-heading="📋 Manifeste Agile"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>📋 Manifeste Agile<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-manifeste-agile" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="4-valeurs-fondamentales" data-heading="4 Valeurs Fondamentales"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4 Valeurs Fondamentales<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-valeurs-fondamentales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Priorité</th><th>Description</th></tr></thead><tbody><tr><td><strong>Individus &amp; interactions</strong> > Outils et processus</td><td>Communication directe = essentielle</td></tr><tr><td><strong>Logiciel fonctionnel</strong> > Documentation excessive</td><td>Livraison rapide et utile</td></tr><tr><td><strong>Collaboration client</strong> > Négociation stricte</td><td>Solutions alignées sur les besoins</td></tr><tr><td><strong>S’adapter au changement</strong> > Respecter un plan fixe</td><td>Flexibilité = compétitif</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Résumé</strong> : Agile = flexibilité, collaboration, feedback permanent</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-cycle-devops-complet" data-heading="🔁 Cycle DevOps Complet"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🔁 Cycle DevOps Complet<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-cycle-devops-complet" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="1️⃣-plan-planification" data-heading="1️⃣ PLAN (Planification)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1️⃣ PLAN (Planification)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1️⃣-plan-planification" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Définir la vision et les objectifs</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Planifier la portée du travail</li>
+<li><span class="list-bullet"></span>Déterminer les exigences</li>
+<li><span class="list-bullet"></span>Établir un plan stratégique</li>
+<li><span class="list-bullet"></span>Communiquer avec l’équipe</li>
+<li><span class="list-bullet"></span>Définir délais et ressources</li>
+</ul></div>
+<div class="el-p"><p>✓ Planification = essentielle pour la clarté</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="2️⃣-code-développement" data-heading="2️⃣ CODE (Développement)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2️⃣ CODE (Développement)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2️⃣-code-développement" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Écrire le code source</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Développeurs écrivent et révisent le code</li>
+<li><span class="list-bullet"></span>Respecter les normes de codage</li>
+<li><span class="list-bullet"></span>Revues de code</li>
+<li><span class="list-bullet"></span>Code lisible et maintenable</li>
+<li><span class="list-bullet"></span>Idées → logiciel fonctionnel</li>
+</ul></div>
+<div class="el-p"><p>✓ Code de qualité = base du succès</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="3️⃣-build-construction" data-heading="3️⃣ BUILD (Construction)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3️⃣ BUILD (Construction)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3️⃣-build-construction" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Compiler et préparer</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Convertir code source en exécutable/package</li>
+<li><span class="list-bullet"></span>Résoudre les dépendances</li>
+<li><span class="list-bullet"></span>Vérifier l’intégrité</li>
+<li><span class="list-bullet"></span>Préparer au déploiement</li>
+</ul></div>
+<div class="el-p"><p>✓ Build réussi = prêt pour test</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="4️⃣-test-tests" data-heading="4️⃣ TEST (Tests)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4️⃣ TEST (Tests)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4️⃣-test-tests" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Garantir la qualité et fiabilité</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Tests unitaires (une fonction)</li>
+<li><span class="list-bullet"></span>Tests d’intégration (plusieurs fonctions)</li>
+<li><span class="list-bullet"></span>Tests de régression (rien cassé ?)</li>
+<li><span class="list-bullet"></span>Tests de performance</li>
+<li><span class="list-bullet"></span>Identifier et corriger les bugs</li>
+</ul></div>
+<div class="el-p"><p><strong>Types de tests</strong> :</p></div>
+<div class="el-pre"><pre><code>├── Unitaires
+├── Intégration
+├── Régression
+├── Performance
+└── Utilisateur
+</code></pre></div>
+<div class="el-p"><p>✓ Tester = prévenir les problèmes</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="5️⃣-release-publication" data-heading="5️⃣ RELEASE (Publication)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5️⃣ RELEASE (Publication)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5️⃣-release-publication" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Préparer pour production</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Créer des packages de déploiement</li>
+<li><span class="list-bullet"></span>Documentation</li>
+<li><span class="list-bullet"></span>Gestion des configurations</li>
+<li><span class="list-bullet"></span>Obtenir les approbations</li>
+<li><span class="list-bullet"></span>Version stable prête</li>
+</ul></div>
+<div class="el-p"><p>✓ Release = vérifier avant d’envoyer</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="6️⃣-deploy-déploiement" data-heading="6️⃣ DEPLOY (Déploiement)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6️⃣ DEPLOY (Déploiement)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6️⃣-deploy-déploiement" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Mettre en production</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Déployer sur serveurs de production</li>
+<li><span class="list-bullet"></span>Déploiement automatisé et sans interruption</li>
+<li><span class="list-bullet"></span>Minimiser les perturbations</li>
+<li><span class="list-bullet"></span>Zero-downtime deployment si possible</li>
+</ul></div>
+<div class="el-p"><p>✓ Déploiement = passer en live</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="7️⃣-operate-exploitation" data-heading="7️⃣ OPERATE (Exploitation)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7️⃣ OPERATE (Exploitation)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7️⃣-operate-exploitation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Gérer l’infrastructure en production</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Gestion continue du système</li>
+<li><span class="list-bullet"></span>Surveillance en temps réel</li>
+<li><span class="list-bullet"></span>Gestion des incidents</li>
+<li><span class="list-bullet"></span>Scalabilité</li>
+<li><span class="list-bullet"></span>Sauvegardes et récupération</li>
+<li><span class="list-bullet"></span>Disponibilité et performances</li>
+</ul></div>
+<div class="el-p"><p>✓ Operate = garder le système en vie</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="8️⃣-monitor-surveillance" data-heading="8️⃣ MONITOR (Surveillance)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8️⃣ MONITOR (Surveillance)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8️⃣-monitor-surveillance" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Analyser les performances</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Surveillance permanente</li>
+<li><span class="list-bullet"></span>Métriques et journaux en temps réel</li>
+<li><span class="list-bullet"></span>Détecter les problèmes rapidement</li>
+<li><span class="list-bullet"></span>Réaction rapide = moins d’arrêt</li>
+<li><span class="list-bullet"></span>Expérience utilisateur optimale</li>
+</ul></div>
+<div class="el-p"><p>✓ Monitor = prévenir avant de réagir</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="️-manage-gestion" data-heading="🎛️ MANAGE (Gestion)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🎛️ MANAGE (Gestion)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#️-manage-gestion" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Coordonner le cycle</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Coordination des équipes</li>
+<li><span class="list-bullet"></span>Planification des ressources</li>
+<li><span class="list-bullet"></span>Gestion budgétaire</li>
+<li><span class="list-bullet"></span>Communication avec parties prenantes</li>
+<li><span class="list-bullet"></span>Assurer fluidité du cycle</li>
+</ul></div>
+<div class="el-p"><p>✓ Manage = orchestrer tout</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="-secure-sécurité" data-heading="🔐 SECURE (Sécurité)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🔐 SECURE (Sécurité)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-secure-sécurité" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Protéger partout</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Identifier les vulnérabilités</li>
+<li><span class="list-bullet"></span>Mesures de sécurité dès le départ</li>
+<li><span class="list-bullet"></span>Sécurité à chaque étape</li>
+<li><span class="list-bullet"></span>Gestion des patchs</li>
+<li><span class="list-bullet"></span>Protéger données sensibles</li>
+</ul></div>
+<div class="el-p"><p>✓ Sécurité = intégrée, pas ajoutée</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="️-defend-défense" data-heading="🛡️ DEFEND (Défense)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🛡️ DEFEND (Défense)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#️-defend-défense" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Objectif</strong> : Défendre contre les menaces</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Surveillance de sécurité temps réel</li>
+<li><span class="list-bullet"></span>Réponse aux incidents de sécurité</li>
+<li><span class="list-bullet"></span>Contrôles de sécurité robustes</li>
+<li><span class="list-bullet"></span>Prévenir les violations</li>
+<li><span class="list-bullet"></span>Protéger l’application et données</li>
+</ul></div>
+<div class="el-p"><p>✓ Défense = surveillance active</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 data-heading="🖥️ Systèmes d'Exploitation" id="️-systèmes-dexploitation"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🖥️ Systèmes d’Exploitation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#️-systèmes-dexploitation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="les-trois-grandes-familles" data-heading="Les Trois Grandes Familles"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les Trois Grandes Familles<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-trois-grandes-familles" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><pre><code>Systèmes d'Exploitation
+├── Windows (Microsoft)
+│   ├── Windows 10/11 (Poste travail)
+│   └── Windows Server (Serveur)
+├── macOS (Apple)
+│   └── Spécifique aux Mac
+└── Linux (Open Source)
+    ├── Debian
+    ├── Red Hat
+    ├── Arch
+    └── SUSE
+</code></pre></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-distributions-linux" data-heading="📦 Distributions Linux"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>📦 Distributions Linux<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-distributions-linux" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="famille-debian" data-heading="Famille Debian"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Famille Debian<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#famille-debian" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Base</strong> : Stable, logiciel libre, APT</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Distribution</th><th>Usage</th></tr></thead><tbody><tr><td><strong>Debian</strong></td><td>Référence, très stable, respectable</td></tr><tr><td><strong>Ubuntu</strong></td><td>Convivial, pour débutants, mises à jour régulières</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="famille-red-hat" data-heading="Famille Red Hat"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Famille Red Hat<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#famille-red-hat" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Base</strong> : Entreprise, support payant</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Distribution</th><th>Usage</th></tr></thead><tbody><tr><td><strong>RHEL</strong></td><td>Entreprise, stabilité garantie</td></tr><tr><td><strong>CentOS</strong></td><td>Gratuit, compatible RHEL</td></tr><tr><td><strong>Fedora</strong></td><td>Communautaire, expérimental</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="famille-arch" data-heading="Famille Arch"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Famille Arch<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#famille-arch" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Base</strong> : Minimaliste, pour experts</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Distribution</th><th>Usage</th></tr></thead><tbody><tr><td><strong>Arch Linux</strong></td><td>Simple, personnalisable, utilisateurs avancés</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="famille-suse" data-heading="Famille SUSE"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Famille SUSE<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#famille-suse" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Base</strong> : Stabilité, YaST</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Distribution</th><th>Usage</th></tr></thead><tbody><tr><td><strong>openSUSE</strong></td><td>Stable, communautaire</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="-debian-13--trixie-" data-heading="🎯 Debian 13 « Trixie »"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🎯 Debian 13 « Trixie »<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-debian-13--trixie-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Version stable actuelle</strong> de Debian (Debian 12 « Bookworm » est l’ancienne stable)</li>
+<li><span class="list-bullet"></span>Vaste référentiel de logiciels</li>
+<li><span class="list-bullet"></span>Engagement envers logiciel libre</li>
+<li><span class="list-bullet"></span><strong>Base d’Ubuntu et autres</strong></li>
+<li><span class="list-bullet"></span>APT = gestionnaire paquets</li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-utilisateurs-groupes-et-droits-linux" data-heading="👥 Utilisateurs, Groupes et Droits Linux"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>👥 Utilisateurs, Groupes et Droits Linux<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-utilisateurs-groupes-et-droits-linux" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="-pourquoi-les-droits-" data-heading="🔐 Pourquoi les droits ?"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🔐 Pourquoi les droits ?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-pourquoi-les-droits-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Linux = <strong>multi-utilisateur</strong></p></div>
+<div class="el-p"><p><strong>Objectifs</strong> :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>⛔ Empêcher suppression accidentelle des fichiers d’autrui</li>
+<li><span class="list-bullet"></span>🔐 Empêcher l’accès à tout si pirate entre dans le système</li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 data-heading="👤 Types d'utilisateurs" id="-types-dutilisateurs"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>👤 Types d’utilisateurs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-types-dutilisateurs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><pre><code>Hiérarchie
+├── root (super-utilisateur)
+│   └── Administrateur système
+├── Utilisateurs réguliers
+│   └── Alice, Bob, Charlie...
+└── Utilisateurs système
+    └── Pour services (apache, nginx...)
+</code></pre></div>
+<div class="el-h4"><h4 id="root-le-super-utilisateur" data-heading="Root (le super-utilisateur)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Root (le super-utilisateur)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#root-le-super-utilisateur" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">whoami</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">  # Si tu vois &quot;root&quot;, tu as tous les pouvoirs !</span></span></code></pre></figure></div>
+<div class="el-p"><p>⚠️ À utiliser avec <strong>extrême prudence</strong></p></div>
+<div class="el-h3"><h3 id="-groupes" data-heading="🎯 Groupes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🎯 Groupes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-groupes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Rassemble plusieurs utilisateurs avec <strong>mêmes besoins d’accès</strong></p></div>
+<div class="el-p"><p><strong>Exemple</strong> : Groupe “marketing” = Alice + Bob + Charlie</p></div>
+<div class="el-p"><p>Chaque fichier appartient à :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Un propriétaire</strong> (utilisateur)</li>
+<li><span class="list-bullet"></span><strong>Un groupe</strong> (ensemble d’utilisateurs)</li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 data-heading="📊 Trois types d'utilisateurs dans les droits" id="-trois-types-dutilisateurs-dans-les-droits"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>📊 Trois types d’utilisateurs dans les droits<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-trois-types-dutilisateurs-dans-les-droits" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><pre><code>Notation : rwxrwxrwx
+           │││ │││ │││
+           │││ │││ └─→ others (o) = autres
+           │││ └─→ group (g) = groupe
+           └─→ user (u) = propriétaire
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Symbole</th><th>Nom</th><th>Description</th></tr></thead><tbody><tr><td><strong>u</strong></td><td>user</td><td>Le propriétaire</td></tr><tr><td><strong>g</strong></td><td>group</td><td>Le groupe</td></tr><tr><td><strong>o</strong></td><td>others</td><td>Les autres</td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="-les-trois-droits-possibles" data-heading="🔑 Les trois droits possibles"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🔑 Les trois droits possibles<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-les-trois-droits-possibles" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Symbole</th><th>Nom</th><th>Description</th></tr></thead><tbody><tr><td><strong>r</strong></td><td>read (4)</td><td>Lire fichier / Lister dossier</td></tr><tr><td><strong>w</strong></td><td>write (2)</td><td>Modifier le contenu / (dossier) créer-supprimer des entrées</td></tr><tr><td><strong>x</strong></td><td>execute (1)</td><td>Exécuter / Traverser dossier</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Exemple</strong> : <code>rwxr--r--</code></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Propriétaire : <strong>rwx</strong> (tous les droits = 7)</li>
+<li><span class="list-bullet"></span>Groupe : <strong>r—</strong> (lecture seulement = 4)</li>
+<li><span class="list-bullet"></span>Autres : <strong>r—</strong> (lecture seulement = 4)</li>
+<li><span class="list-bullet"></span><strong>Notation octale = 744</strong></li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="-afficher-les-droits" data-heading="📋 Afficher les droits"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>📋 Afficher les droits<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-afficher-les-droits" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">ls</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Résultat</strong> :</p></div>
+<div class="el-pre"><pre><code>-rwxr--r-- 1 alice dev 1234 mai 1 10:00 script.sh
+│││││││││
+├─ Type (- = fichier, d = dossier)
+├─ Propriétaire : rwx
+├─ Groupe : r--
+└─ Autres : r--
+</code></pre></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="️-modifier-les-droits" data-heading="⚙️ Modifier les droits"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>⚙️ Modifier les droits<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#️-modifier-les-droits" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-h4"><h4 id="notation-symbolique" data-heading="Notation Symbolique"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Notation Symbolique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#notation-symbolique" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> u=rwx,g=rx,o=r</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">  # user=rwx, group=rx, other=r</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> o=r</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # Autres = lecture seule</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> g+w</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # Ajouter écriture au groupe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> u-w</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # Retirer écriture au propriétaire</span></span></code></pre></figure></div>
+<div class="el-h4"><h4 id="notation-octale" data-heading="Notation Octale"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Notation Octale<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#notation-octale" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">r</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 4,</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> w</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 2,</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">rwx</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 7</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> (4+2+1)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">rw-</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 6</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> (4+2)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">r-x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 5</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> (4+1)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">r--</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 4</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">-wx</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 3</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> (2+1)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">-w-</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 2</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">--x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">---</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 0</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 744</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # rwxr--r--</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 755</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> script.sh</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # rwxr-xr-x</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 600</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> secret.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # rw-------</span></span></code></pre></figure></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="-modifier-propriétairegroupe" data-heading="👤 Modifier propriétaire/groupe"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>👤 Modifier propriétaire/groupe<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-modifier-propriétairegroupe" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Changer le propriétaire</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chown</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Changer le groupe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chgrp</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Changer les deux</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chown</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice:dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Récursivement sur dossier</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chown</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -R</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice:dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dossier/</span></span></code></pre></figure></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="-connaître-ses-groupes" data-heading="🔍 Connaître ses groupes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🔍 Connaître ses groupes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-connaître-ses-groupes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">id</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -ng</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # Groupe principal</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">id</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -nG</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # Tous les groupes</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">groups</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # Tous les groupes (raccourci)</span></span></code></pre></figure></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h3"><h3 id="-utiliser-sudo" data-heading="🚀 Utiliser sudo"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🚀 Utiliser sudo<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-utiliser-sudo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Pour certaines actions (installer, éditer fichiers système) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commande</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> install</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> htop</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> systemctl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> restart</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nginx</span></span></code></pre></figure></div>
+<div class="el-h4"><h4 id="peut-on-utiliser-sudo-" data-heading="Peut-on utiliser sudo ?"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Peut-on utiliser sudo ?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#peut-on-utiliser-sudo-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">id</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -nG</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">  # Si &quot;sudo&quot; apparaît = OUI</span></span></code></pre></figure></div>
+<div class="el-h4"><h4 id="️-bonnes-pratiques" data-heading="⚠️ Bonnes pratiques"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>⚠️ Bonnes pratiques<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#️-bonnes-pratiques" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>❌ Ne pas tout faire en sudo</li>
+<li><span class="list-bullet"></span>✓ Relire ta commande avant d’exécuter</li>
+<li><span class="list-bullet"></span>✓ Sudo <strong>uniquement si nécessaire</strong></li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="️-matériel-informatique" data-heading="🖨️ Matériel Informatique"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🖨️ Matériel Informatique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#️-matériel-informatique" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="histoire" data-heading="Histoire"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Histoire<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#histoire" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Alan Turing</strong> (années 1930) : Théorie</li>
+<li><span class="list-bullet"></span><strong>ENIAC</strong> (années 1940) : Premier ordinateur électronique</li>
+<li><span class="list-bullet"></span><strong>Aujourd’hui</strong> : Systèmes puissants et miniaturisés</li>
+</ul></div>
+<div class="el-h3"><h3 id="6-composants-essentiels" data-heading="6 Composants Essentiels"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6 Composants Essentiels<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-composants-essentiels" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><pre><code>Ordinateur
+├── 1. Carte mère (le cœur)
+├── 2. Processeur CPU (le cerveau)
+├── 3. Mémoire RAM (mémoire rapide)
+├── 4. Carte réseau (connexion)
+├── 5. Disque dur (stockage)
+└── 6. Processeur GPU (graphiques)
+</code></pre></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h4"><h4 id="1️⃣-carte-mère-motherboard" data-heading="1️⃣ Carte mère (Motherboard)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1️⃣ Carte mère (Motherboard)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1️⃣-carte-mère-motherboard" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>Rôle</strong> : Cœur du système</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Abrite et connecte <strong>tous les composants</strong></li>
+<li><span class="list-bullet"></span>Communication entre CPU, RAM, cartes d’extension</li>
+<li><span class="list-bullet"></span><strong>Sans elle</strong> = rien ne marche</li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h4"><h4 id="2️⃣-processeur-cpu" data-heading="2️⃣ Processeur (CPU)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2️⃣ Processeur (CPU)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2️⃣-processeur-cpu" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>Rôle</strong> : Cerveau de l’ordinateur</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Exécute les instructions</li>
+<li><span class="list-bullet"></span>Effectue calculs</li>
+<li><span class="list-bullet"></span>Coordonne les autres composants</li>
+<li><span class="list-bullet"></span><strong>Plus puissant</strong> = tâches complexes plus rapides</li>
+</ul></div>
+<div class="el-p"><p><strong>Exemples</strong> : Intel Core i7, AMD Ryzen</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h4"><h4 id="3️⃣-mémoire-vive-ram" data-heading="3️⃣ Mémoire vive (RAM)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3️⃣ Mémoire vive (RAM)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3️⃣-mémoire-vive-ram" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>Rôle</strong> : Mémoire temporaire</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Stocke données et programmes <strong>en cours d’utilisation</strong></li>
+<li><span class="list-bullet"></span>Accès très rapide</li>
+<li><span class="list-bullet"></span>Vidée à l’arrêt (perd son contenu sans courant)</li>
+<li><span class="list-bullet"></span><strong>Plus RAM</strong> = plus de tâches simultanées</li>
+</ul></div>
+<div class="el-p"><p><strong>Exemple</strong> : 16 GB RAM = gestion fluide</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h4"><h4 id="4️⃣-carte-réseau-network-card" data-heading="4️⃣ Carte réseau (Network Card)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4️⃣ Carte réseau (Network Card)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4️⃣-carte-réseau-network-card" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>Rôle</strong> : Connexion réseau</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Connecte l’ordinateur à <strong>Internet</strong> ou <strong>LAN</strong></li>
+<li><span class="list-bullet"></span>Transmet/reçoit données</li>
+<li><span class="list-bullet"></span>Permet communication entre appareils</li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h4"><h4 id="5️⃣-disque-dur-hddssd" data-heading="5️⃣ Disque dur (HDD/SSD)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5️⃣ Disque dur (HDD/SSD)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5️⃣-disque-dur-hddssd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>Rôle</strong> : Stockage à long terme</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Stocke :
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Système d’exploitation</li>
+<li><span class="list-bullet"></span>Applications</li>
+<li><span class="list-bullet"></span>Fichiers personnels</li>
+<li><span class="list-bullet"></span>Tout ce qui persiste à l’arrêt</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span><strong>SSD</strong> = plus rapide que HDD</li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h4"><h4 id="6️⃣-processeur-graphique-gpu" data-heading="6️⃣ Processeur graphique (GPU)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6️⃣ Processeur graphique (GPU)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6️⃣-processeur-graphique-gpu" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>Rôle</strong> : Traitement graphique</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Affichage sur écran</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Essentiel pour :
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Jeux vidéo</li>
+<li><span class="list-bullet"></span>Vidéo/montage</li>
+<li><span class="list-bullet"></span>Design graphique</li>
+<li><span class="list-bullet"></span>Applications gourmandes en GPU</li>
+</ul>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>Exemples</strong> : NVIDIA GeForce, AMD Radeon</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-résumé-complet" data-heading="📚 Résumé complet"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>📚 Résumé complet<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-résumé-complet" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Phase</th><th>Rôle</th><th>Action</th></tr></thead><tbody><tr><td><strong>PLAN</strong></td><td>Définir</td><td>Stratégie et objectifs</td></tr><tr><td><strong>CODE</strong></td><td>Développer</td><td>Écrire le code</td></tr><tr><td><strong>BUILD</strong></td><td>Compiler</td><td>Préparer l’exécutable</td></tr><tr><td><strong>TEST</strong></td><td>Valider</td><td>Tester la qualité</td></tr><tr><td><strong>RELEASE</strong></td><td>Préparer</td><td>Package final</td></tr><tr><td><strong>DEPLOY</strong></td><td>Déployer</td><td>Mise en production</td></tr><tr><td><strong>OPERATE</strong></td><td>Gérer</td><td>Infrastructure prod</td></tr><tr><td><strong>MONITOR</strong></td><td>Surveiller</td><td>Metrics en temps réel</td></tr><tr><td><strong>MANAGE</strong></td><td>Coordonner</td><td>Orchestrer tout</td></tr><tr><td><strong>SECURE</strong></td><td>Protéger</td><td>Sécurité intégrée</td></tr><tr><td><strong>DEFEND</strong></td><td>Défendre</td><td>Réaction aux menaces</td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-droits-linux---pense-bête" data-heading="🔐 Droits Linux - Pense-bête"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🔐 Droits Linux - Pense-bête<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-droits-linux---pense-bête" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Afficher droits</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">ls</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Modifier droits (octal)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 755</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # rwxr-xr-x</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 644</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # rw-r--r--</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 600</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> secret.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # rw-------</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Modifier droits (symbolique)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> u+x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> script.sh</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">         # Ajouter exec au propriétaire</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> g-w</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # Retirer write au groupe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> o=r</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # Autres = lecture seule</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Changer propriétaire</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chown</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Changer groupe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chgrp</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Sudo</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commande</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">               # Exécuter en admin</span></span></code></pre></figure></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="-points-clés-à-retenir" data-heading="🎯 Points clés à retenir"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>🎯 Points clés à retenir<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#-points-clés-à-retenir" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>✓ DevOps = collaboration dev + ops<br/>
+✓ Cycle DevOps = automatisé et continu<br/>
+✓ Agile = flexibilité et feedback<br/>
+✓ Linux = multi-utilisateur, sécurisé<br/>
+✓ Droits = protègent les données<br/>
+✓ Matériel = 6 composants essentiels<br/>
+✓ Debian 13 = stable et fiable<br/>
+✓ sudo = admin temporaire, à utiliser prudemment</p></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/agile" class="internal tag-link">agile</a></li><li><a href="../../tags/ci-cd" class="internal tag-link">ci-cd</a></li><li><a href="../../tags/linux" class="internal tag-link">linux</a></li><li><a href="../../tags/cours" class="internal tag-link">cours</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#-table-des-matières" data-for="-table-des-matières">📚 Table des matières</a></li><li class="depth-0"><a href="#-avantaprès-devops" data-for="-avantaprès-devops">🎯 Avant/Après DevOps</a></li><li class="depth-1"><a href="#avant-devops-" data-for="avant-devops-">Avant DevOps ❌</a></li><li class="depth-1"><a href="#après-devops-" data-for="après-devops-">Après DevOps ✅</a></li><li class="depth-1"><a href="#avantages-devops" data-for="avantages-devops">Avantages DevOps</a></li><li class="depth-0"><a href="#-manifeste-agile" data-for="-manifeste-agile">📋 Manifeste Agile</a></li><li class="depth-1"><a href="#4-valeurs-fondamentales" data-for="4-valeurs-fondamentales">4 Valeurs Fondamentales</a></li><li class="depth-0"><a href="#-cycle-devops-complet" data-for="-cycle-devops-complet">🔁 Cycle DevOps Complet</a></li><li class="depth-1"><a href="#1️⃣-plan-planification" data-for="1️⃣-plan-planification">1️⃣ PLAN (Planification)</a></li><li class="depth-1"><a href="#2️⃣-code-développement" data-for="2️⃣-code-développement">2️⃣ CODE (Développement)</a></li><li class="depth-1"><a href="#3️⃣-build-construction" data-for="3️⃣-build-construction">3️⃣ BUILD (Construction)</a></li><li class="depth-1"><a href="#4️⃣-test-tests" data-for="4️⃣-test-tests">4️⃣ TEST (Tests)</a></li><li class="depth-1"><a href="#5️⃣-release-publication" data-for="5️⃣-release-publication">5️⃣ RELEASE (Publication)</a></li><li class="depth-1"><a href="#6️⃣-deploy-déploiement" data-for="6️⃣-deploy-déploiement">6️⃣ DEPLOY (Déploiement)</a></li><li class="depth-1"><a href="#7️⃣-operate-exploitation" data-for="7️⃣-operate-exploitation">7️⃣ OPERATE (Exploitation)</a></li><li class="depth-1"><a href="#8️⃣-monitor-surveillance" data-for="8️⃣-monitor-surveillance">8️⃣ MONITOR (Surveillance)</a></li><li class="depth-1"><a href="#️-manage-gestion" data-for="️-manage-gestion">🎛️ MANAGE (Gestion)</a></li><li class="depth-1"><a href="#-secure-sécurité" data-for="-secure-sécurité">🔐 SECURE (Sécurité)</a></li><li class="depth-1"><a href="#️-defend-défense" data-for="️-defend-défense">🛡️ DEFEND (Défense)</a></li><li class="depth-0"><a href="#️-systèmes-dexploitation" data-for="️-systèmes-dexploitation">🖥️ Systèmes d’Exploitation</a></li><li class="depth-1"><a href="#les-trois-grandes-familles" data-for="les-trois-grandes-familles">Les Trois Grandes Familles</a></li><li class="depth-0"><a href="#-distributions-linux" data-for="-distributions-linux">📦 Distributions Linux</a></li><li class="depth-1"><a href="#famille-debian" data-for="famille-debian">Famille Debian</a></li><li class="depth-1"><a href="#famille-red-hat" data-for="famille-red-hat">Famille Red Hat</a></li><li class="depth-1"><a href="#famille-arch" data-for="famille-arch">Famille Arch</a></li><li class="depth-1"><a href="#famille-suse" data-for="famille-suse">Famille SUSE</a></li><li class="depth-1"><a href="#-debian-13--trixie-" data-for="-debian-13--trixie-">🎯 Debian 13 « Trixie »</a></li><li class="depth-0"><a href="#-utilisateurs-groupes-et-droits-linux" data-for="-utilisateurs-groupes-et-droits-linux">👥 Utilisateurs, Groupes et Droits Linux</a></li><li class="depth-1"><a href="#-pourquoi-les-droits-" data-for="-pourquoi-les-droits-">🔐 Pourquoi les droits ?</a></li><li class="depth-1"><a href="#-types-dutilisateurs" data-for="-types-dutilisateurs">👤 Types d’utilisateurs</a></li><li class="depth-1"><a href="#-groupes" data-for="-groupes">🎯 Groupes</a></li><li class="depth-1"><a href="#-trois-types-dutilisateurs-dans-les-droits" data-for="-trois-types-dutilisateurs-dans-les-droits">📊 Trois types d’utilisateurs dans les droits</a></li><li class="depth-1"><a href="#-les-trois-droits-possibles" data-for="-les-trois-droits-possibles">🔑 Les trois droits possibles</a></li><li class="depth-1"><a href="#-afficher-les-droits" data-for="-afficher-les-droits">📋 Afficher les droits</a></li><li class="depth-1"><a href="#️-modifier-les-droits" data-for="️-modifier-les-droits">⚙️ Modifier les droits</a></li><li class="depth-1"><a href="#-modifier-propriétairegroupe" data-for="-modifier-propriétairegroupe">👤 Modifier propriétaire/groupe</a></li><li class="depth-1"><a href="#-connaître-ses-groupes" data-for="-connaître-ses-groupes">🔍 Connaître ses groupes</a></li><li class="depth-1"><a href="#-utiliser-sudo" data-for="-utiliser-sudo">🚀 Utiliser sudo</a></li><li class="depth-0"><a href="#️-matériel-informatique" data-for="️-matériel-informatique">🖨️ Matériel Informatique</a></li><li class="depth-1"><a href="#histoire" data-for="histoire">Histoire</a></li><li class="depth-1"><a href="#6-composants-essentiels" data-for="6-composants-essentiels">6 Composants Essentiels</a></li><li class="depth-0"><a href="#-résumé-complet" data-for="-résumé-complet">📚 Résumé complet</a></li><li class="depth-0"><a href="#-droits-linux---pense-bête" data-for="-droits-linux---pense-bête">🔐 Droits Linux - Pense-bête</a></li><li class="depth-0"><a href="#-points-clés-à-retenir" data-for="-points-clés-à-retenir">🎯 Points clés à retenir</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../01---terminal--and--scripting/" class="internal">01 · Terminal &amp; scripting</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>AWS — Databases (relationnel, RDS, Aurora, DynamoDB, bases spécialisées)</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="AWS — Databases (relationnel, RDS, Aurora, DynamoDB, bases spécialisées)"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-12-09T23:00:00.000Z"/><meta property="article:modified_time" content="2026-12-09T23:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="AWS — Databases (relationnel, RDS, Aurora, DynamoDB, bases spécialisées)"/><meta name="twitter:description" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Storage, AWS - CDN."/><meta property="og:description" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Storage, AWS - CDN."/><meta property="og:image:alt" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Storage, AWS - CDN."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---databases"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---databases"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---databases"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Contexte Module AWS — La Capsule. Cours du 2026-12-10. Récap du module : _Recap AWS. Avant : AWS - Storage, AWS - CDN."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---databases-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---databases-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/11---aws/cours/aws---databases-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="11---aws/cours/aws---databases" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-81" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-81" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../11---aws/">11 · AWS</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../11---aws/cours/">Cours</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">AWS — Databases (relationnel, RDS, Aurora, DynamoDB, bases spécialisées)</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-09T23:00:00.000Z">10 déc. 2026</time><span>15 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#ce-que-tu-sauras-faire">Ce que tu sauras faire</a></li><li class="niveau-0"><a href="#la-base-relationnelle">La base relationnelle</a></li><li class="niveau-1"><a href="#le-modèle">Le modèle</a></li><li class="niveau-1"><a href="#sql-et-jointures">SQL et jointures</a></li><li class="niveau-1"><a href="#les-sgbdr-rdbms">Les SGBDR (RDBMS)</a></li><li class="niveau-1"><a href="#pourquoi-le-relationnel">Pourquoi le relationnel</a></li><li class="niveau-1"><a href="#cas-dusage">Cas d’usage</a></li><li class="niveau-0"><a href="#géré-ou-non-géré">Géré ou non géré</a></li><li class="niveau-0"><a href="#amazon-rds">Amazon RDS</a></li><li class="niveau-1"><a href="#linstance-de-base-de-données">L’instance de base de données</a></li><li class="niveau-1"><a href="#le-stockage">Le stockage</a></li><li class="niveau-1"><a href="#le-réseau--rds-dans-un-vpc">Le réseau : RDS dans un VPC</a></li><li class="niveau-1"><a href="#les-sauvegardes">Les sauvegardes</a></li><li class="niveau-1"><a href="#multi-az--la-haute-disponibilité">Multi-AZ : la haute disponibilité</a></li><li class="niveau-1"><a href="#la-sécurité">La sécurité</a></li><li class="niveau-0"><a href="#les-bases-spécialisées-purpose-built">Les bases spécialisées (purpose-built)</a></li><li class="niveau-0"><a href="#amazon-dynamodb">Amazon DynamoDB</a></li><li class="niveau-1"><a href="#les-composants">Les composants</a></li><li class="niveau-1"><a href="#les-modes-de-capacité">Les modes de capacité</a></li><li class="niveau-1"><a href="#quand-choisir-dynamodb">Quand choisir DynamoDB</a></li><li class="niveau-1"><a href="#ce-que-dynamodb-ne-fait-pas-bien">Ce que DynamoDB ne fait pas bien</a></li><li class="niveau-1"><a href="#la-sécurité-de-dynamodb">La sécurité de DynamoDB</a></li><li class="niveau-0"><a href="#choisir-la-bonne-base">Choisir la bonne base</a></li><li class="niveau-0"><a href="#coûts--les-pièges">Coûts : les pièges</a></li><li class="niveau-0"><a href="#pense-bête-cli">Pense-bête CLI</a></li><li class="niveau-0"><a href="#voir-aussi">Voir aussi</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Contexte</div></div><div class="callout-content">
+<p>Module AWS — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a>. Cours du 2026-12-10. Récap du module : <a href="../../11---aws/récap/_recap-aws" class="internal internal-link" data-slug="11---aws/récap/_recap-aws">_Recap AWS</a>. Avant : <a href="../../11---aws/cours/aws---storage" class="internal internal-link" data-slug="11---aws/cours/aws---storage">AWS - Storage</a>, <a href="../../11---aws/cours/aws---cdn" class="internal internal-link" data-slug="11---aws/cours/aws---cdn">AWS - CDN</a>. Ensuite : <a href="../../11---aws/cours/aws---monitoring-et-scalabilité" class="internal internal-link" data-slug="11---aws/cours/aws---monitoring-et-scalabilité">AWS - Monitoring et scalabilité</a>. Révision : <span class="non-publiee" title="Note non publiée sur ce site">Quizz AWS Databases</span>, <span class="non-publiee" title="Note non publiée sur ce site">Flashcards AWS</span>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Ce que le cours a de daté (vérifié le 2026-12-10)</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Amazon QLDB est arrêté</strong> depuis le <strong>31/07/2025</strong>. AWS conseille <strong>Aurora PostgreSQL</strong> avec un historique d’audit (tables d’historique, <code>pgAudit</code>). À l’examen, « registre immuable et vérifiable » peut encore désigner QLDB, mais on ne le crée plus.</li>
+<li><span class="list-bullet"></span><strong>Timestream for LiveAnalytics</strong> est <strong>fermé aux nouveaux clients</strong> depuis juin 2025. La série temporelle sur AWS, aujourd’hui, c’est <strong>Timestream for InfluxDB</strong> (InfluxDB managé).</li>
+<li><span class="list-bullet"></span><strong>Stockage RDS « Magnetic »</strong> : obsolète. On choisit <strong>gp3</strong> par défaut et <strong>io2 Block Express</strong> (plutôt qu’<code>io1</code>) pour les IOPS provisionnées.</li>
+<li><span class="list-bullet"></span><strong>ElastiCache et MemoryDB</strong> prennent en charge <strong>Valkey</strong>, le fork open source de Redis (licence BSD, moins cher sur AWS). MemoryDB ne s’appelle plus « for Redis ».</li>
+<li><span class="list-bullet"></span><strong>RDS</strong> propose aussi <strong>IBM Db2</strong> depuis fin 2023, en plus des moteurs cités.</li>
+<li><span class="list-bullet"></span><strong>Redshift</strong> est rangé dans « relationnel » : c’est du SQL, mais c’est un <strong>entrepôt de données</strong> (analytique, OLAP), pas la base d’une application.</li>
+</ul>
+</div></div></div>
+<div class="el-h2"><h2 id="ce-que-tu-sauras-faire" data-heading="Ce que tu sauras faire"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Ce que tu sauras faire<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#ce-que-tu-sauras-faire" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Expliquer ce qu’est une base <strong>relationnelle</strong> (tables, schéma, SQL, jointures, ACID) et quand elle convient.</li>
+<li><span class="list-bullet"></span>Choisir entre base <strong>non gérée</strong> (sur site, sur EC2) et <strong>gérée</strong> (RDS), selon le partage des responsabilités.</li>
+<li><span class="list-bullet"></span>Configurer une instance <strong>RDS</strong> : moteur, classe, stockage, réseau privé, sauvegardes, <strong>Multi-AZ</strong>, sécurité.</li>
+<li><span class="list-bullet"></span>Décrire <strong>DynamoDB</strong> (table, élément, attribut, clé primaire) et ses cas d’usage.</li>
+<li><span class="list-bullet"></span>Associer chaque <strong>base spécialisée</strong> AWS à son modèle de données et à son cas d’usage.</li>
+</ul></div>
+<div class="el-h2"><h2 id="la-base-relationnelle" data-heading="La base relationnelle"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>La base relationnelle<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#la-base-relationnelle" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="le-modèle" data-heading="Le modèle"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le modèle<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-modèle" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Les données sont rangées en <strong>tables</strong> de <strong>lignes</strong> (<em>records</em>, une entrée) et de <strong>colonnes</strong> (<em>attributes</em>).</li>
+<li><span class="list-bullet"></span>Une colonne commune relie deux tables : c’est la <strong>relation</strong>. Exemple du cours : <code>books</code>, <code>sales</code> et <code>authors</code> partagent l’attribut <code>author</code>.</li>
+<li><span class="list-bullet"></span><strong>Schéma logique</strong> = tables + colonnes + relations. Il est <strong>fixe</strong> : difficile à changer une fois la base en service, donc la modélisation se fait <strong>avant</strong>.</li>
+</ul></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En coulisses : clé primaire et clé étrangère</div></div><div class="callout-content">
+<p>Dans la vraie vie, on ne relie pas les tables par le <strong>nom</strong> de l’auteur (doublons, fautes de frappe) mais par une <strong>clé</strong> : <code>authors.id</code> est la <strong>clé primaire</strong>, <code>books.author_id</code> une <strong>clé étrangère</strong> qui pointe dessus. Le SGBD refuse un livre dont l’auteur n’existe pas : c’est l’<strong>intégrité référentielle</strong>.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="sql-et-jointures" data-heading="SQL et jointures"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>SQL et jointures<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#sql-et-jointures" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sql" data-theme="github-light-high-contrast github-dark-default"><code data-language="sql" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">SELECT</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> *</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword"> FROM</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> books;                          </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">-- everything in one table</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">SELECT</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> a</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">, </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">b</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">title</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">, </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">SUM</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">(</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">s</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">quantity</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">) </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">AS</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> sold   </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">-- sales per author's book</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">FROM</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> authors a</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">JOIN</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> books b </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">ON</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> b</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">author_id</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> a</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">id</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">JOIN</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> sales s </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">ON</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> s</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">isbn</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> =</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> b</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">isbn</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">GROUP BY</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> a</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">, </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">b</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">.</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">title</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">ORDER BY</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> sold </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">DESC</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">;</span></span></code></pre></figure></div>
+<div class="el-p"><p>La <strong>jointure</strong> (<code>JOIN</code>) interroge plusieurs tables ensemble : c’est là que le relationnel est fort.</p></div>
+<div class="el-h3"><h3 id="les-sgbdr-rdbms" data-heading="Les SGBDR (RDBMS)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les SGBDR (RDBMS)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-sgbdr-rdbms" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server, IBM Db2, et <strong>Amazon Aurora</strong> (propre à AWS, compatible MySQL ou PostgreSQL).</p></div>
+<div class="el-h3"><h3 id="pourquoi-le-relationnel" data-heading="Pourquoi le relationnel"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pourquoi le relationnel<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pourquoi-le-relationnel" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Avantage</th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td><strong>SQL complexe</strong></td><td>Jointures entre tables pour croiser les données</td></tr><tr><td><strong>Moins de redondance</strong></td><td>Une donnée est stockée une fois, et référencée ailleurs</td></tr><tr><td><strong>Familiarité</strong></td><td>Utilisé depuis les années 1970 : tout le monde connaît</td></tr><tr><td><strong>Exactitude</strong></td><td>Transactions <strong>ACID</strong></td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">ACID en une ligne chacun</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Atomicité</strong> : une transaction passe en entier ou pas du tout (virement : débit <strong>et</strong> crédit).</li>
+<li><span class="list-bullet"></span><strong>Cohérence</strong> : la base passe d’un état valide à un autre (contraintes respectées).</li>
+<li><span class="list-bullet"></span><strong>Isolation</strong> : deux transactions simultanées ne se voient pas à moitié.</li>
+<li><span class="list-bullet"></span><strong>Durabilité</strong> : une fois validée (<code>COMMIT</code>), la donnée survit à une panne (journal de transactions).</li>
+</ul>
+</div></div></div>
+<div class="el-h3"><h3 data-heading="Cas d'usage" id="cas-dusage"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Cas d’usage<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#cas-dusage" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Applications à <strong>schéma fixe</strong> qui bougent peu, par exemple une appli migrée telle quelle (<em>lift and shift</em>).</li>
+<li><span class="list-bullet"></span>Applications qui exigent l’<strong>ACID</strong> : <strong>ERP</strong>, <strong>CRM</strong>, commerce, finance.</li>
+</ul></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">OLTP ou OLAP</div></div><div class="callout-content">
+<p><strong>OLTP</strong> (<em>online transaction processing</em>) : beaucoup de petites lectures/écritures rapides, celles d’une application (commandes, paniers). RDS, Aurora, DynamoDB.<br/>
+<strong>OLAP</strong> (<em>online analytical processing</em>) : peu de requêtes, mais énormes, qui agrègent des millions de lignes (rapports, BI). <strong>Redshift</strong>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="géré-ou-non-géré" data-heading="Géré ou non géré"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Géré ou non géré<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#géré-ou-non-géré" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>C’est le même raisonnement que la <strong>responsabilité partagée</strong> : un compromis entre <strong>confort</strong> et <strong>contrôle</strong>.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Qui s’en occupe ?</th><th>Sur site</th><th>Base sur <strong>EC2</strong> (non gérée)</th><th><strong>RDS</strong> (gérée)</th></tr></thead><tbody><tr><td>Datacenter, électricité, sécurité physique</td><td>toi</td><td>AWS</td><td>AWS</td></tr><tr><td>Serveur physique, matériel</td><td>toi</td><td>AWS</td><td>AWS</td></tr><tr><td>Installation de l’OS</td><td>toi</td><td>AWS (l’AMI)</td><td>AWS</td></tr><tr><td>Correctifs de l’OS, gestion de l’instance</td><td>toi</td><td><strong>toi</strong></td><td>AWS</td></tr><tr><td>Installation et correctifs du SGBD</td><td>toi</td><td><strong>toi</strong></td><td>AWS</td></tr><tr><td>Sauvegardes, haute disponibilité, mise à l’échelle</td><td>toi</td><td><strong>toi</strong></td><td>AWS (à configurer)</td></tr><tr><td>Optimisation des requêtes, réglages de la base</td><td>toi</td><td>toi</td><td><strong>toi</strong></td></tr><tr><td>Données des clients, accès, chiffrement choisi</td><td>toi</td><td>toi</td><td><strong>toi</strong></td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Quand garder une base sur EC2 ?</div></div><div class="callout-content">
+<p>Quand on a besoin d’un accès <strong>root à l’OS</strong> de la base, d’un moteur ou d’une version que RDS ne propose pas, ou d’une configuration très particulière. Sinon : RDS. Entre les deux existe <strong>RDS Custom</strong> (Oracle, SQL Server), qui donne l’accès à l’OS sur une instance gérée.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="amazon-rds" data-heading="Amazon RDS"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Amazon RDS<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#amazon-rds" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Service <strong>géré</strong> de bases relationnelles : AWS prend en charge le provisionnement, les correctifs, les sauvegardes, la haute disponibilité et la restauration. Toi, tu te concentres sur ce qui différencie ton application.</p></div>
+<div class="el-p"><p><strong>Moteurs</strong> : commerciaux (Oracle, SQL Server, Db2), open source (MySQL, PostgreSQL, MariaDB), cloud natif (<strong>Aurora</strong>).</p></div>
+<div class="el-h3"><h3 data-heading="L'instance de base de données" id="linstance-de-base-de-données"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>L’instance de base de données<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#linstance-de-base-de-données" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Une instance RDS = du <strong>calcul</strong> (la <em>DB instance</em>, qui fait tourner le moteur) + du <strong>stockage</strong>.</li>
+<li><span class="list-bullet"></span>Une instance peut contenir <strong>plusieurs bases</strong> du même moteur, chacune avec plusieurs tables.</li>
+<li><span class="list-bullet"></span>En dessous, c’est une <strong>instance EC2</strong>, mais on la gère dans la console <strong>RDS</strong>, et on n’a <strong>pas d’accès à l’OS</strong>.</li>
+<li><span class="list-bullet"></span>La <strong>classe</strong> fixe le CPU et la mémoire. Les noms commencent par <code>db.</code> :</li>
+</ul></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Famille</th><th>Exemple</th><th>Pour quoi</th></tr></thead><tbody><tr><td><strong>Usage général</strong> (<em>Standard</em>)</td><td><code>db.m7g.large</code></td><td>Équilibre calcul, mémoire, réseau : la plupart des bases</td></tr><tr><td><strong>Mémoire optimisée</strong></td><td><code>db.r7g.large</code></td><td>Gros jeux de données gardés en mémoire</td></tr><tr><td><strong>Burstable</strong></td><td><code>db.t4g.micro</code></td><td>Charge faible avec des pics (crédits CPU) : dev, test, petits sites</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Le <code>g</code> final = processeur <strong>Graviton</strong> (ARM), moins cher à performance égale.</p></div>
+<div class="el-h3"><h3 id="le-stockage" data-heading="Le stockage"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Le stockage<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-stockage" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>RDS (MySQL, MariaDB, PostgreSQL, Oracle, SQL Server, Db2) stocke données et journaux sur des <strong>volumes EBS</strong> (voir <a href="../../11---aws/cours/aws---storage" class="internal internal-link" data-slug="11---aws/cours/aws---storage">AWS - Storage</a>).</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Type</th><th>Pour quoi</th></tr></thead><tbody><tr><td><strong>General Purpose SSD</strong> (<code>gp3</code>, ancien <code>gp2</code>)</td><td>Le choix par défaut, de la dev à la production moyenne. Avec <code>gp3</code>, IOPS et débit se règlent indépendamment de la taille</td></tr><tr><td><strong>Provisioned IOPS SSD</strong> (<code>io2</code> Block Express, ancien <code>io1</code>)</td><td>Production à forte charge d’E/S, latence faible et constante</td></tr><tr><td><del>Magnetic</del></td><td>Compatibilité ascendante seulement : <strong>ne plus l’utiliser</strong></td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Aurora</strong> est différent : pas de volume EBS, mais un <strong>volume de cluster</strong> partagé, <strong>6 copies réparties sur 3 AZ</strong> (2 par AZ). Il grandit tout seul.</li>
+<li><span class="list-bullet"></span><strong>Storage autoscaling</strong> (RDS) : le volume s’agrandit automatiquement quand il se remplit, jusqu’à un plafond fixé.</li>
+</ul></div>
+<div class="el-h3"><h3 id="le-réseau--rds-dans-un-vpc" data-heading="Le réseau : RDS dans un VPC"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="le-réseau-rds-dans-un-vpc" class="heading-alias"></span>Le réseau : RDS dans un VPC<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#le-réseau--rds-dans-un-vpc" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>On choisit le <strong>VPC</strong> de la base, puis un <strong>DB subnet group</strong> : des sous-réseaux dans <strong>au moins 2 AZ</strong> de la Région.</li>
+<li><span class="list-bullet"></span>Ces sous-réseaux doivent être <strong>privés</strong> (pas de route vers l’Internet Gateway) : seul le back-end de l’application joint la base.</li>
+<li><span class="list-bullet"></span>Option <em>Publicly accessible</em> : <strong>non</strong> (valeur à garder).</li>
+<li><span class="list-bullet"></span>Le filtrage se fait par <strong>NACL</strong> (sous-réseau) et surtout par <strong>security group</strong> : autoriser le port du moteur (3306 MySQL, 5432 PostgreSQL) <strong>depuis le security group des instances applicatives</strong>, pas depuis une plage d’IP.</li>
+</ul></div>
+<div class="el-pre"><pre><code>Internet → ALB (sous-réseaux publics) → EC2 app (privés) → RDS (privés, SG : 5432 depuis sg-app)
+</code></pre></div>
+<div class="el-h3"><h3 id="les-sauvegardes" data-heading="Les sauvegardes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les sauvegardes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-sauvegardes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Sauvegardes automatiques</strong></th><th><strong>Snapshots manuels</strong></th></tr></thead><tbody><tr><td>Activées</td><td>Par défaut</td><td>Quand tu veux</td></tr><tr><td>Contenu</td><td>Toute l’instance + les <strong>journaux de transactions</strong></td><td>Toute l’instance</td></tr><tr><td>Conservation</td><td><strong>0 à 35 jours</strong> (7 par défaut). <strong>0 = désactivées, et les sauvegardes existantes sont supprimées</strong></td><td><strong>Jusqu’à ce que tu les supprimes</strong></td></tr><tr><td>Atout</td><td><strong>Restauration à un instant donné</strong> (<em>point-in-time recovery</em>), à la seconde près, jusqu’à ~5 min avant maintenant</td><td>Conservation longue (conformité : 1 an, 7 ans)</td></tr><tr><td>Moment</td><td>Pendant la <strong>fenêtre de sauvegarde</strong> (choisir une heure creuse)</td><td>À la demande</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Toute restauration crée une nouvelle instance</strong> (nouveau point de terminaison DNS) : il faut repointer l’application.</li>
+<li><span class="list-bullet"></span><strong>Bonne pratique : les deux.</strong> Automatiques pour revenir à un instant précis, snapshots manuels pour garder longtemps. <strong>AWS Backup</strong> permet de planifier ces snapshots et de les copier dans une autre Région ou un autre compte.</li>
+</ul></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En coulisses : comment marche la restauration à un instant donné</div></div><div class="callout-content">
+<p>RDS prend un <strong>snapshot quotidien</strong> et envoie les <strong>journaux de transactions</strong> dans S3 toutes les 5 minutes. Pour restaurer à 14 h 32, il restaure le snapshot de la nuit sur une nouvelle instance, puis <strong>rejoue les transactions</strong> jusqu’à 14 h 32. C’est le principe du <em>binlog</em> MySQL ou du <em>WAL archiving</em> PostgreSQL, automatisé.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="multi-az--la-haute-disponibilité" data-heading="Multi-AZ : la haute disponibilité"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="multi-az-la-haute-disponibilité" class="heading-alias"></span>Multi-AZ : la haute disponibilité<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#multi-az--la-haute-disponibilité" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Déploiement Multi-AZ « instance »</strong> (celui du cours) :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>une <strong>instance principale</strong> dans une AZ, une <strong>instance de secours</strong> (<em>standby</em>) dans une autre ;</li>
+<li><span class="list-bullet"></span>réplication <strong>synchrone</strong> : une écriture n’est validée que lorsqu’elle est écrite sur les deux ;</li>
+<li><span class="list-bullet"></span>la <em>standby</em> <strong>ne sert pas de requêtes</strong> : elle attend ;</li>
+<li><span class="list-bullet"></span>en cas de panne (AZ, réseau, matériel, ou pendant une maintenance), <strong>bascule automatique</strong> : la <em>standby</em> devient principale, et RDS fait pointer le <strong>nom DNS</strong> de l’instance vers elle. L’application se reconnecte au même nom, en 1 à 2 minutes environ ;</li>
+<li><span class="list-bullet"></span>après la bascule, RDS recrée une <em>standby</em> : soit l’ancienne principale rétrogradée, soit une nouvelle instance.</li>
+</ul></div>
+<div class="el-p"><p>C’est pour ça que le DB subnet group exige <strong>2 AZ ou plus</strong>.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Multi-AZ (instance)</strong></th><th><strong>Multi-AZ DB cluster</strong></th><th><strong>Read replica</strong></th></tr></thead><tbody><tr><td>But</td><td>Disponibilité</td><td>Disponibilité + lecture</td><td><strong>Performance en lecture</strong></td></tr><tr><td>Réplication</td><td>Synchrone</td><td>Semi-synchrone</td><td><strong>Asynchrone</strong></td></tr><tr><td>Copies lisibles</td><td><strong>Non</strong></td><td><strong>Oui</strong> (2 secours lisibles)</td><td>Oui</td></tr><tr><td>Bascule</td><td>Automatique (~1-2 min)</td><td>Automatique (~35 s)</td><td><strong>Manuelle</strong> (on « promeut » la réplique)</td></tr><tr><td>Autre Région</td><td>Non</td><td>Non</td><td><strong>Oui</strong> (aussi utile en reprise après sinistre)</td></tr><tr><td>Moteurs</td><td>Tous</td><td>MySQL, PostgreSQL</td><td>Presque tous</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Piège d’examen</div></div><div class="callout-content">
+<p>« Améliorer la <strong>disponibilité</strong> » → <strong>Multi-AZ</strong>. « Soulager la base des <strong>lectures</strong> / rapports » → <strong>read replica</strong>. « Reprise dans une <strong>autre Région</strong> » → read replica inter-Région (ou Aurora Global Database).</p>
+</div></div></div>
+<div class="el-h3"><h3 id="la-sécurité" data-heading="La sécurité"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>La sécurité<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#la-sécurité" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Couche</th><th>Outil</th><th>Exemple</th></tr></thead><tbody><tr><td><strong>Qui gère les ressources RDS</strong></td><td>Stratégies <strong>IAM</strong></td><td>Qui peut créer, modifier, supprimer une instance, poser des tags</td></tr><tr><td><strong>Qui se connecte au réseau</strong></td><td><strong>Security groups</strong> (+ NACL)</td><td>Au départ, <strong>tout accès est refusé</strong> sauf ce que le SG autorise</td></tr><tr><td><strong>Données au repos</strong></td><td><strong>Chiffrement RDS</strong> (clé KMS)</td><td>Instance, sauvegardes, snapshots, répliques</td></tr><tr><td><strong>Données en transit</strong></td><td><strong>SSL/TLS</strong></td><td>Connexion client ↔ base chiffrée</td></tr><tr><td><strong>Identifiants de la base</strong></td><td><strong>Secrets Manager</strong> (<em>managed master password</em>), <strong>authentification IAM</strong> (MySQL, PostgreSQL)</td><td>Pas de mot de passe en clair dans le code</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le chiffrement se décide à la création</div></div><div class="callout-content">
+<p>On ne peut <strong>pas</strong> chiffrer une instance RDS existante. Contournement : snapshot → <strong>copie chiffrée</strong> du snapshot → restauration sur une nouvelle instance. Donc : cocher le chiffrement dès le départ (c’est le défaut dans la console).</p>
+</div></div></div>
+<div class="el-h2"><h2 id="les-bases-spécialisées-purpose-built" data-heading="Les bases spécialisées (purpose-built)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les bases spécialisées (<em>purpose-built</em>)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-bases-spécialisées-purpose-built" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Une base relationnelle, c’est un <strong>couteau suisse</strong> : elle fait tout, mais rien parfaitement. AWS propose plus de 15 moteurs, chacun taillé pour un <strong>modèle de données</strong>. Les grosses applications d’aujourd’hui sont découpées en <strong>microservices</strong>, chacun avec <strong>sa</strong> base adaptée : on abandonne l’idée d’une base unique pour tout.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Service</th><th>Type</th><th>Cas d’usage</th><th>À retenir</th></tr></thead><tbody><tr><td><strong>RDS</strong>, <strong>Aurora</strong></td><td>Relationnel</td><td>Applis classiques, ERP, CRM, e-commerce</td><td>SQL, ACID</td></tr><tr><td><strong>Redshift</strong></td><td>Relationnel <strong>analytique</strong> (entrepôt de données)</td><td>BI, rapports sur des téraoctets</td><td>OLAP, en colonnes</td></tr><tr><td><strong>DynamoDB</strong></td><td><strong>Clé-valeur</strong> (et document)</td><td>Web à fort trafic, e-commerce, jeux, serverless</td><td>Serverless, latence &lt; 10 ms à toute échelle</td></tr><tr><td><strong>ElastiCache</strong> (Valkey, Redis OSS, Memcached)</td><td><strong>En mémoire</strong> (cache)</td><td>Cache devant une base, sessions, classements</td><td>Microsecondes ; c’est un <strong>cache</strong>, pas la source de vérité</td></tr><tr><td><strong>MemoryDB</strong> (Valkey, Redis OSS)</td><td><strong>En mémoire durable</strong></td><td>Base principale ultra-rapide pour microservices</td><td>Lecture en µs, écriture en ms, durable Multi-AZ</td></tr><tr><td><strong>DocumentDB</strong></td><td><strong>Document</strong> (JSON)</td><td>CMS, catalogues, profils, applis web et mobile</td><td>Compatible <strong>API MongoDB</strong></td></tr><tr><td><strong>Keyspaces</strong></td><td><strong>Colonnes larges</strong></td><td>Applis industrielles à gros volume (maintenance, flottes, itinéraires)</td><td>Compatible <strong>Apache Cassandra</strong> (langage CQL)</td></tr><tr><td><strong>Neptune</strong></td><td><strong>Graphe</strong></td><td>Détection de fraude, réseaux sociaux, recommandation, graphes de connaissances</td><td>Données très reliées</td></tr><tr><td><strong>Timestream</strong> (for InfluxDB)</td><td><strong>Séries temporelles</strong></td><td>IoT, DevOps (métriques), télémétrie industrielle</td><td>Point de mesure + horodatage</td></tr><tr><td><del><strong>QLDB</strong></del></td><td><strong>Registre</strong> (<em>ledger</em>)</td><td>Systèmes de référence, chaîne logistique, transactions bancaires</td><td>Historique immuable et vérifiable par cryptographie. <strong>Arrêté le 31/07/2025</strong></td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Côté sysadmin</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Redis/Valkey</strong> devant MySQL, c’est le duo classique : l’appli lit d’abord le cache, et ne va en base qu’en cas d’absence (<em>cache-aside</em>).</li>
+<li><span class="list-bullet"></span><strong>Séries temporelles</strong> : c’est ce que font Prometheus ou InfluxDB pour la supervision d’un parc. Chaque point = une mesure + un horodatage + des étiquettes (hôte, service).</li>
+</ul>
+</div></div></div>
+<div class="el-h2"><h2 id="amazon-dynamodb" data-heading="Amazon DynamoDB"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Amazon DynamoDB<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#amazon-dynamodb" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Base <strong>NoSQL entièrement gérée</strong> et <strong>serverless</strong> : aucun serveur à choisir, pas de correctif, pas de cluster à dimensionner. Performances <strong>rapides et prévisibles</strong> (quelques millisecondes) quelle que soit la taille.</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Données sur <strong>SSD</strong>, <strong>répliquées automatiquement sur plusieurs AZ</strong> de la Région.</li>
+<li><span class="list-bullet"></span>Capacité modifiable <strong>sans interruption</strong>.</li>
+<li><span class="list-bullet"></span>Choix de prédilection pour deux familles : les applications à <strong>très grande échelle</strong> et les applications <strong>serverless</strong> (avec Lambda). Convient à presque toute charge <strong>OLTP</strong>.</li>
+</ul></div>
+<div class="el-h3"><h3 id="les-composants" data-heading="Les composants"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les composants<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-composants" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>DynamoDB</th><th>Équivalent relationnel</th><th>Exemple (table <code>Person</code>)</th></tr></thead><tbody><tr><td><strong>Table</strong></td><td>Table</td><td><code>Person</code></td></tr><tr><td><strong>Élément</strong> (<em>item</em>)</td><td>Ligne</td><td>Une personne</td></tr><tr><td><strong>Attribut</strong></td><td>Colonne / champ</td><td><code>PersonID</code>, <code>LastName</code>, <code>FirstName</code></td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Pas de schéma fixe : <strong>deux éléments d’une même table peuvent avoir des attributs différents</strong>. Seule la <strong>clé primaire</strong> est obligatoire.</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Clé primaire</strong> = identifiant unique de chaque élément :
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>clé de partition</strong> seule (<code>PersonID</code>) ;</li>
+<li><span class="list-bullet"></span>ou <strong>clé de partition + clé de tri</strong> (<code>CustomerID</code> + <code>OrderDate</code>) : plusieurs éléments par partition, triés.</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span><strong>Index secondaires</strong> : pour interroger sur un autre attribut que la clé.</li>
+<li><span class="list-bullet"></span>Nombre d’éléments <strong>illimité</strong> ; un élément pèse <strong>400 Ko</strong> au maximum.</li>
+</ul></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En coulisses : pourquoi DynamoDB tient n’importe quelle échelle</div></div><div class="callout-content">
+<p>La <strong>clé de partition</strong> passe dans une fonction de hachage qui choisit la <strong>partition</strong> (un morceau de stockage sur des serveurs donnés) où vit l’élément. Ajouter des données = ajouter des partitions, et AWS les répartit tout seul. La contrepartie : on interroge efficacement <strong>par la clé</strong> ; une recherche sur un autre attribut sans index oblige à lire toute la table (<code>Scan</code>, lent et cher). <strong>On modélise d’après les requêtes qu’on fera</strong>, l’inverse du relationnel.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="les-modes-de-capacité" data-heading="Les modes de capacité"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les modes de capacité<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-modes-de-capacité" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Mode</th><th>Facturation</th><th>Quand</th></tr></thead><tbody><tr><td><strong>À la demande</strong> (<em>on-demand</em>)</td><td>À la requête</td><td>Trafic imprévisible, nouvelle appli. <strong>Le défaut conseillé</strong></td></tr><tr><td><strong>Provisionné</strong> (+ auto scaling)</td><td>Capacité réservée (RCU/WCU) à l’heure</td><td>Trafic stable et prévisible, moins cher à pleine charge</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="quand-choisir-dynamodb" data-heading="Quand choisir DynamoDB"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Quand choisir DynamoDB<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#quand-choisir-dynamodb" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Problèmes de <strong>montée en charge</strong> avec une base classique.</li>
+<li><span class="list-bullet"></span>Charge <strong>OLTP</strong>, appli en cours de développement.</li>
+<li><span class="list-bullet"></span>Appli <strong>critique</strong> qui doit rester disponible <strong>sans intervention</strong>.</li>
+<li><span class="list-bullet"></span>Besoin d’une <strong>durabilité</strong> élevée.</li>
+</ul></div>
+<div class="el-p"><p>Exemples : métadonnées de contenus pour des millions d’utilisateurs, catalogues médias, <strong>jeux</strong> (profils, sessions, classements), <strong>commerce</strong> (paniers, stocks, profils). Amazon.com s’en sert pour ses pics (Prime Day).</p></div>
+<div class="el-h3"><h3 id="ce-que-dynamodb-ne-fait-pas-bien" data-heading="Ce que DynamoDB ne fait pas bien"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Ce que DynamoDB ne fait pas bien<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#ce-que-dynamodb-ne-fait-pas-bien" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Pas de <strong>jointures</strong>, pas de requêtes SQL ad hoc complexes (il existe PartiQL, un SQL limité). Si l’appli a besoin de croiser librement les données : relationnel.</p></div>
+<div class="el-h3"><h3 id="la-sécurité-de-dynamodb" data-heading="La sécurité de DynamoDB"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>La sécurité de DynamoDB<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#la-sécurité-de-dynamodb" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Durabilité</strong> : stockage redondant sur plusieurs appareils et plusieurs installations de la Région.</li>
+<li><span class="list-bullet"></span><strong>Chiffrement au repos toujours actif</strong>, par <strong>KMS</strong>. Trois choix de clé : clé <strong>détenue par AWS</strong> (défaut, gratuite, invisible), clé <strong>gérée par AWS</strong> (<code>aws/dynamodb</code>, visible dans KMS et tracée dans CloudTrail), ou <strong>clé gérée par le client</strong>.</li>
+<li><span class="list-bullet"></span><strong>IAM</strong> : qui peut faire quoi sur quelle table. Les applications utilisent des <strong>rôles IAM</strong> (identifiants temporaires), pas des clés permanentes.</li>
+<li><span class="list-bullet"></span><strong>Conditions IAM</strong> pour un accès fin (par exemple : un utilisateur ne lit que les éléments dont la clé de partition est son propre ID). C’est le <strong>moindre privilège</strong>.</li>
+<li><span class="list-bullet"></span><strong>CloudTrail</strong> enregistre l’activité DynamoDB et l’usage des clés KMS ; un <em>trail</em> l’archive dans un bucket S3.</li>
+<li><span class="list-bullet"></span><strong>Point-in-time recovery</strong> (35 jours, à activer), <strong>sauvegardes à la demande</strong>, <strong>TTL</strong> (expiration automatique des éléments), <strong>tables globales</strong> (réplication multi-Région active-active), <strong>DAX</strong> (cache en mémoire dédié).</li>
+</ul></div>
+<div class="el-h2"><h2 id="choisir-la-bonne-base" data-heading="Choisir la bonne base"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Choisir la bonne base<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#choisir-la-bonne-base" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ol"><ol>
+<li><strong>Quel modèle de données ?</strong> Tables reliées → relationnel. Clé → valeur → DynamoDB. JSON → DocumentDB. Relations dans tous les sens → Neptune. Mesures horodatées → Timestream.</li>
+<li><strong>Quel accès ?</strong> Transactions courtes (OLTP) ou analyse massive (OLAP → Redshift) ?</li>
+<li><strong>Quelle échelle et quelle latence ?</strong> Millisecondes à toute échelle → DynamoDB. Microsecondes → cache ElastiCache ou MemoryDB.</li>
+<li><strong>Quelle charge d’exploitation acceptée ?</strong> Géré (RDS) ou serverless (DynamoDB, Aurora Serverless v2) plutôt qu’EC2.</li>
+</ol></div>
+<div class="el-h2"><h2 id="coûts--les-pièges" data-heading="Coûts : les pièges"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="coûts-les-pièges" class="heading-alias"></span>Coûts : les pièges<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#coûts--les-pièges" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Ressource</th><th>Piège</th></tr></thead><tbody><tr><td><strong>Instance RDS arrêtée</strong></td><td>Elle <strong>redémarre toute seule au bout de 7 jours</strong>. Le stockage et les sauvegardes restent facturés pendant l’arrêt</td></tr><tr><td><strong>Multi-AZ</strong></td><td>Double l’instance, donc environ <strong>double le prix</strong></td></tr><tr><td><strong>Snapshots manuels</strong></td><td>Gardés <strong>jusqu’à suppression</strong>, même après la suppression de l’instance</td></tr><tr><td><strong>Suppression d’une instance</strong></td><td>Propose un <strong>snapshot final</strong> : utile, mais facturé ensuite</td></tr><tr><td><strong>DynamoDB provisionné</strong></td><td>Payé à l’heure même sans trafic. En formation : mode <strong>à la demande</strong></td></tr><tr><td><strong>ElastiCache / MemoryDB</strong></td><td>Des nœuds facturés à l’heure : à supprimer après l’exercice</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="pense-bête-cli" data-heading="Pense-bête CLI"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pense-bête CLI<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pense-bête-cli" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># RDS</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rds</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-db-instances</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --query</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'DBInstances[].[DBInstanceIdentifier,Engine,DBInstanceClass,DBInstanceStatus,MultiAZ]'</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --output</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> table</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rds</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe-db-snapshots</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --snapshot-type</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> manual</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --output</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> table</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">  # billed until deleted</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rds</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> create-db-snapshot</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --db-instance-identifier</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> mydb</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --db-snapshot-identifier</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> mydb-2026-12-10</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rds</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> stop-db-instance</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --db-instance-identifier</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> mydb</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # restarts by itself after 7 days</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># DynamoDB</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dynamodb</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> create-table</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --table-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Person</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --attribute-definitions</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> AttributeName=PersonID,AttributeType=S</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --key-schema</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> AttributeName=PersonID,KeyType=HASH</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --billing-mode</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> PAY_PER_REQUEST</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                                     # on-demand capacity</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dynamodb</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> put-item</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --table-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Person</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --item</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{&quot;PersonID&quot;:{&quot;S&quot;:&quot;1&quot;},&quot;LastName&quot;:{&quot;S&quot;:&quot;Doe&quot;}}'</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dynamodb</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> get-item</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --table-name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Person</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --key</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{&quot;PersonID&quot;:{&quot;S&quot;:&quot;1&quot;}}'</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">aws</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dynamodb</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> list-tables</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --region</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> eu-north-1</span></span></code></pre></figure></div>
+<div class="el-h2"><h2 id="voir-aussi" data-heading="Voir aussi"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Voir aussi<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#voir-aussi" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><a href="../../11---aws/cours/aws---storage" class="internal internal-link" data-slug="11---aws/cours/aws---storage">AWS - Storage</a> (EBS, sous-jacent de RDS)</li>
+<li><span class="list-bullet"></span><a href="../../11---aws/cours/aws---networking" class="internal internal-link" data-slug="11---aws/cours/aws---networking">AWS - Networking</a> (sous-réseaux privés, security groups)</li>
+<li><span class="list-bullet"></span><a href="../../11---aws/cours/aws---monitoring-et-scalabilité" class="internal internal-link" data-slug="11---aws/cours/aws---monitoring-et-scalabilité">AWS - Monitoring et scalabilité</a></li>
+<li><span class="list-bullet"></span><a href="../../11---aws/récap/_recap-aws" class="internal internal-link" data-slug="11---aws/récap/_recap-aws">_Recap AWS</a></li>
+</ul></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/aws" class="internal tag-link">aws</a></li><li><a href="../../tags/base-de-donnees" class="internal tag-link">base-de-donnees</a></li><li><a href="../../tags/rds" class="internal tag-link">rds</a></li><li><a href="../../tags/aurora" class="internal tag-link">aurora</a></li><li><a href="../../tags/dynamodb" class="internal tag-link">dynamodb</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#ce-que-tu-sauras-faire" data-for="ce-que-tu-sauras-faire">Ce que tu sauras faire</a></li><li class="depth-0"><a href="#la-base-relationnelle" data-for="la-base-relationnelle">La base relationnelle</a></li><li class="depth-1"><a href="#le-modèle" data-for="le-modèle">Le modèle</a></li><li class="depth-1"><a href="#sql-et-jointures" data-for="sql-et-jointures">SQL et jointures</a></li><li class="depth-1"><a href="#les-sgbdr-rdbms" data-for="les-sgbdr-rdbms">Les SGBDR (RDBMS)</a></li><li class="depth-1"><a href="#pourquoi-le-relationnel" data-for="pourquoi-le-relationnel">Pourquoi le relationnel</a></li><li class="depth-1"><a href="#cas-dusage" data-for="cas-dusage">Cas d’usage</a></li><li class="depth-0"><a href="#géré-ou-non-géré" data-for="géré-ou-non-géré">Géré ou non géré</a></li><li class="depth-0"><a href="#amazon-rds" data-for="amazon-rds">Amazon RDS</a></li><li class="depth-1"><a href="#linstance-de-base-de-données" data-for="linstance-de-base-de-données">L’instance de base de données</a></li><li class="depth-1"><a href="#le-stockage" data-for="le-stockage">Le stockage</a></li><li class="depth-1"><a href="#le-réseau--rds-dans-un-vpc" data-for="le-réseau--rds-dans-un-vpc">Le réseau : RDS dans un VPC</a></li><li class="depth-1"><a href="#les-sauvegardes" data-for="les-sauvegardes">Les sauvegardes</a></li><li class="depth-1"><a href="#multi-az--la-haute-disponibilité" data-for="multi-az--la-haute-disponibilité">Multi-AZ : la haute disponibilité</a></li><li class="depth-1"><a href="#la-sécurité" data-for="la-sécurité">La sécurité</a></li><li class="depth-0"><a href="#les-bases-spécialisées-purpose-built" data-for="les-bases-spécialisées-purpose-built">Les bases spécialisées (purpose-built)</a></li><li class="depth-0"><a href="#amazon-dynamodb" data-for="amazon-dynamodb">Amazon DynamoDB</a></li><li class="depth-1"><a href="#les-composants" data-for="les-composants">Les composants</a></li><li class="depth-1"><a href="#les-modes-de-capacité" data-for="les-modes-de-capacité">Les modes de capacité</a></li><li class="depth-1"><a href="#quand-choisir-dynamodb" data-for="quand-choisir-dynamodb">Quand choisir DynamoDB</a></li><li class="depth-1"><a href="#ce-que-dynamodb-ne-fait-pas-bien" data-for="ce-que-dynamodb-ne-fait-pas-bien">Ce que DynamoDB ne fait pas bien</a></li><li class="depth-1"><a href="#la-sécurité-de-dynamodb" data-for="la-sécurité-de-dynamodb">La sécurité de DynamoDB</a></li><li class="depth-0"><a href="#choisir-la-bonne-base" data-for="choisir-la-bonne-base">Choisir la bonne base</a></li><li class="depth-0"><a href="#coûts--les-pièges" data-for="coûts--les-pièges">Coûts : les pièges</a></li><li class="depth-0"><a href="#pense-bête-cli" data-for="pense-bête-cli">Pense-bête CLI</a></li><li class="depth-0"><a href="#voir-aussi" data-for="voir-aussi">Voir aussi</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../11---aws/cours/aws---monitoring-et-scalabilité" class="internal">AWS — Monitoring et scalabilité (CloudWatch, disponibilité, ELB, EC2 Auto Scaling)</a></li><li><a href="../../11---aws/récap/_recap-aws" class="internal">AWS — Récap global (cloud, IAM, EC2, conteneurs, serverless, VPC, stockage, CDN, bases de données, monitoring, ELB, Auto Scaling)</a></li><li><a href="../../11---aws/" class="internal">11 · AWS</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>Formation DevOps</title>
+      <link>https://alexpluch.github.io/devops-notes-site</link>
+      <description>Les dernières 10 notes on Formation DevOps</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>Galerie des schémas</title>
+    <link>https://alexpluch.github.io/devops-notes-site/galerie-des-sch%C3%A9mas</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/galerie-des-sch%C3%A9mas</guid>
+    <description><![CDATA[ Tous les schémas des notes de formation DevOps, module par module. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>Formation DevOps</title>
+    <link>https://alexpluch.github.io/devops-notes-site/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/</guid>
+    <description><![CDATA[ Notes de la formation DevOps de La Capsule, module par module : concepts, synthèses et schémas. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>08 · Kubernetes</title>
+    <link>https://alexpluch.github.io/devops-notes-site/08---kubernetes/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/08---kubernetes/</guid>
+    <description><![CDATA[ Orchestrer des conteneurs sur un cluster : pods, services, stockage, Helm. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>09 · Gestion de projet &amp; Agile</title>
+    <link>https://alexpluch.github.io/devops-notes-site/09---gestion-de-projet--and--agile/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/09---gestion-de-projet--and--agile/</guid>
+    <description><![CDATA[ Agile, tickets Jira et leur lien avec GitLab. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>10 · CI-CD</title>
+    <link>https://alexpluch.github.io/devops-notes-site/10---ci-cd/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/10---ci-cd/</guid>
+    <description><![CDATA[ Pipelines d'intégration et de déploiement continus : Jenkins, GitLab CI, qualité, sécurité, tests de charge. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>11 · AWS</title>
+    <link>https://alexpluch.github.io/devops-notes-site/11---aws/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/11---aws/</guid>
+    <description><![CDATA[ Le cloud AWS : compute, réseau, stockage, CDN, bases de données, supervision, et le projet Hackatweet. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>04 · Réseau</title>
+    <link>https://alexpluch.github.io/devops-notes-site/04---r%C3%A9seau/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/04---r%C3%A9seau/</guid>
+    <description><![CDATA[ Adresses IP, ports, équipements, attaques, et les labs GNS3, SSH, Nginx, OpenVPN. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>05 · Backend</title>
+    <link>https://alexpluch.github.io/devops-notes-site/05---backend/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/05---backend/</guid>
+    <description><![CDATA[ Comment une application web répond aux requêtes : API, routes, frameworks. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>06 · Bases de données</title>
+    <link>https://alexpluch.github.io/devops-notes-site/06---bases-de-donn%C3%A9es/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/06---bases-de-donn%C3%A9es/</guid>
+    <description><![CDATA[ SQL et NoSQL : modéliser, interroger et administrer les données. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item><item>
+    <title>07 · Docker</title>
+    <link>https://alexpluch.github.io/devops-notes-site/07---docker/</link>
+    <guid>https://alexpluch.github.io/devops-notes-site/07---docker/</guid>
+    <description><![CDATA[ Virtualisation et conteneurs : images, Dockerfile, volumes, réseaux, Compose. ]]></description>
+    <pubDate>Sat, 26 Dec 2026 09:34:58 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>

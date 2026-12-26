@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Fiche AWS</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Fiche AWS"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-12-25T23:00:00.000Z"/><meta property="article:modified_time" content="2026-12-25T23:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Fiche AWS"/><meta name="twitter:description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta property="og:description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta property="og:image:alt" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/r%C3%A9cap/fiche-aws"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/r%C3%A9cap/fiche-aws"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/11---aws/r%C3%A9cap/fiche-aws"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/11---aws/récap/fiche-aws-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/11---aws/récap/fiche-aws-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/11---aws/récap/fiche-aws-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="11---aws/récap/fiche-aws" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-86" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-86" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../11---aws/">11 · AWS</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../11---aws/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Fiche AWS</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-25T23:00:00.000Z">26 déc. 2026</time><span>8 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#1-les-6-idées-à-retenir">1. Les 6 idées à retenir</a></li><li class="niveau-0"><a href="#2-régions-et-zones">2. Régions et zones</a></li><li class="niveau-0"><a href="#3-sécurité-et-iam">3. Sécurité et IAM</a></li><li class="niveau-0"><a href="#4-le-calcul">4. Le calcul</a></li><li class="niveau-0"><a href="#5-le-réseau">5. Le réseau</a></li><li class="niveau-0"><a href="#6-le-stockage-et-le-cdn">6. Le stockage et le CDN</a></li><li class="niveau-0"><a href="#7-les-bases-de-données">7. Les bases de données</a></li><li class="niveau-0"><a href="#8-surveiller-et-passer-à-léchelle">8. Surveiller et passer à l’échelle</a></li><li class="niveau-0"><a href="#9-à-ne-pas-confondre">9. À ne pas confondre</a></li><li class="niveau-0"><a href="#10-teste-toi">10. Teste-toi</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Mode d’emploi</div></div><div class="callout-content">
+<p>L’essentiel du module, à savoir expliquer sans support. Le détail est dans la <a href="../../11---aws/récap/_recap-aws" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">synthèse complète</a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="1-les-6-idées-à-retenir" data-heading="1. Les 6 idées à retenir"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Les 6 idées à retenir<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-les-6-idées-à-retenir" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ol"><ol>
+<li><strong>Le cloud loue des ressources à la demande</strong> : on paie à l’usage, on ajuste en quelques minutes, sans acheter de matériel.</li>
+<li><strong>La sécurité est partagée</strong> : AWS protège le cloud, toi ce que tu mets dedans.</li>
+<li><strong>Tout est refusé par défaut</strong> : IAM vérifie chaque action.</li>
+<li><strong>Une panne de datacenter doit être prévue</strong> : on répartit l’application sur au moins deux zones.</li>
+<li><strong>Plus un service est géré, moins tu t’occupes de serveurs</strong> : d’EC2 (tu gères le système) à Lambda (seulement ton code).</li>
+<li><strong>Ce qui est oublié continue de coûter</strong>, même sans trafic.</li>
+</ol></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/cours/aws---introduction" class="internal internal-link" data-slug="11---aws/cours/aws---introduction">AWS - Introduction</a>.</p></div>
+<div class="el-h2"><h2 id="2-régions-et-zones" data-heading="2. Régions et zones"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Régions et zones<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-régions-et-zones" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Niveau</th><th>Définition</th><th>Exemple</th></tr></thead><tbody><tr><td><strong>Région</strong></td><td>zone géographique, indépendante des autres</td><td><code>eu-west-3</code> (Paris)</td></tr><tr><td><strong>AZ</strong> (zone de disponibilité)</td><td>un ou plusieurs datacenters isolés dans une Région</td><td><code>eu-west-3a</code></td></tr><tr><td><strong>Point de présence</strong></td><td>relais proche des visiteurs, utilisé par CloudFront</td><td>une grande ville</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Choisir une Région</strong> : proximité des utilisateurs, prix, services disponibles, règles sur la localisation des données.</p></div>
+<div class="el-p"><p><strong>Qui assure la haute disponibilité ?</strong> Une instance EC2 vit dans <strong>une</strong> AZ : c’est à toi d’en prévoir une autre ailleurs. S3 ou Lambda couvrent la Région : AWS s’en charge.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#1-infrastructure-mondiale" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">l'infrastructure mondiale</a>.</p></div>
+<div class="el-h2"><h2 id="3-sécurité-et-iam" data-heading="3. Sécurité et IAM"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Sécurité et IAM<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-sécurité-et-iam" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>AWS</th><th>Toi</th></tr></thead><tbody><tr><td><strong>Toujours</strong></td><td>bâtiments, matériel, réseau physique</td><td>données, droits d’accès</td></tr><tr><td><strong>Avec EC2</strong></td><td>hyperviseur</td><td>système et ses mises à jour, pare-feu</td></tr></tbody></table></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Identité</th><th>À retenir</th></tr></thead><tbody><tr><td><strong>Root</strong></td><td>tous les droits : MFA, aucune clé d’accès, jamais au quotidien</td></tr><tr><td><strong>Utilisateur</strong></td><td>une personne, avec des identifiants permanents</td></tr><tr><td><strong>Groupe</strong></td><td>donne les mêmes droits à plusieurs utilisateurs</td></tr><tr><td><strong>Rôle</strong></td><td>identifiants <strong>temporaires</strong>, pour un service ou une personne : à privilégier</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Une <strong>policy</strong> dit qui peut faire quoi : <code>Effect</code>, <code>Action</code>, <code>Resource</code>, et parfois <code>Condition</code>.</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Ordre d’évaluation</strong> : un <code>Deny</code> explicite l’emporte sur un <code>Allow</code> ; sans <code>Allow</code>, c’est refusé.</li>
+<li><span class="list-bullet"></span><strong>Moindre privilège</strong> : seulement les droits nécessaires.</li>
+<li><span class="list-bullet"></span><strong>Une application sur EC2 accède à S3 par un rôle</strong>, jamais par une clé écrite dans le code.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#2-sécurité-du-compte-et-iam" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">la sécurité du compte</a>.</p></div>
+<div class="el-h2"><h2 id="4-le-calcul" data-heading="4. Le calcul"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Le calcul<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-le-calcul" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Service</th><th>Tu fournis</th><th>Tu gères le système ?</th></tr></thead><tbody><tr><td><strong>EC2</strong></td><td>une machine virtuelle à configurer</td><td>oui</td></tr><tr><td><strong>ECS</strong> ou <strong>EKS</strong> sur EC2</td><td>des conteneurs, et les machines</td><td>oui</td></tr><tr><td><strong>Fargate</strong></td><td>des conteneurs</td><td>non</td></tr><tr><td><strong>Lambda</strong></td><td>une fonction, lancée par un événement</td><td>non</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>ECS</strong> est l’orchestrateur d’AWS, <strong>EKS</strong> est Kubernetes géré par AWS.</li>
+<li><span class="list-bullet"></span><strong>AMI</strong> : le modèle d’une instance, comme une image Docker pour un conteneur.</li>
+<li><span class="list-bullet"></span><strong>Arrêter ou résilier</strong> : une instance arrêtée (<em>stopped</em>) peut redémarrer, mais son disque reste facturé. Une instance résiliée (<em>terminated</em>) est supprimée.</li>
+</ul></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Tarif EC2</th><th>Quand le choisir</th></tr></thead><tbody><tr><td><strong>À la demande</strong></td><td>besoin court ou imprévisible</td></tr><tr><td><strong>Savings Plans</strong></td><td>usage régulier, engagement dans la durée</td></tr><tr><td><strong>Spot</strong></td><td>travail interruptible : très remisé, mais AWS peut reprendre la machine</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#3-calcul" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">le calcul</a>.</p></div>
+<div class="el-h2"><h2 id="5-le-réseau" data-heading="5. Le réseau"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Le réseau<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-le-réseau" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Un <strong>VPC</strong> est ton réseau privé dans une Région. On le découpe en <strong>sous-réseaux</strong>, chacun dans une AZ.</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Sous-réseau public</strong> : sa table de routage mène à une <strong>Internet Gateway</strong>.</li>
+<li><span class="list-bullet"></span><strong>Sous-réseau privé</strong> : pas d’accès depuis Internet. Une <strong>NAT Gateway</strong> lui permet de sortir, par exemple pour des mises à jour.</li>
+</ul></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Security group</th><th>NACL</th></tr></thead><tbody><tr><td><strong>Protège</strong></td><td>l’instance</td><td>le sous-réseau</td></tr><tr><td><strong>État</strong></td><td>avec : la réponse passe toute seule</td><td>sans : il faut autoriser l’aller et le retour</td></tr><tr><td><strong>Règles</strong></td><td>autoriser seulement</td><td>autoriser et refuser</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Architecture classique</strong> : load balancer en public, application et base en privé. Chaque security group n’accepte que le précédent : la base n’écoute que l’application, qui n’écoute que le load balancer.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#4-réseau" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">le réseau</a>.</p></div>
+<div class="el-h2"><h2 id="6-le-stockage-et-le-cdn" data-heading="6. Le stockage et le CDN"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Le stockage et le CDN<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-le-stockage-et-le-cdn" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Service</th><th>Type</th><th>À choisir pour</th></tr></thead><tbody><tr><td><strong>EBS</strong></td><td>bloc, attaché à une instance dans une AZ</td><td>disque système, base de données</td></tr><tr><td><strong>EFS</strong></td><td>fichiers, partagé entre instances</td><td>dossier commun à plusieurs serveurs Linux</td></tr><tr><td><strong>S3</strong></td><td>objets, par API</td><td>images, sauvegardes, site statique</td></tr><tr><td><strong>Instance store</strong></td><td>bloc, temporaire</td><td>cache : tout est perdu à l’arrêt</td></tr></tbody></table></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Accès aux données dans S3</th><th>Classe</th></tr></thead><tbody><tr><td>Fréquent et stable</td><td><strong>Standard</strong></td></tr><tr><td>Imprévisible</td><td><strong>Intelligent-Tiering</strong></td></tr><tr><td>Rare, mais immédiat</td><td><strong>Standard-IA</strong></td></tr><tr><td>Archive, attente de quelques heures</td><td><strong>Glacier Flexible Retrieval</strong></td></tr><tr><td>Archive très longue, au moindre coût</td><td><strong>Glacier Deep Archive</strong></td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Un bucket S3 est privé par défaut.</strong> Le rendre public par erreur est une cause classique de fuite.</li>
+<li><span class="list-bullet"></span><strong>Versioning</strong> : garde les anciennes versions, qui sont toutes facturées.</li>
+<li><span class="list-bullet"></span><strong>CloudFront</strong> est le CDN : il garde des copies près des visiteurs. <strong>HIT</strong> = servi par le cache, <strong>MISS</strong> = récupéré à l’origine.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#5-stockage" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">le stockage</a> et <a href="../../11---aws/récap/_recap-aws#6-cdn" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">le CDN</a>.</p></div>
+<div class="el-h2"><h2 id="7-les-bases-de-données" data-heading="7. Les bases de données"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Les bases de données<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7-les-bases-de-données" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>RDS</th><th>DynamoDB</th></tr></thead><tbody><tr><td><strong>Type</strong></td><td>relationnel (SQL)</td><td>NoSQL, clé-valeur</td></tr><tr><td><strong>Schéma</strong></td><td>fixe, avec jointures</td><td>souple, sans jointure</td></tr><tr><td><strong>Exemples</strong></td><td>MySQL, PostgreSQL, Aurora</td><td>sessions, jeux, très gros trafic</td></tr><tr><td><strong>Serveurs</strong></td><td>gérés par AWS, taille à choisir</td><td>aucun à gérer</td></tr></tbody></table></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Multi-AZ</th><th>Read replica</th></tr></thead><tbody><tr><td><strong>But</strong></td><td>survivre à une panne</td><td>absorber des lectures</td></tr><tr><td><strong>Copie</strong></td><td>synchrone</td><td>asynchrone</td></tr><tr><td><strong>Bascule</strong></td><td>automatique</td><td>manuelle</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Sauvegardes RDS</strong> : automatiques jusqu’à 35 jours, avec retour à un instant précis. Au-delà, un snapshot manuel.</li>
+<li><span class="list-bullet"></span><strong>Restaurer crée une nouvelle instance</strong> : il faut y rediriger l’application.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#7-bases-de-données" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">les bases de données</a>.</p></div>
+<div class="el-h2"><h2 data-heading="8. Surveiller et passer à l'échelle" id="8-surveiller-et-passer-à-léchelle"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Surveiller et passer à l’échelle<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8-surveiller-et-passer-à-léchelle" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>CloudWatch</strong> collecte métriques et logs. Une <strong>alarme</strong> (métrique, seuil, durée) prévient par <strong>SNS</strong> ou déclenche une action.</li>
+<li><span class="list-bullet"></span><strong>La mémoire n’est pas visible par défaut</strong> : il faut installer l’agent CloudWatch dans l’instance.</li>
+<li><span class="list-bullet"></span><strong>Load balancer (ELB)</strong> : répartit le trafic et écarte les serveurs qui échouent au <em>health check</em>.</li>
+<li><span class="list-bullet"></span><strong>Auto Scaling</strong> : ajuste le nombre d’instances. Il lui faut un modèle (<em>launch template</em>), un groupe (minimum, désiré, maximum) et une politique.</li>
+</ul></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Load balancer</th><th>Niveau</th><th>Pour</th></tr></thead><tbody><tr><td><strong>ALB</strong></td><td>HTTP et HTTPS</td><td>un site ou une API, routage par chemin</td></tr><tr><td><strong>NLB</strong></td><td>TCP et UDP</td><td>latence minimale, IP fixe</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Le schéma à savoir dessiner</strong> : un ALB devant un groupe Auto Scaling d’au moins deux instances, dans deux AZ, avec une base Multi-AZ. Les sessions restent hors des serveurs, pour qu’une instance puisse disparaître sans gêner personne.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#8-monitoring-elb-et-auto-scaling" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">la supervision et la mise à l'échelle</a>.</p></div>
+<div class="el-h2"><h2 id="9-à-ne-pas-confondre" data-heading="9. À ne pas confondre"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. À ne pas confondre<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#9-à-ne-pas-confondre" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Premier</th><th>Second</th></tr></thead><tbody><tr><td>Région / AZ</td><td>zone géographique</td><td>datacenters isolés dans la Région</td></tr><tr><td>Utilisateur / rôle</td><td>identifiants permanents</td><td>identifiants temporaires</td></tr><tr><td>Security group / NACL</td><td>instance, avec état</td><td>sous-réseau, sans état</td></tr><tr><td>Internet Gateway / NAT Gateway</td><td>entrée et sortie</td><td>sortie seulement</td></tr><tr><td>EBS / EFS</td><td>un disque pour une instance</td><td>un dossier partagé</td></tr><tr><td>Multi-AZ / read replica</td><td>disponibilité</td><td>performance en lecture</td></tr><tr><td>Verticale / horizontale</td><td>machine plus grosse</td><td>plus de machines</td></tr><tr><td>ECS / EKS</td><td>orchestrateur d’AWS</td><td>Kubernetes géré</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Les coûts oubliés</strong> : instance arrêtée (son disque), NAT Gateway, load balancer et IPv4 publique facturés sans trafic, instance RDS arrêtée qui redémarre après 7 jours.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../11---aws/récap/_recap-aws#9-coûts--les-pièges" class="internal internal-link alias" data-slug="11---aws/récap/_recap-aws">les pièges de coûts</a>.</p></div>
+<div class="el-h2"><h2 id="10-teste-toi" data-heading="10. Teste-toi"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10. Teste-toi<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#10-teste-toi" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Réponds à voix haute, puis ouvre la réponse.</p></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 1 : Qui met à jour le système d’une instance EC2 ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Toi. AWS gère le matériel et l’hyperviseur ; le système de l’instance est à ta charge. Avec Lambda ou Fargate, AWS s’en occupe.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 2 : Un nouvel utilisateur IAM ne peut rien faire. Est-ce normal ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Oui, c’est le refus implicite. Il lui faut un <code>Allow</code>, par une policy ou par un groupe.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 3 : Comment une application sur EC2 doit-elle accéder à S3 ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Par un rôle IAM attaché à l’instance, limité au bucket utile. Ses identifiants sont temporaires, et aucune clé n’est écrite dans le code.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 4 : Qu’est-ce qui rend un sous-réseau public ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Une route vers une Internet Gateway dans sa table de routage. Pour être jointe, l’instance a aussi besoin d’une IP publique et d’un security group qui l’autorise.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 5 : Quel stockage pour une base de données installée sur EC2 ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>EBS : une base fait beaucoup de petites lectures et écritures, il lui faut du stockage en mode bloc. Pas S3.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 6 : Quelle classe S3 pour des accès imprévisibles ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Intelligent-Tiering : elle déplace chaque objet selon les accès observés.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 7 : Des rapports ralentissent la base de production. Multi-AZ ou read replica ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Une read replica, sur laquelle on envoie les rapports. Multi-AZ sert à survivre à une panne.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 8 : Une application tourne sur une seule instance. Que proposes-tu ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>C’est un point de défaillance unique. Au moins deux instances dans deux AZ, derrière un load balancer, dans un groupe Auto Scaling.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 9 : Pourquoi une alarme a-t-elle une durée en plus d’un seuil ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Pour ne pas réagir à un pic passager, seulement à un problème qui dure.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 10 : Tu arrêtes une instance EC2 pour ne plus payer. Est-ce suffisant ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Non : son volume EBS reste facturé, comme une éventuelle Elastic IP. Si elle ne sert plus, on la résilie et on vérifie qu’aucun volume ne reste.</p>
+</div></div></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/aws" class="internal tag-link">aws</a></li><li><a href="../../tags/cloud" class="internal tag-link">cloud</a></li><li><a href="../../tags/fiche" class="internal tag-link">fiche</a></li><li><a href="../../tags/revision" class="internal tag-link">revision</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#1-les-6-idées-à-retenir" data-for="1-les-6-idées-à-retenir">1. Les 6 idées à retenir</a></li><li class="depth-0"><a href="#2-régions-et-zones" data-for="2-régions-et-zones">2. Régions et zones</a></li><li class="depth-0"><a href="#3-sécurité-et-iam" data-for="3-sécurité-et-iam">3. Sécurité et IAM</a></li><li class="depth-0"><a href="#4-le-calcul" data-for="4-le-calcul">4. Le calcul</a></li><li class="depth-0"><a href="#5-le-réseau" data-for="5-le-réseau">5. Le réseau</a></li><li class="depth-0"><a href="#6-le-stockage-et-le-cdn" data-for="6-le-stockage-et-le-cdn">6. Le stockage et le CDN</a></li><li class="depth-0"><a href="#7-les-bases-de-données" data-for="7-les-bases-de-données">7. Les bases de données</a></li><li class="depth-0"><a href="#8-surveiller-et-passer-à-léchelle" data-for="8-surveiller-et-passer-à-léchelle">8. Surveiller et passer à l’échelle</a></li><li class="depth-0"><a href="#9-à-ne-pas-confondre" data-for="9-à-ne-pas-confondre">9. À ne pas confondre</a></li><li class="depth-0"><a href="#10-teste-toi" data-for="10-teste-toi">10. Teste-toi</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../11---aws/" class="internal">11 · AWS</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

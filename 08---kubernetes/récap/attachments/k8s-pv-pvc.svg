@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 740" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-weight:800; font-size:25px; fill:#0f172a; }
+      .sub   { font-size:14px; fill:#475569; }
+      .h     { font-weight:800; font-size:16px; fill:#0f172a; }
+      .t     { font-weight:700; font-size:14px; }
+      .s     { font-size:12px; fill:#475569; }
+      .mono  { font-family:monospace; font-size:11.5px; }
+      .flow  { font-size:12px; font-weight:700; fill:#334155; }
+      .pod   { fill:#e4f6ec; stroke:#1f9d55; stroke-width:2.5; }
+      .pvc   { fill:#f3ecfe; stroke:#7b3fe4; stroke-width:2; }
+      .pv    { fill:#e4d6fb; stroke:#7b3fe4; stroke-width:2.5; }
+      .disk  { fill:#eef2f7; stroke:#475569; stroke-width:2; }
+      .flowline { stroke:#334155; stroke-width:2.4; fill:none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="740" fill="#ffffff"/>
+  <text x="40" y="44" class="title">PV · PVC · StorageClass — le stockage persistant</text>
+  <text x="40" y="68" class="sub">Un pod ne stocke rien durablement : il réclame un volume (PVC), lié à un stockage réel (PV).</text>
+
+  <!-- ===== 1 · la chaîne ===== -->
+  <text x="40" y="104" class="h">1 · Qui demande quoi</text>
+
+  <!-- Pod -->
+  <rect x="40" y="124" width="200" height="92" rx="12" class="pod"/>
+  <text x="140" y="150" text-anchor="middle" class="t" fill="#14532d">Pod (mysql)</text>
+  <text x="140" y="170" text-anchor="middle" class="s">monte le volume sur</text>
+  <text x="140" y="186" text-anchor="middle" class="mono" fill="#14532d">/var/lib/mysql</text>
+  <text x="140" y="205" text-anchor="middle" class="s">volumes → claimName</text>
+
+  <path d="M240,170 L310,170" class="flowline" marker-end="url(#arrow)"/>
+  <text x="275" y="160" text-anchor="middle" class="flow">réclame</text>
+
+  <!-- PVC -->
+  <rect x="312" y="136" width="158" height="68" rx="12" class="pvc"/>
+  <text x="391" y="162" text-anchor="middle" class="t" fill="#5b21b6">PVC</text>
+  <text x="391" y="181" text-anchor="middle" class="s">la demande :</text>
+  <text x="391" y="196" text-anchor="middle" class="mono" fill="#5b21b6">1Gi · RWO</text>
+
+  <path d="M470,170 L542,170" class="flowline" marker-end="url(#arrow)"/>
+  <text x="506" y="160" text-anchor="middle" class="flow" fill="#7b3fe4">Bound</text>
+
+  <!-- PV -->
+  <rect x="542" y="136" width="158" height="68" rx="12" class="pv"/>
+  <text x="621" y="162" text-anchor="middle" class="t" fill="#5b21b6">PV</text>
+  <text x="621" y="181" text-anchor="middle" class="s">le stockage réel :</text>
+  <text x="621" y="196" text-anchor="middle" class="mono" fill="#5b21b6">capacity 1Gi</text>
+
+  <path d="M700,170 L772,170" class="flowline" marker-end="url(#arrow)"/>
+  <text x="736" y="160" text-anchor="middle" class="flow">pointe</text>
+
+  <!-- Disk -->
+  <rect x="772" y="132" width="168" height="76" rx="12" class="disk"/>
+  <text x="856" y="162" text-anchor="middle" class="t" fill="#1e293b">Disque réel</text>
+  <text x="856" y="183" text-anchor="middle" class="s">hostPath (local) ou</text>
+  <text x="856" y="199" text-anchor="middle" class="s">disque du cloud</text>
+
+  <line x1="40" y1="246" x2="940" y2="246" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ===== 2 · statique vs dynamique ===== -->
+  <text x="40" y="278" class="h">2 · Deux façons de créer le PV</text>
+
+  <!-- Statique -->
+  <rect x="40" y="296" width="435" height="258" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <rect x="56" y="310" width="300" height="30" rx="8" fill="#7b3fe4"/>
+  <text x="70" y="330" class="t" fill="#ffffff">Statique — tu crées PV + PVC</text>
+
+  <text x="60" y="364" class="s" fill="#334155">• Tu écris les <tspan class="t" fill="#5b21b6">DEUX</tspan> manifestes (le PV et le PVC).</text>
+  <text x="60" y="390" class="s" fill="#334155">• Liés par un <tspan class="mono" fill="#5b21b6">storageClassName</tspan> IDENTIQUE</text>
+  <text x="76" y="408" class="s" fill="#334155">(ex. <tspan class="mono" fill="#5b21b6">manual</tspan>) + taille/accessModes compatibles.</text>
+  <text x="60" y="434" class="s" fill="#334155">• Contrôle total sur l'emplacement (hostPath).</text>
+
+  <rect x="56" y="454" width="403" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="70" y="476" class="t" fill="#5b21b6">Lab Drupal</text>
+  <text x="70" y="498" class="s" fill="#334155"><tspan class="mono">drupal-database-pv</tspan> (hostPath)</text>
+  <text x="70" y="516" class="s" fill="#334155">↔ <tspan class="mono">drupal-database-pvc</tspan></text>
+  <text x="70" y="532" class="s" fill="#334155">liés par <tspan class="mono" fill="#5b21b6">storageClassName: manual</tspan></text>
+
+  <!-- Dynamique -->
+  <rect x="505" y="296" width="435" height="258" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <rect x="521" y="310" width="330" height="30" rx="8" fill="#6d28d9"/>
+  <text x="535" y="330" class="t" fill="#ffffff">Dynamique — le cluster crée le PV</text>
+
+  <text x="525" y="364" class="s" fill="#334155">• Tu écris <tspan class="t" fill="#5b21b6">SEULEMENT</tspan> le PVC.</text>
+  <text x="525" y="390" class="s" fill="#334155">• Une <tspan class="t" fill="#5b21b6">StorageClass</tspan> (ex. <tspan class="mono" fill="#5b21b6">standard</tspan> sur</text>
+  <text x="541" y="408" class="s" fill="#334155">Minikube) provisionne le PV <tspan class="t" fill="#5b21b6">automatiquement</tspan>.</text>
+  <text x="525" y="434" class="s" fill="#334155">• Le PV reçoit un nom auto (<tspan class="mono" fill="#5b21b6">pvc-xxxx…</tspan>).</text>
+
+  <rect x="521" y="454" width="403" height="84" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="535" y="476" class="t" fill="#5b21b6">TechWave (MariaDB)</text>
+  <text x="535" y="498" class="s" fill="#334155"><tspan class="mono">mariadb-pvc</tspan> seul →</text>
+  <text x="535" y="516" class="s" fill="#334155">PV <tspan class="mono">pvc-b0b2b3e3…</tspan> créé tout seul</text>
+  <text x="535" y="532" class="s" fill="#334155">via la StorageClass <tspan class="mono" fill="#5b21b6">standard</tspan></text>
+
+  <!-- ===== 3 · à retenir ===== -->
+  <rect x="40" y="572" width="900" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="60" y="598" class="t" fill="#1e3a8a">À retenir</text>
+  <text x="60" y="624" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">• Bound :</tspan> le PVC passe en <tspan class="mono">Bound</tspan> une fois lié à un PV. Tant qu'il ne l'est pas → le pod reste en <tspan class="mono">Pending</tspan>.</text>
+  <text x="60" y="650" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">• Persistance :</tspan> les données du PV SURVIVENT à la suppression/recréation du pod (vs stockage éphémère du conteneur). C'est tout l'intérêt.</text>
+  <text x="60" y="676" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">• accessModes :</tspan> <tspan class="mono">RWO</tspan> (ReadWriteOnce) = montable par un seul nœud à la fois — OK pour une BDD mono-pod.</text>
+  <text x="60" y="702" class="s" fill="#1e293b"><tspan class="t" fill="#1e3a8a">• Reclaim policy :</tspan> <tspan class="mono">Retain</tspan> (garde les données après suppression du PVC) vs <tspan class="mono">Delete</tspan> (supprime le PV avec).</text>
+</svg>

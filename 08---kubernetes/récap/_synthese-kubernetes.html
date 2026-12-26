@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Kubernetes — Synthèse complète (K8s + K3s)</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Kubernetes — Synthèse complète (K8s + K3s)"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-10-21T22:00:00.000Z"/><meta property="article:modified_time" content="2026-10-21T22:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Kubernetes — Synthèse complète (K8s + K3s)"/><meta name="twitter:description" content="Contexte Synthèse de tout le chapitre Kubernetes — La Capsule."/><meta property="og:description" content="Contexte Synthèse de tout le chapitre Kubernetes — La Capsule."/><meta property="og:image:alt" content="Contexte Synthèse de tout le chapitre Kubernetes — La Capsule."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/08---kubernetes/r%C3%A9cap/_synthese-kubernetes"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/08---kubernetes/r%C3%A9cap/_synthese-kubernetes"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/08---kubernetes/r%C3%A9cap/_synthese-kubernetes"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Contexte Synthèse de tout le chapitre Kubernetes — La Capsule."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/08---kubernetes/récap/_synthese-kubernetes-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/08---kubernetes/récap/_synthese-kubernetes-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/08---kubernetes/récap/_synthese-kubernetes-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="08---kubernetes/récap/_synthese-kubernetes" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-63" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-63" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../08---kubernetes/">08 · Kubernetes</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../08---kubernetes/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Kubernetes — Synthèse complète (K8s + K3s)</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-10-21T22:00:00.000Z">22 oct. 2026</time><span>20 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#1-pourquoi-kubernetes--haute-disponibilité">1. Pourquoi Kubernetes ? (haute disponibilité)</a></li><li class="niveau-0"><a href="#2-architecture-dun-cluster">2. Architecture d’un cluster</a></li><li class="niveau-0"><a href="#3-les-objets-kubernetes">3. Les objets Kubernetes</a></li><li class="niveau-1"><a href="#injecter-config--secrets-patterns-techwave-jour-4">Injecter config &amp; secrets (patterns TechWave Jour 4)</a></li><li class="niveau-1"><a href="#stockage-persistant--pv--pvc--storageclass">Stockage persistant — PV / PVC / StorageClass</a></li><li class="niveau-0"><a href="#4-kubectl--impératif-vs-déclaratif">4. kubectl — impératif vs déclaratif</a></li><li class="niveau-0"><a href="#5-minikube-vs-k3s">5. Minikube vs K3s</a></li><li class="niveau-0"><a href="#6-les-labs-réalisés">6. Les labs réalisés</a></li><li class="niveau-0"><a href="#7-rolling-update--rollback">7. Rolling Update &amp; Rollback</a></li><li class="niveau-0"><a href="#8-️-erreurs-rencontrées-le-debug-en-or-pour-la-soutenance">8. ⚠️ Erreurs rencontrées (le debug, en or pour la soutenance)</a></li><li class="niveau-0"><a href="#pense-bête">Pense-bête</a></li><li class="niveau-0"><a href="#flashcards-révision">Flashcards (révision)</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Contexte</div></div><div class="callout-content">
+<p>Synthèse de <strong>tout le chapitre Kubernetes</strong> — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a>. Reprend le <a href="../../08---kubernetes/cours/kubernetes" class="internal internal-link alias" data-slug="08---kubernetes/cours/kubernetes">cours</a>, la <span class="non-publiee" title="Note non publiée sur ce site">FAQ</span> (haute dispo), tous les labs (Minikube + projet <strong>K3s</strong> TechWave) + la grosse session de <strong>debug</strong> (section 8) et le <strong>rolling update</strong> (section 7). Suite logique de <a href="../../07---docker/récap/_synthese-conteneurisation" class="internal internal-link" data-slug="07---docker/récap/_synthese-conteneurisation">_Synthese Conteneurisation</a>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En une phrase</div></div><div class="callout-content">
+<p><strong>Kubernetes (K8s)</strong> est un <strong>orchestrateur de conteneurs</strong> : il déploie, réplique, répartit et auto-répare des conteneurs sur un <strong>cluster</strong> de machines, pour garantir <strong>haute disponibilité</strong> et <strong>scalabilité</strong>. Là où Docker Compose gère une machine, K8s gère <strong>une flotte</strong>.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="1-pourquoi-kubernetes--haute-disponibilité" data-heading="1. Pourquoi Kubernetes ? (haute disponibilité)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Pourquoi Kubernetes ? (haute disponibilité)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-pourquoi-kubernetes--haute-disponibilité" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le besoin (FAQ)</div></div><div class="callout-content">
+<p>La <strong>haute disponibilité</strong> = un système qui reste opérationnel <strong>même en cas de panne</strong> (matériel, coupure, cyberattaque). Gérer plusieurs serveurs à la main = lent et source d’erreurs → on <strong>orchestre</strong>.</p>
+</div></div></div>
+<div class="el-p"><p>Les 4 mécanismes clés de K8s pour la HA :</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Mécanisme</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>Répartition de charge</strong></td><td>distribue le trafic sur plusieurs nœuds/pods</td></tr><tr><td><strong>Auto-scaling</strong></td><td>ajuste le nombre de conteneurs selon la charge</td></tr><tr><td><strong>Redondance / self-healing</strong></td><td>relance automatiquement un conteneur défaillant</td></tr><tr><td><strong>Reprise d’activité</strong></td><td>déplace les charges vers un nœud de secours si un nœud tombe</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 data-heading="2. Architecture d'un cluster" id="2-architecture-dun-cluster"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Architecture d’un cluster<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-architecture-dun-cluster" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Le schéma du prof :</p></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="K8s-architecture-prof.png" alt="Schéma : 2. Architecture d'un cluster"><img src="../../08---kubernetes/récap/attachments/k8s-architecture-prof.png" alt="Schéma : 2. Architecture d'un cluster" loading="lazy"/></span></p></div>
+<div class="el-p"><p>Version simplifiée (éditable) :</p></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart TB\n  U[\&quot;Utilisateur - kubectl\&quot;] -->|\&quot;1 - Requête HTTPS :6443\&quot;| API\n  subgraph CP[\&quot;Control Plane (Master Node)\&quot;]\n    API[\&quot;kube-apiserver&lt;br/>point d'entrée unique\&quot;]\n    ETCD[\&quot;etcd&lt;br/>stockage clé-valeur\&quot;]\n    SCHED[\&quot;kube-scheduler&lt;br/>assigne les Pods aux noeuds\&quot;]\n    CM[\&quot;kube-controller-manager&lt;br/>maintient l'état souhaité\&quot;]\n    API --- ETCD\n    API --- SCHED\n    API --- CM\n  end\n  subgraph W[\&quot;Worker Node\&quot;]\n    KUBELET[\&quot;kubelet&lt;br/>gère les Pods\&quot;]\n    RT[\&quot;container runtime&lt;br/>containerd / CRI-O\&quot;]\n    PROXY[\&quot;kube-proxy&lt;br/>réseau / Services\&quot;]\n    PODS[\&quot;Pods -> Conteneurs\&quot;]\n    KUBELET --> RT --> PODS\n  end\n  API &lt;-->|\&quot;2 - kubelet / kube-proxy\&quot;| KUBELET&quot;">flowchart TB
+  U[&quot;Utilisateur - kubectl&quot;] -->|&quot;1 - Requête HTTPS :6443&quot;| API
+  subgraph CP[&quot;Control Plane (Master Node)&quot;]
+    API[&quot;kube-apiserver&lt;br/>point d'entrée unique&quot;]
+    ETCD[&quot;etcd&lt;br/>stockage clé-valeur&quot;]
+    SCHED[&quot;kube-scheduler&lt;br/>assigne les Pods aux noeuds&quot;]
+    CM[&quot;kube-controller-manager&lt;br/>maintient l'état souhaité&quot;]
+    API --- ETCD
+    API --- SCHED
+    API --- CM
+  end
+  subgraph W[&quot;Worker Node&quot;]
+    KUBELET[&quot;kubelet&lt;br/>gère les Pods&quot;]
+    RT[&quot;container runtime&lt;br/>containerd / CRI-O&quot;]
+    PROXY[&quot;kube-proxy&lt;br/>réseau / Services&quot;]
+    PODS[&quot;Pods -> Conteneurs&quot;]
+    KUBELET --> RT --> PODS
+  end
+  API &lt;-->|&quot;2 - kubelet / kube-proxy&quot;| KUBELET</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Côté</th><th>Composant</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>Control Plane</strong></td><td><strong>kube-apiserver</strong></td><td>point d’entrée de <strong>toutes</strong> les requêtes (auth, autorisation, validation)</td></tr><tr><td></td><td><strong>etcd</strong></td><td>base <strong>clé-valeur</strong> stockant tout l’état du cluster</td></tr><tr><td></td><td><strong>kube-scheduler</strong></td><td>choisit <strong>sur quel nœud</strong> placer chaque Pod</td></tr><tr><td></td><td><strong>kube-controller-manager</strong></td><td>boucle de réconciliation : maintient l’<strong>état souhaité</strong> (replicas…)</td></tr><tr><td><strong>Worker Node</strong></td><td><strong>kubelet</strong></td><td>agent qui crée/surveille les Pods sur le nœud</td></tr><tr><td></td><td><strong>container runtime</strong></td><td>exécute réellement les conteneurs (containerd / CRI-O)</td></tr><tr><td></td><td><strong>kube-proxy</strong></td><td>gère le réseau (Services, routage) sur le nœud</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">3 précisions utiles (au-delà du schéma)</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Seul le kube-apiserver parle à etcd.</strong> Tous les autres composants passent par l’apiserver (point d’entrée unique).</li>
+<li><span class="list-bullet"></span>Le <strong>kubelet ne lance pas les conteneurs lui-même</strong> : il délègue au <strong>container runtime</strong> via la CRI.</li>
+<li><span class="list-bullet"></span>Le <strong>controller-manager tourne en boucle</strong> : il compare l’état réel vs souhaité et corrige en continu (<em>control loop</em>).</li>
+<li><span class="list-bullet"></span>Vocabulaire : « <strong>Control Plane</strong> » = terme moderne ; « Master Node » = ancien nom.</li>
+</ul>
+</div></div></div>
+<div class="el-h2"><h2 id="3-les-objets-kubernetes" data-heading="3. Les objets Kubernetes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Les objets Kubernetes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-les-objets-kubernetes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">La hiérarchie à retenir</div></div><div class="callout-content">
+<p><strong>Deployment → ReplicaSet → Pods → Conteneurs</strong>, exposés par un <strong>Service</strong>, données persistées par un <strong>PVC</strong>.</p>
+</div></div></div>
+<div class="el-p"><p><strong>Charges de travail (workloads) :</strong></p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Objet</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>Pod</strong></td><td>plus petite unité : 1+ conteneurs partageant <strong>réseau + stockage</strong>. Éphémère.</td></tr><tr><td><strong>ReplicaSet</strong></td><td>maintient <strong>N copies</strong> identiques d’un Pod</td></tr><tr><td><strong>Deployment</strong></td><td>gère un ReplicaSet + rolling update/rollback (apps <strong>sans état</strong>) → scaling + self-healing</td></tr><tr><td><strong>StatefulSet</strong></td><td>comme Deployment, mais apps <strong>avec état</strong> (BDD) : <strong>identité stable</strong>, stockage dédié, ordre de démarrage</td></tr><tr><td><strong>DaemonSet</strong></td><td><strong>1 pod par nœud</strong> (agents de logs, monitoring, réseau)</td></tr><tr><td><strong>Job</strong></td><td>tâche <strong>ponctuelle</strong> jusqu’à complétion</td></tr><tr><td><strong>CronJob</strong></td><td>Job <strong>récurrent</strong> (comme cron Unix)</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Config · réseau · stockage · organisation :</strong></p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Objet</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>ConfigMap</strong></td><td>config <strong>non sensible</strong> (clé-valeur), injectée en env ou fichier</td></tr><tr><td><strong>Secret</strong></td><td>données <strong>sensibles</strong> (mots de passe, clés) encodées en <strong>base64</strong> (c’est un <strong>encodage</strong>, pas du chiffrement)</td></tr><tr><td><strong>Service</strong></td><td>adresse réseau <strong>stable</strong> + load balancing (ClusterIP / NodePort / LoadBalancer)</td></tr><tr><td><strong>Ingress</strong></td><td>routage <strong>HTTP/HTTPS</strong> centralisé (plusieurs apps sous un domaine, TLS) via un <strong>Ingress Controller</strong></td></tr><tr><td><strong>PV / PVC</strong></td><td>stockage <strong>réel</strong> (PV) et sa <strong>demande</strong> (PVC) → persistance qui survit au Pod (schéma ci-dessous)</td></tr><tr><td><strong>Namespace</strong></td><td>cloisonner le cluster en <strong>espaces virtuels isolés</strong> (dev/prod, équipes)</td></tr><tr><td><strong>HPA</strong> (Horizontal Pod Autoscaler)</td><td><strong>auto-scaling</strong> du nombre de pods selon CPU/RAM</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Les 3 types de Service</div></div><div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Type</th><th>Portée</th></tr></thead><tbody><tr><td><strong>ClusterIP</strong> (défaut)</td><td><strong>interne</strong> au cluster uniquement (ex. <code>mariadb</code>, <code>backend</code>)</td></tr><tr><td><strong>NodePort</strong></td><td>expose sur un port du nœud</td></tr><tr><td><strong>LoadBalancer</strong></td><td>expose à l’<strong>extérieur</strong> + répartit (ex. <code>proxy</code>)</td></tr></tbody></table></div>
+</div></div></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="k8s-service-ports.svg" alt="Schéma : 3. Les objets Kubernetes"><img src="../../08---kubernetes/récap/attachments/k8s-service-ports.svg" alt="Schéma : 3. Les objets Kubernetes" loading="lazy"/></span></p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Les labels : le lien magique</div></div><div class="callout-content">
+<p>Un Service <code>selector: app: X</code> trouve ses Pods par le label <code>app: X</code> (= <code>template.metadata.labels</code> du Deployment). S’ils ne matchent pas → le Service n’a <strong>aucun endpoint</strong> → rien ne répond. On filtre aussi par label : <code>kubectl get pods -l env=production</code>.</p>
+</div></div></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="k8s-labels-selectors.svg" alt="Schéma : 3. Les objets Kubernetes"><img src="../../08---kubernetes/récap/attachments/k8s-labels-selectors.svg" alt="Schéma : 3. Les objets Kubernetes" loading="lazy"/></span></p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Les comparaisons à maîtriser (RNCP)</div></div><div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Choix</th><th>Quand ?</th></tr></thead><tbody><tr><td><strong>Deployment vs StatefulSet</strong></td><td>sans état (web/API) → Deployment · avec état (BDD) → StatefulSet</td></tr><tr><td><strong>Deployment vs DaemonSet</strong></td><td>N replicas répartis → Deployment · 1 par nœud (agent) → DaemonSet</td></tr><tr><td><strong>ConfigMap vs Secret</strong></td><td>non sensible → ConfigMap · sensible (base64) → Secret</td></tr><tr><td><strong>Service vs Ingress</strong></td><td>exposer 1 service (L4) → Service · router plusieurs apps HTTP(S) (L7) → Ingress</td></tr><tr><td><strong>Job vs CronJob</strong></td><td>une fois → Job · récurrent → CronJob</td></tr></tbody></table></div>
+</div></div></div>
+<div class="el-h3"><h3 id="injecter-config--secrets-patterns-techwave-jour-4" data-heading="Injecter config &amp; secrets (patterns TechWave Jour 4)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Injecter config &amp; secrets (patterns TechWave Jour 4)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#injecter-config--secrets-patterns-techwave-jour-4" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="k8s-config-injection.svg" alt="Schéma : Injecter config &amp; secrets (patterns TechWave Jour 4)"><img src="../../08---kubernetes/récap/attachments/k8s-config-injection.svg" alt="Schéma : Injecter config &amp; secrets (patterns TechWave Jour 4)" loading="lazy"/></span></p></div>
+<div class="el-p"><p><strong>ConfigMap / Secret → variables d’environnement :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light-high-contrast github-dark-default"><code data-language="yaml" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># toutes les clés d'un coup</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">envFrom</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">- </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">configMapRef</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: { </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">motd-config</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> }</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">- </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">secretRef</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:    { </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">mariadb-secret</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> }</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># ... ou une clé précise</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">env</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">- </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">MESSAGE</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  valueFrom</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    configMapKeyRef</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: { </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">motd-config</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">key</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">MESSAGE</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> }</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>ConfigMap → fichier monté</strong> (ex. le <code>nginx.conf</code> du proxy) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light-high-contrast github-dark-default"><code data-language="yaml" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">volumeMounts</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">- </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">nginx-conf</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  mountPath</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">/etc/nginx/nginx.conf</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  subPath</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">nginx.conf</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # ← monte LE fichier, pas tout le dossier</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">volumes</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">- </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">nginx-conf</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  configMap</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: { </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">proxy-config</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> }</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Créer un Secret en impératif :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> create</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> secret</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> generic</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> mariadb-secret</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">  --from-literal=MARIADB_PASSWORD=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">'&lt;mot-de-passe>'</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -n</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> techwave</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> get</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> secrets</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -n</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> techwave</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # valeurs masquées (base64)</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>nginx.conf</code> vs <code>conf.d/default.conf</code> — où monter ?</div></div><div class="callout-content">
+<p>Deux fichiers différents dans nginx :</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong><code>/etc/nginx/nginx.conf</code></strong> = la conf <strong>principale</strong> (contient <code>events { }</code> + <code>http { }</code>). Si ta ConfigMap est une conf <em>complète</em>, c’est <strong>là</strong> qu’elle se monte.</li>
+<li><span class="list-bullet"></span><strong><code>/etc/nginx/conf.d/default.conf</code></strong> = un <strong>fragment</strong> inclus par le <code>http { }</code> par défaut (il ne contient qu’un bloc <code>server { }</code>).<br/>
+Se tromper de cible = nginx ignore ta conf et sert sa <strong>page d’accueil par défaut</strong> (« Welcome to nginx! »).</li>
+</ul>
+</div></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Déclarer le volume est obligatoire (piège vécu)</div></div><div class="callout-content">
+<p>Avoir la ConfigMap dans le cluster <strong>ne suffit pas</strong> : si le Deployment n’a <strong>pas</strong> de section <code>volumes</code> + <code>volumeMounts</code>, elle n’est jamais branchée dans le pod → nginx tourne avec sa conf par défaut. Les 2 blocs <code>volumeMounts</code>/<code>volumes</code> ci-dessus sont indispensables.</p>
+</div></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Modifier un ConfigMap/Secret ne se propage PAS tout seul</div></div><div class="callout-content">
+<p>Les variables d’env sont résolues <strong>à la création du pod</strong>. Après <code>kubectl apply</code> d’un ConfigMap/Secret modifié → <strong><code>kubectl rollout restart deployment &lt;nom></code></strong> pour recréer les pods et charger la nouvelle valeur.</p>
+</div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Namespaces — mémo</div></div><div class="callout-content">
+<p><code>-n &lt;ns></code> sur <strong>toute</strong> commande · <code>-A</code> / <code>--all-namespaces</code> pour tout voir · un pod ne voit QUE les ConfigMap/Secret/PVC de <strong>son</strong> namespace · un même nom d’objet peut coexister dans 2 namespaces différents (cloisonnement).</p>
+</div></div></div>
+<div class="el-h3"><h3 id="stockage-persistant--pv--pvc--storageclass" data-heading="Stockage persistant — PV / PVC / StorageClass"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Stockage persistant — PV / PVC / StorageClass<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#stockage-persistant--pv--pvc--storageclass" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="k8s-pv-pvc.svg" alt="Schéma : Stockage persistant — PV / PVC / StorageClass"><img src="../../08---kubernetes/récap/attachments/k8s-pv-pvc.svg" alt="Schéma : Stockage persistant — PV / PVC / StorageClass" loading="lazy"/></span></p></div>
+<div class="el-h2"><h2 id="4-kubectl--impératif-vs-déclaratif" data-heading="4. kubectl — impératif vs déclaratif"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. kubectl — impératif vs déclaratif<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-kubectl--impératif-vs-déclaratif" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Les 2 modes (comme <code>docker run</code> → <code>docker-compose.yml</code>)</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Impératif</strong> : <code>kubectl run/scale/edit</code> → « fais ça <strong>maintenant</strong> » (tests rapides, non versionnable).</li>
+<li><span class="list-bullet"></span><strong>Déclaratif</strong> : <code>kubectl apply -f manifest.yml</code> → « voici l’<strong>état souhaité</strong> » (reproductible, <strong>versionnable dans Git</strong>). C’est le mode <strong>production</strong>.</li>
+</ul>
+</div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td><code>kubectl get pods / deployments / services / pvc</code></td><td>lister (ajouter <code>-A</code> = tous les namespaces, <code>-w</code> = watch, <code>--show-labels</code>)</td></tr><tr><td><code>kubectl describe pod &lt;nom></code></td><td>fiche détaillée + <strong>Events</strong> (debug)</td></tr><tr><td><code>kubectl logs &lt;pod></code> / <code>--previous</code></td><td>logs (du conteneur actuel / du précédent crashé)</td></tr><tr><td><code>kubectl apply -f fichier.yml</code></td><td>créer/mettre à jour depuis un manifeste</td></tr><tr><td><code>kubectl edit deployment &lt;nom></code></td><td>éditer <strong>en live</strong> (vim)</td></tr><tr><td><code>kubectl scale deployment &lt;nom> --replicas=N</code></td><td>changer le nombre de pods</td></tr><tr><td><code>kubectl rollout restart deployment &lt;nom></code></td><td>relancer (recrée les pods)</td></tr><tr><td><code>kubectl exec -it &lt;pod> -- bash</code></td><td>shell dans un pod</td></tr><tr><td><code>kubectl port-forward &lt;pod/deploy> 8080:80</code></td><td>rediriger un port vers l’hôte</td></tr><tr><td><code>kubectl delete &lt;type> &lt;nom></code></td><td>supprimer (⚠️ <strong>préciser le type</strong> : <code>pod</code>, <code>deployment</code>…)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>kubectl edit</code> ne met PAS à jour ton fichier <code>.yml</code></div></div><div class="callout-content">
+<p>Les modifs impératives sont appliquées dans le cluster mais <strong>pas répercutées</strong> sur le YAML → <strong>drift</strong>. En vrai, on édite le fichier + <code>apply</code> (source de vérité = Git).</p>
+</div></div></div>
+<div class="el-h2"><h2 id="5-minikube-vs-k3s" data-heading="5. Minikube vs K3s"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Minikube vs K3s<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-minikube-vs-k3s" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th><strong>Minikube</strong></th><th><strong>K3s</strong></th></tr></thead><tbody><tr><td>Quoi</td><td>cluster K8s local (1 VM/conteneur)</td><td>distribution K8s <strong>légère</strong> (1 binaire)</td></tr><tr><td>Runtime</td><td>Docker/autre</td><td><strong>containerd</strong> (pas Docker)</td></tr><tr><td>LoadBalancer</td><td><code>EXTERNAL-IP &lt;pending></code> → <code>minikube service --url</code></td><td><strong>vrai</strong> LoadBalancer intégré (ServiceLB/Klipper) → IP réelle</td></tr><tr><td>Images locales</td><td><strong>à charger</strong> (<code>minikube image load</code>)</td><td><strong>à importer</strong> (<code>k3s ctr images import</code>)</td></tr><tr><td>Usage</td><td>apprentissage/dev</td><td>prod légère / edge / lab</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="6-les-labs-réalisés" data-heading="6. Les labs réalisés"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Les labs réalisés<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-les-labs-réalisés" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Cycle de vie d’un pod (Minikube)</div></div><div class="callout-content">
+<p><code>kubectl run myfirstpod --image=hello-world</code> → <code>get pods</code> → <code>logs</code> → <code>delete pod</code>. Le pendant K8s de <code>docker run/ps/logs/rm</code>. (<code>hello-world</code> → <code>CrashLoopBackOff</code> = normal, il s’arrête aussitôt.)</p>
+</div></div></div>
+<div class="el-div"><div class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Réseau &amp; port-forward</div></div><div class="callout-content">
+<p>IP du pod (<code>172.x</code>) <strong>non joignable</strong> depuis l’hôte (isolation) → <code>kubectl port-forward</code> pour tester. Puis création d’un pod en <strong>déclaratif</strong> (<code>kubectl apply -f pod.yml</code>).</p>
+</div></div></div>
+<div class="el-div"><div class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Deployment &amp; scaling</div></div><div class="callout-content">
+<p>Manifeste <code>Deployment</code> (replicas, selector/labels) → <code>kubectl scale --replicas=N</code> → observer la création/suppression de pods. Supprimer un pod → <strong>recréé automatiquement</strong> (self-healing).</p>
+</div></div></div>
+<div class="el-div"><div class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Service / LoadBalancer</div></div><div class="callout-content">
+<p>Deployment de 5 pods <code>nginxdemos/hello</code> + Service <code>LoadBalancer</code>. Chaque <code>curl</code> affiche un <strong>pod différent</strong> (<code>Server name</code>) = <strong>load balancing</strong>. Tuer un pod → un autre prend le relais (HA).</p>
+</div></div></div>
+<div class="el-div"><div class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Projet TechWave sur K3s (3-tiers)</div></div><div class="callout-content">
+<p>Migration de la stack Compose vers K3s : <strong>MariaDB</strong> (Deployment + <strong>PVC</strong> persistant + Service ClusterIP) · <strong>backend</strong> ASP.NET (image importée dans K3s, Deployment ×2, Service) · <strong>proxy</strong> nginx (Service LoadBalancer).</p>
+</div></div></div>
+<div class="el-div"><div class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">TechWave Jour 4 — durcissement (Namespaces, Secrets, ConfigMap proxy)</div></div><div class="callout-content">
+<p>Restructuration dans un <strong>Namespace</strong> <code>techwave</code> + <strong>Labels</strong> (<code>env=production</code>, <code>team=devops</code>) · mots de passe BDD passés en <strong>Secrets</strong> (<code>envFrom: secretRef</code>) · le <strong>ConfigMap</strong> <code>proxy-config</code> porte le <code>nginx.conf</code> monté en <strong><code>subPath</code></strong> dans le pod nginx (<code>proxy_pass</code> vers le backend). Après correction du <strong>port backend (5000 → 8080)</strong>, le <code>curl</code> renvoie enfin <code>[&quot;Blog post #0&quot;…&quot;#4&quot;]</code> → toute la chaîne <strong>proxy → backend → mariadb</strong> fonctionne. 🎉</p>
+</div></div></div>
+<div class="el-p"><p>Schéma simplifié (pour présenter / vulgariser) :</p></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="techwave-p4-schema-simple.svg" alt="Schéma : 6. Les labs réalisés"><img src="../../08---kubernetes/récap/attachments/techwave-p4-schema-simple.svg" alt="Schéma : 6. Les labs réalisés" loading="lazy"/></span></p></div>
+<div class="el-p"><p>Version détaillée (objets + flux) :</p></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="techwave-j4-architecture.svg" alt="Schéma : 6. Les labs réalisés"><img src="../../08---kubernetes/récap/attachments/techwave-j4-architecture.svg" alt="Schéma : 6. Les labs réalisés" loading="lazy"/></span></p></div>
+<div class="el-p"><p><strong>Deux niveaux de lecture</strong> (pour présenter le projet) :</p></div>
+<div class="el-p"><p>Vue macro — le projet en un coup d’œil, à présenter simplement à une autre équipe :</p></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="techwave-vue-macro.svg" alt="Schéma : 6. Les labs réalisés"><img src="../../08---kubernetes/récap/attachments/techwave-vue-macro.svg" alt="Schéma : 6. Les labs réalisés" loading="lazy"/></span></p></div>
+<div class="el-p"><p>Vue micro — l’architecture technique détaillée : tous les objets K8s et leurs paramètres :</p></div>
+<div class="el-p"><p><span class="internal-embed media-embed image-embed is-loaded" src="techwave-vue-micro.svg" alt="Schéma : 6. Les labs réalisés"><img src="../../08---kubernetes/récap/attachments/techwave-vue-micro.svg" alt="Schéma : 6. Les labs réalisés" loading="lazy"/></span></p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="7-rolling-update--rollback" data-heading="7. Rolling Update &amp; Rollback"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Rolling Update &amp; Rollback<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7-rolling-update--rollback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Mettre à jour sans coupure, et revenir en arrière</div></div><div class="callout-content">
+<p>La stratégie <strong>par défaut</strong> d’un Deployment est le <strong>rolling update</strong> : K8s remplace les pods <strong>un par un</strong> (crée le nouveau, attend qu’il soit prêt, supprime un ancien) → <strong>zéro coupure</strong>. Et chaque changement crée une <strong>révision</strong>, ce qui permet un <strong>rollback</strong> instantané.</p>
+</div></div></div>
+<div class="el-p"><p><strong>Déclencher une mise à jour</strong> (change l’image des conteneurs) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> set</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> image</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deployment/</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">&lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">deplo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">y</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">conteneu</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">r</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">=</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">&lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">nouvelle-imag</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">e</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># ex : kubectl set image deployment/rollingapp-deployment nginx-hello=nginxdemos/hello:plain-text</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> get</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> pods</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --watch</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # anciens pods remplacés un par un (⚠️ &quot;--watch&quot; ou &quot;-w&quot;)</span></span></code></pre></figure></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  A[\&quot;v1 ×3 pods\&quot;] --> B[\&quot;+1 pod v2 prêt\&quot;]\n  B --> C[\&quot;-1 pod v1&lt;br/>v1 ×2 · v2 ×1\&quot;]\n  C --> D[\&quot;… un par un …\&quot;]\n  D --> E[\&quot;v2 ×3 pods&lt;br/>zéro coupure\&quot;]\n  E -. \&quot;kubectl rollout undo\&quot; .-> A&quot;">flowchart LR
+  A[&quot;v1 ×3 pods&quot;] --> B[&quot;+1 pod v2 prêt&quot;]
+  B --> C[&quot;-1 pod v1&lt;br/>v1 ×2 · v2 ×1&quot;]
+  C --> D[&quot;… un par un …&quot;]
+  D --> E[&quot;v2 ×3 pods&lt;br/>zéro coupure&quot;]
+  E -. &quot;kubectl rollout undo&quot; .-> A</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-p"><p><strong>Revenir en arrière (rollback)</strong> — sans <code>set image</code> :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rollout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> undo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deployment/</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">&lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">deplo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">y</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # révision précédente</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rollout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> undo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deployment/</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">&lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">deplo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">y</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --to-revision=N</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # une révision précise</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande <code>rollout</code></th><th>Rôle</th></tr></thead><tbody><tr><td><code>kubectl rollout status deploy/&lt;nom></code></td><td>suivre une MAJ en cours</td></tr><tr><td><code>kubectl rollout history deploy/&lt;nom></code></td><td>lister les révisions</td></tr><tr><td><code>kubectl rollout undo deploy/&lt;nom></code></td><td><strong>rollback</strong> à la version précédente</td></tr><tr><td><code>kubectl rollout restart deploy/&lt;nom></code></td><td>recréer tous les pods (rolling)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Tracer les versions (<code>CHANGE-CAUSE</code>)</div></div><div class="callout-content">
+<p>Dans <code>rollout history</code>, la colonne <code>CHANGE-CAUSE</code> est vide par défaut. En prod on l’annote pour savoir <strong>pourquoi</strong> chaque révision existe :<br/>
+<code>kubectl annotate deployment/&lt;nom> kubernetes.io/change-cause=&quot;passage plain-text&quot;</code>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le parallèle prod</div></div><div class="callout-content">
+<p>Rolling update + rollback = ce qui rend K8s « production-ready » : on déploie une nouvelle version <strong>sans downtime</strong>, et si un bug passe en prod, <code>rollout undo</code> restaure la version stable en quelques secondes.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="8-️-erreurs-rencontrées-le-debug-en-or-pour-la-soutenance" data-heading="8. ⚠️ Erreurs rencontrées (le debug, en or pour la soutenance)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. ⚠️ Erreurs rencontrées (le debug, en or pour la soutenance)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8-️-erreurs-rencontrées-le-debug-en-or-pour-la-soutenance" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>kubectl get nodes</code> → permission denied sur <code>/etc/rancher/k3s/k3s.yaml</code></div></div><div class="callout-content">
+<p>La variable <code>KUBECONFIG</code> pointait sur le fichier root. Fix : <code>unset KUBECONFIG</code> (kubectl relit <code>~/.kube/config</code>), + copier la config : <code>sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config &amp;&amp; sudo chown $USER ~/.kube/config</code>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">backend en <code>ImagePullBackOff</code> (K3s)</div></div><div class="callout-content">
+<p>Image <strong>locale</strong> importée (sur aucun registre) → K3s tente de la pull → échoue. Fix : <strong><code>imagePullPolicy: Never</code></strong> dans le manifeste (+ <code>k3s ctr images import</code>).</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">🏆 backend en <code>CrashLoopBackOff</code> : « Unable to connect to any of the specified MySQL hosts »</div></div><div class="callout-content">
+<p><strong>Le gros morceau.</strong> Diagnostic méthodique :</p>
+<ol>
+<li>Logs → erreur de connexion MySQL.</li>
+<li>Réseau OK : <code>kubectl get endpoints mariadb</code> (IP présente), <code>nslookup mariadb</code> (résout), <code>nc -zv mariadb 3306</code> (open).</li>
+<li>Base OK : <code>kubectl run mysqltest --image=mariadb -- mariadb -h mariadb -u myblog -p... -e &quot;SELECT 1&quot;</code> → <strong>réussit</strong>.</li>
+<li>Donc seul suspect restant : l’<strong>image</strong>. Elle était buildée depuis un <strong>ancien <code>Program.cs</code></strong> (avec <code>server=localhost</code>). Dans un pod, <code>localhost</code> = le pod → rien.<br/>
+<strong>Fix</strong> : <code>docker build -t my-aspnetapp .</code> → <code>docker save</code> → <code>sudo k3s ctr images import</code> → <code>kubectl rollout restart deployment backend</code> → pods <strong>Running stables</strong>.<br/>
+<strong>LA leçon</strong> : avec K3s + <code>imagePullPolicy: Never</code>, après toute modif de code il faut <strong>rebuilder ET ré-importer</strong> l’image (sinon containerd ressert l’ancienne).</li>
+</ol>
+</div></div></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart TB\n  S[\&quot;Pod en CrashLoopBackOff\&quot;] --> L[\&quot;kubectl logs --previous&lt;br/>+ describe pod (Events)\&quot;]\n  L --> R{\&quot;Erreur de quel type ?\&quot;}\n  R -->|\&quot;connexion BDD\&quot;| N[\&quot;Réseau : get endpoints,&lt;br/>nslookup, nc\&quot;]\n  N --> Cl[\&quot;Vrai client BDD&lt;br/>depuis un pod de test\&quot;]\n  Cl -->|\&quot;OK\&quot;| I[\&quot;Suspect : l'image&lt;br/>rebuild + ré-import + rollout restart\&quot;]\n  R -->|\&quot;ConfigMap / Secret absent\&quot;| CC[\&quot;CreateContainerConfigError :&lt;br/>créer l'objet manquant\&quot;]\n  R -->|\&quot;image introuvable\&quot;| IP[\&quot;ImagePullBackOff / ErrImageNeverPull :&lt;br/>charger l'image sur le nœud\&quot;]&quot;">flowchart TB
+  S[&quot;Pod en CrashLoopBackOff&quot;] --> L[&quot;kubectl logs --previous&lt;br/>+ describe pod (Events)&quot;]
+  L --> R{&quot;Erreur de quel type ?&quot;}
+  R -->|&quot;connexion BDD&quot;| N[&quot;Réseau : get endpoints,&lt;br/>nslookup, nc&quot;]
+  N --> Cl[&quot;Vrai client BDD&lt;br/>depuis un pod de test&quot;]
+  Cl -->|&quot;OK&quot;| I[&quot;Suspect : l'image&lt;br/>rebuild + ré-import + rollout restart&quot;]
+  R -->|&quot;ConfigMap / Secret absent&quot;| CC[&quot;CreateContainerConfigError :&lt;br/>créer l'objet manquant&quot;]
+  R -->|&quot;image introuvable&quot;| IP[&quot;ImagePullBackOff / ErrImageNeverPull :&lt;br/>charger l'image sur le nœud&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le piège du test <code>nc</code></div></div><div class="callout-content">
+<p><code>nc -z host port</code> teste seulement la <strong>poignée de main TCP</strong>, pas la connexion applicative complète (ex. handshake + auth MySQL). « Port open » ≠ « l’appli peut se connecter ». Pour une BDD, tester avec un <strong>vrai client</strong> (<code>mariadb -h ...</code>).</p>
+</div></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>depends_on</code> n’existe pas en K8s → race au démarrage</div></div><div class="callout-content">
+<p>Rien ne garantit que MariaDB soit prête avant le backend, et l’appli ne réessaie pas → crash. Fix prod : un <strong><code>initContainer</code></strong> qui attend <code>mariadb:3306</code>, ou une <strong><code>readinessProbe</code></strong>. C’est l’équivalent du <code>condition: service_healthy</code> de Compose.</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">backend en <code>ErrImageNeverPull</code></div></div><div class="callout-content">
+<p><code>imagePullPolicy: Never</code> + image <strong>absente du nœud courant</strong>. L’image locale n’existe que là où tu l’as chargée. Fix selon le cluster : <strong>Minikube</strong> → <code>minikube image load &lt;image></code> · <strong>K3s</strong> → <code>sudo k3s ctr images import &lt;image>.tar</code>. Puis <code>kubectl rollout restart deployment &lt;nom></code>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>curl &lt;ip-de-pod></code> qui hang (timeout) sur Minikube</div></div><div class="callout-content">
+<p>Les IP de pods (<code>10.244.x</code> / <code>172.x</code>) ne sont <strong>pas routables depuis l’hôte</strong> sur Minikube (driver docker). Tester via le <strong>Service</strong> (<code>minikube service &lt;svc> --url</code>), un <strong><code>port-forward</code></strong>, ou depuis un pod (<code>wget -qO- http://&lt;service></code>). (Sur <strong>K3s</strong>, les IP de pods SONT joignables depuis l’hôte → d’où la différence avec l’énoncé.)</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">502 Bad Gateway derrière le proxy nginx</div></div><div class="callout-content">
+<p>Le proxy joint nginx, mais l’<strong>upstream</strong> échoue : <code>proxy_pass</code> pointe sur <code>backend:8080</code> alors que le Service backend était sur <strong>5000</strong>. Vérifier le <strong>vrai port</strong> de l’appli (<code>kubectl logs deploy/backend | grep -i listening</code> → <code>Now listening on :8080</code>) et <strong>aligner</strong> <code>containerPort</code> + port du Service dessus.</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Pod nginx qui plante après le montage d’un ConfigMap</div></div><div class="callout-content">
+<p>Monter un ConfigMap sur <code>/etc/nginx/nginx.conf</code> <strong>sans <code>subPath</code></strong> remplace <strong>tout le dossier</strong> <code>/etc/nginx</code> → nginx perd ses fichiers. <strong>Fix : <code>subPath: nginx.conf</code></strong> (monte uniquement le fichier).</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>strict decoding error: unknown field &quot;spec.template.spec.envFrom&quot;</code></div></div><div class="callout-content">
+<p><code>envFrom</code> (ou <code>volumeMounts</code>, <code>env</code>…) indenté au <strong>niveau du pod</strong> au lieu du <strong>conteneur</strong>. Ces champs sont des <strong>propriétés du conteneur</strong> → ils s’alignent sous <code>- name: &lt;conteneur></code> (même indentation que <code>image:</code>/<code>ports:</code>). <strong>Réflexe</strong> : « unknown field spec.template.spec.X » = un champ <strong>remonté d’un cran trop haut</strong>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">🏆 backend en <code>CreateContainerConfigError</code></div></div><div class="callout-content">
+<p>Le manifeste référence un <code>envFrom: secretRef: name: backend-secret</code> (ou configMapRef) <strong>qui n’existe pas</strong> dans le namespace → K8s ne peut pas monter les variables d’env → le conteneur refuse de démarrer. <strong>Fix</strong> : créer l’objet manquant (<code>kubectl create secret generic backend-secret --from-literal=... -n techwave</code>), K8s réessaie seul. <strong>Réflexe</strong> : <code>CreateContainerConfigError</code> = presque toujours un <strong>ConfigMap/Secret (ou une clé) référencé mais absent</strong> → <code>kubectl describe pod &lt;pod></code> (section <em>Events</em>) dit exactement lequel.</p>
+</div></div></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le proxy renvoie « Welcome to nginx! » au lieu de l’appli</div></div><div class="callout-content">
+<p>nginx tourne mais sert sa <strong>page par défaut</strong> = sa conf (la ConfigMap) n’est pas appliquée. Deux causes vécues : (1) le Deployment proxy <strong>n’avait aucun <code>volumes</code>/<code>volumeMounts</code></strong> → ConfigMap jamais montée ; (2) la ConfigMap (conf complète) doit se monter sur <strong><code>/etc/nginx/nginx.conf</code></strong>, pas sur <code>conf.d/default.conf</code>. <strong>Diagnostic express</strong> : <code>kubectl exec deploy/proxy -- cat /etc/nginx/nginx.conf</code> → si ce n’est pas ta conf, le montage est en cause. Comme <code>apply</code> recrée le pod, la nouvelle conf est prise directement (pas besoin de <code>rollout restart</code> si le pod est recréé).</p>
+</div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Autres pièges express</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Minikube <code>LoadBalancer</code></strong> → <code>EXTERNAL-IP &lt;pending></code> (pas de LB cloud) → <code>minikube service &lt;svc> --url</code>.</li>
+<li><span class="list-bullet"></span><strong><code>port-forward</code> / <code>minikube service --url</code></strong> bloquent le terminal → ouvrir un <strong>2ᵉ terminal</strong> pour <code>curl</code>.</li>
+<li><span class="list-bullet"></span><strong><code>kubectl delete &lt;nom></code></strong> sans type → erreur ; préciser <code>kubectl delete pod &lt;nom></code>.</li>
+<li><span class="list-bullet"></span><strong>Supprimer un pod d’un Deployment</strong> → il est <strong>recréé</strong> aussitôt ; pour tout arrêter, supprimer le <strong>Deployment</strong>.</li>
+<li><span class="list-bullet"></span><strong>vim</strong> (<code>kubectl edit</code>) : <code>r</code> + chiffre remplace 1 caractère ; <code>x</code> efface ; <code>:wq</code> sauve ; <code>:q!</code> quitte sans sauver.</li>
+</ul>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="pense-bête" data-heading="Pense-bête"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pense-bête<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pense-bête" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> get</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> pods</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -w</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                       # suivre l'état en direct</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> describe</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> pod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NOM</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                   # détails + Events (debug)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> logs</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NOM</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --previous</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                # logs du conteneur crashé</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apply</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -f</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> manifest.yml</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # déclaratif (prod)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> scale</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deployment</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NOM</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --replicas=N</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">  # scaler</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rollout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> restart</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deployment</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NOM</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # relancer</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> port-forward</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deploy/NOM</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 8080:80</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # accès local (bloque le terminal)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> delete</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> deployment</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NOM</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # supprime deployment + pods</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Rendre une image locale dispo (imagePullPolicy: Never)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">docker</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> save</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> img:tag</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> img.tar</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> &amp;&amp; </span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> k3s</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> ctr</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> images</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> import</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> img.tar</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # K3s</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">minikube</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> image</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> load</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> img:tag</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                                           # Minikube</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Config &amp; secrets</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> create</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> secret</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> generic</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NOM</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --from-literal=CLE=val</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -n</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NS</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">kubectl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> get</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> configmaps</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> secrets</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -n</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> NS</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Thème</th><th>Mémo</th></tr></thead><tbody><tr><td><strong>Hiérarchie</strong></td><td>Deployment → ReplicaSet → Pods → Conteneurs</td></tr><tr><td><strong>Service</strong></td><td>ClusterIP (interne) · LoadBalancer (externe) ; joint les pods par <strong>label</strong></td></tr><tr><td><strong>Persistance</strong></td><td><strong>PVC</strong> (survit au pod)</td></tr><tr><td><strong>2 modes</strong></td><td>impératif (<code>run/scale/edit</code>) vs déclaratif (<code>apply -f</code>, versionnable)</td></tr><tr><td><strong>K3s</strong></td><td>containerd → <strong>importer</strong> les images ; <code>imagePullPolicy: Never</code> pour le local</td></tr><tr><td><strong>Debug</strong></td><td>logs → endpoints → DNS → <code>nc</code> → vrai client → <strong>image</strong></td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="flashcards-révision" data-heading="Flashcards (révision)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Flashcards (révision)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#flashcards-révision" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Qu’est-ce que la haute disponibilité ?<br/>
+?<br/>
+La capacité d’un système à fonctionner en continu, sans interruption, même en cas de défaillance d’un ou plusieurs composants.</p></div>
+<div class="el-p"><p>Qu’est-ce que Kubernetes ?<br/>
+?<br/>
+Un système d’orchestration de conteneurs open source : il déploie, réplique, répartit et auto-répare des conteneurs sur un cluster de machines.</p></div>
+<div class="el-p"><p>Comment Kubernetes assure-t-il la haute disponibilité ?<br/>
+?<br/>
+En déployant plusieurs réplicas de chaque conteneur sur différents nœuds (répartition de charge, auto-scaling, self-healing, reprise sur un nœud de secours).</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un Pod ?<br/>
+?<br/>
+La plus petite unité déployable : un ou plusieurs conteneurs qui partagent le même réseau et le même stockage. Il est éphémère.</p></div>
+<div class="el-p"><p>Quelle est la hiérarchie Deployment / ReplicaSet / Pod ?<br/>
+?<br/>
+Un Deployment maintient l’état souhaité → il crée un ReplicaSet → qui maintient N Pods identiques → chaque Pod exécute des conteneurs.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un Service et à quoi sert le type LoadBalancer ?<br/>
+?<br/>
+Un Service donne une adresse réseau stable à un groupe de Pods et répartit le trafic. <code>LoadBalancer</code> expose l’application à l’extérieur du cluster.</p></div>
+<div class="el-p"><p>Différence ClusterIP vs LoadBalancer ?<br/>
+?<br/>
+ClusterIP = joignable uniquement dans le cluster (BDD, backend). LoadBalancer = exposé à l’extérieur (reverse proxy, front).</p></div>
+<div class="el-p"><p>Rôle des composants du Control Plane ?<br/>
+?<br/>
+kube-apiserver (point d’entrée), etcd (état clé-valeur), kube-scheduler (place les Pods), kube-controller-manager (maintient l’état souhaité).</p></div>
+<div class="el-p"><p>Rôle des composants d’un Worker Node ?<br/>
+?<br/>
+kubelet (gère les Pods), container runtime (exécute les conteneurs), kube-proxy (réseau/Services).</p></div>
+<div class="el-p"><p>Impératif vs déclaratif ?<br/>
+?<br/>
+Impératif = <code>kubectl run/scale/edit</code> (à la volée, non versionnable). Déclaratif = <code>kubectl apply -f manifest.yml</code> (état souhaité, versionnable dans Git) → mode production.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un PersistentVolumeClaim (PVC) ?<br/>
+?<br/>
+Une demande de stockage persistant. Les données survivent à la suppression/recréation du Pod (équivalent du volume nommé Docker).</p></div>
+<div class="el-p"><p>Minikube vs K3s ?<br/>
+?<br/>
+Minikube = cluster local pour apprendre/dev. K3s = distribution K8s légère (1 binaire, containerd), vrai LoadBalancer intégré, idéale pour une prod légère.</p></div>
+<div class="el-p"><p>Pourquoi faut-il importer une image dans K3s ?<br/>
+?<br/>
+K3s utilise containerd, pas Docker. Une image locale doit être transférée : <code>docker save img > img.tar</code> puis <code>sudo k3s ctr images import img.tar</code>, avec <code>imagePullPolicy: Never</code> dans le manifeste.</p></div>
+<div class="el-p"><p>Mon code est à jour mais le pod plante encore : pourquoi ?<br/>
+?<br/>
+L’image chargée est périmée (buildée avant la modif). Avec <code>imagePullPolicy: Never</code>, containerd ressert l’ancienne. Il faut <strong>rebuilder ET ré-importer</strong> l’image, puis <code>rollout restart</code>.</p></div>
+<div class="el-p"><p>Comment débugger un pod en CrashLoopBackOff ?<br/>
+?<br/>
+<code>kubectl logs &lt;pod> --previous</code> + <code>kubectl describe pod</code> (Events). Puis isoler : réseau (<code>endpoints</code>, <code>nslookup</code>, <code>nc</code>), base (vrai client), image. L’erreur dicte la piste.</p></div>
+<div class="el-p"><p>Pourquoi un pod supprimé d’un Deployment réapparaît-il ?<br/>
+?<br/>
+Le Deployment maintient <code>replicas</code> → il recrée immédiatement tout pod manquant. Pour arrêter, supprimer le Deployment lui-même.</p></div>
+<div class="el-p"><p>Qu’est-ce qu’un rolling update ?<br/>
+?<br/>
+La stratégie par défaut d’un Deployment : K8s remplace les pods un par un (crée le nouveau, attend qu’il soit prêt, supprime un ancien) → mise à jour sans coupure. Déclenché par <code>kubectl set image deployment/&lt;nom> &lt;conteneur>=&lt;image></code>.</p></div>
+<div class="el-p"><p>Comment revenir à la version précédente d’un Deployment (rollback) ?<br/>
+?<br/>
+<code>kubectl rollout undo deployment/&lt;nom></code> (ou <code>--to-revision=N</code> pour une révision précise). <code>kubectl rollout history</code> liste les révisions.</p></div>
+<div class="el-p"><p>Quel type de Service donne une IP stable et répartit le trafic entre les pods ?<br/>
+?<br/>
+ClusterIP (type par défaut). NodePort et LoadBalancer étendent ClusterIP pour exposer à l’extérieur.</p></div>
+<div class="el-p"><p>Quel objet pour une base de données (identité stable + stockage persistant) ?<br/>
+?<br/>
+Un StatefulSet (apps avec état). Le Deployment est pour les apps sans état.</p></div>
+<div class="el-p"><p>Différence ConfigMap vs Secret ?<br/>
+?<br/>
+ConfigMap = config non sensible (clé-valeur). Secret = données sensibles (mots de passe, clés) encodées base64, accès restreint.</p></div>
+<div class="el-p"><p>Comment monter un ConfigMap comme un seul fichier (ex. nginx.conf) ?<br/>
+?<br/>
+Volume de type configMap + volumeMount avec <code>subPath: nginx.conf</code>. Sans subPath, tout le dossier de destination est remplacé.</p></div>
+<div class="el-p"><p>À quoi sert un Namespace ?<br/>
+?<br/>
+Cloisonner le cluster en espaces virtuels isolés (dev/prod, équipes). Un pod ne voit que les objets de son namespace ; des noms identiques peuvent coexister dans 2 namespaces.</p></div>
+<div class="el-p"><p>Pod en ErrImageNeverPull : cause et fix ?<br/>
+?<br/>
+<code>imagePullPolicy: Never</code> + image absente du nœud. Charger l’image : Minikube <code>minikube image load &lt;img></code> · K3s <code>k3s ctr images import &lt;img>.tar</code>, puis <code>rollout restart</code>.</p></div>
+<div class="el-p"><p>DaemonSet / Job / CronJob / HPA / Ingress — à quoi servent-ils ?<br/>
+?<br/>
+DaemonSet = 1 pod par nœud (agents). Job = tâche ponctuelle. CronJob = tâche récurrente. HPA = auto-scale les pods selon CPU/RAM. Ingress = routage HTTP(S) L7 (plusieurs apps, TLS).</p></div>
+<div class="el-p"><p>Un pod en CreateContainerConfigError : cause et réflexe ?<br/>
+?<br/>
+Le pod référence un ConfigMap ou un Secret (ou une clé) qui n’existe pas dans le namespace. Réflexe : <code>kubectl describe pod &lt;pod></code> → section Events dit lequel manque. Fix : créer l’objet manquant, K8s réessaie seul.</p></div>
+<div class="el-p"><p><code>apply</code> renvoie « unknown field spec.template.spec.envFrom » : pourquoi ?<br/>
+?<br/>
+Erreur d’indentation YAML : <code>envFrom</code> (ou volumeMounts, env) est au niveau du pod au lieu du conteneur. Ces champs s’alignent sous <code>- name: &lt;conteneur></code>, à la même indentation que <code>image:</code>/<code>ports:</code>.</p></div>
+<div class="el-p"><p>Le proxy nginx renvoie « Welcome to nginx! » au lieu de l’appli : pourquoi ?<br/>
+?<br/>
+Sa conf (ConfigMap) n’est pas appliquée. Soit le Deployment n’a pas de <code>volumes</code>/<code>volumeMounts</code> (ConfigMap jamais montée), soit la conf complète est montée au mauvais endroit (<code>conf.d/default.conf</code> au lieu de <code>/etc/nginx/nginx.conf</code>). Vérifier : <code>kubectl exec deploy/proxy -- cat /etc/nginx/nginx.conf</code>.</p></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/kubernetes" class="internal tag-link">kubernetes</a></li><li><a href="../../tags/k8s" class="internal tag-link">k8s</a></li><li><a href="../../tags/k3s" class="internal tag-link">k3s</a></li><li><a href="../../tags/conteneurs" class="internal tag-link">conteneurs</a></li><li><a href="../../tags/synthese" class="internal tag-link">synthese</a></li><li><a href="../../tags/recap" class="internal tag-link">recap</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#1-pourquoi-kubernetes--haute-disponibilité" data-for="1-pourquoi-kubernetes--haute-disponibilité">1. Pourquoi Kubernetes ? (haute disponibilité)</a></li><li class="depth-0"><a href="#2-architecture-dun-cluster" data-for="2-architecture-dun-cluster">2. Architecture d’un cluster</a></li><li class="depth-0"><a href="#3-les-objets-kubernetes" data-for="3-les-objets-kubernetes">3. Les objets Kubernetes</a></li><li class="depth-1"><a href="#injecter-config--secrets-patterns-techwave-jour-4" data-for="injecter-config--secrets-patterns-techwave-jour-4">Injecter config &amp; secrets (patterns TechWave Jour 4)</a></li><li class="depth-1"><a href="#stockage-persistant--pv--pvc--storageclass" data-for="stockage-persistant--pv--pvc--storageclass">Stockage persistant — PV / PVC / StorageClass</a></li><li class="depth-0"><a href="#4-kubectl--impératif-vs-déclaratif" data-for="4-kubectl--impératif-vs-déclaratif">4. kubectl — impératif vs déclaratif</a></li><li class="depth-0"><a href="#5-minikube-vs-k3s" data-for="5-minikube-vs-k3s">5. Minikube vs K3s</a></li><li class="depth-0"><a href="#6-les-labs-réalisés" data-for="6-les-labs-réalisés">6. Les labs réalisés</a></li><li class="depth-0"><a href="#7-rolling-update--rollback" data-for="7-rolling-update--rollback">7. Rolling Update &amp; Rollback</a></li><li class="depth-0"><a href="#8-️-erreurs-rencontrées-le-debug-en-or-pour-la-soutenance" data-for="8-️-erreurs-rencontrées-le-debug-en-or-pour-la-soutenance">8. ⚠️ Erreurs rencontrées (le debug, en or pour la soutenance)</a></li><li class="depth-0"><a href="#pense-bête" data-for="pense-bête">Pense-bête</a></li><li class="depth-0"><a href="#flashcards-révision" data-for="flashcards-révision">Flashcards (révision)</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture" class="internal">DevOps - Cycle, Agile &amp; culture</a></li><li><a href="../../08---kubernetes/récap/fiche-kubernetes" class="internal">Fiche Kubernetes</a></li><li><a href="../../08---kubernetes/récap/helm-recap" class="internal">Helm &amp; Helmfile — Récap La Capsule</a></li><li><a href="../../08---kubernetes/récap/lab-drupal-mysql-k8s" class="internal">Lab Drupal + MySQL sur Kubernetes (Popular CMS 2)</a></li><li><a href="../../08---kubernetes/récap/synthese-finale---revision-conteneurs-et-kubernetes" class="internal">Synthèse finale — Révision Conteneurs &amp; Kubernetes</a></li><li><a href="../../08---kubernetes/" class="internal">08 · Kubernetes</a></li><li><a href="../../galerie-des-schémas" class="internal">Galerie des schémas</a></li><li><a href="../../" class="internal">Formation DevOps</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

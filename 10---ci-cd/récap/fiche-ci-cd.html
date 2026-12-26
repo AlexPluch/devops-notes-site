@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Fiche CI-CD</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Fiche CI-CD"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-12-24T23:00:00.000Z"/><meta property="article:modified_time" content="2026-12-24T23:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Fiche CI-CD"/><meta name="twitter:description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta property="og:description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta property="og:image:alt" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/r%C3%A9cap/fiche-ci-cd"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/r%C3%A9cap/fiche-ci-cd"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/10---ci-cd/r%C3%A9cap/fiche-ci-cd"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support. Le détail est dans la synthèse complète. 1."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/récap/fiche-ci-cd-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/récap/fiche-ci-cd-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/10---ci-cd/récap/fiche-ci-cd-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="10---ci-cd/récap/fiche-ci-cd" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-75" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-75" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../10---ci-cd/">10 · CI-CD</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../10---ci-cd/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Fiche CI-CD</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-24T23:00:00.000Z">25 déc. 2026</time><span>8 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#1-les-6-idées-à-retenir">1. Les 6 idées à retenir</a></li><li class="niveau-0"><a href="#2-gitlab-ci">2. GitLab CI</a></li><li class="niveau-0"><a href="#3-les-tests">3. Les tests</a></li><li class="niveau-0"><a href="#4-déployer">4. Déployer</a></li><li class="niveau-0"><a href="#5-charge-et-qualité-du-code">5. Charge et qualité du code</a></li><li class="niveau-0"><a href="#6-sécurité-du-pipeline">6. Sécurité du pipeline</a></li><li class="niveau-0"><a href="#7-jenkins-et-azure-devops">7. Jenkins et Azure DevOps</a></li><li class="niveau-0"><a href="#8-à-ne-pas-confondre">8. À ne pas confondre</a></li><li class="niveau-0"><a href="#9-teste-toi">9. Teste-toi</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Mode d’emploi</div></div><div class="callout-content">
+<p>L’essentiel du module, à savoir expliquer sans support. Le détail est dans la <a href="../../10---ci-cd/récap/_recap-ci-cd" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">synthèse complète</a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="1-les-6-idées-à-retenir" data-heading="1. Les 6 idées à retenir"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Les 6 idées à retenir<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-les-6-idées-à-retenir" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ol"><ol>
+<li><strong>La CI</strong> (intégration continue) fusionne souvent le code et lance build et tests à chaque push : un bug se voit tôt, quand il coûte peu.</li>
+<li><strong>Le CD</strong> prolonge la CI jusqu’à la production : avec un clic humain (<em>livraison</em> continue) ou sans (<em>déploiement</em> continu).</li>
+<li><strong>Le pipeline est du code</strong> : un fichier versionné et relu avec le projet.</li>
+<li><strong>Tout repose sur le code de sortie</strong> : <code>0</code> = vert, autre chose = rouge. Un stage rouge arrête les suivants.</li>
+<li><strong>Pas de tests verts, pas de production</strong> : le déploiement vient après les tests, et aucun autre chemin ne mène à la production.</li>
+<li><strong>Vert ne veut pas dire déployé</strong> : on vérifie l’URL, pas seulement la couleur.</li>
+</ol></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Build et tests</th><th>Mise en production</th></tr></thead><tbody><tr><td><strong>Intégration continue</strong></td><td>automatiques</td><td>hors du périmètre</td></tr><tr><td><strong>Livraison continue</strong></td><td>automatiques</td><td>prête, un humain clique</td></tr><tr><td><strong>Déploiement continu</strong></td><td>automatiques</td><td>automatique</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#1-pourquoi-la-cicd-" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">pourquoi la CI/CD</a> et <a href="../../10---ci-cd/récap/_recap-ci-cd#2-le-contrat-du-code-de-sortie" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">le code de sortie</a>.</p></div>
+<div class="el-h2"><h2 id="2-gitlab-ci" data-heading="2. GitLab CI"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. GitLab CI<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-gitlab-ci" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Un <strong>pipeline</strong> contient des <strong>stages</strong> (étapes, dans l’ordre), qui contiennent des <strong>jobs</strong>. Les jobs d’un même stage tournent en parallèle, chacun dans un environnement neuf.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light-high-contrast github-dark-default"><code data-language="yaml" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">stages</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: [</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">test</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">deploy</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">]            </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># l'ordre des étapes</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">unit-tests</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:                       </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># un job = une clé de premier niveau</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  stage</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">test</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                     # l'étape où il se range</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  image</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">node:22</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                  # l'image Docker où il tourne</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  script</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:                         </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># les commandes ; un code ≠ 0 = job rouge</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">    - </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">npm ci</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">    - </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">npm test</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">deploy-prod</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  stage</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">deploy</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                   # attend la réussite du stage test</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  image</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">alpine:3.20</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  script</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">    - </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">./deploy.sh</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  rules</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:                          </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># seulement sur la branche par défaut</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">    - </span><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">if</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  environment</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    name</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">production</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # garde l'historique des déploiements</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Mot-clé</th><th>À quoi il sert</th></tr></thead><tbody><tr><td><code>stages</code></td><td>ordonner les étapes</td></tr><tr><td><code>script</code></td><td>lister les commandes du job</td></tr><tr><td><code>image</code></td><td>choisir l’image Docker, avec une version précise</td></tr><tr><td><code>rules</code></td><td>dire quand le job tourne</td></tr><tr><td><code>needs</code></td><td>attendre un job précis plutôt que tout le stage précédent</td></tr><tr><td><code>artifacts</code></td><td>garder des fichiers après le job (rapport, capture, build)</td></tr><tr><td><code>cache</code></td><td>réutiliser les dépendances d’un pipeline à l’autre</td></tr><tr><td><code>when</code></td><td><code>manual</code> (bouton), <code>on_failure</code> (après un échec), <code>always</code></td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Le runner</strong> est l’agent qui exécute les jobs : GitLab organise, le runner travaille.</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Partagé</strong> (fourni par GitLab.com) ou <strong>spécifique</strong> (installé sur ta machine).</li>
+<li><span class="list-bullet"></span><strong>Executor</strong> : <code>shell</code> lance le job directement sur la machine, <code>docker</code> l’isole dans un conteneur.</li>
+<li><span class="list-bullet"></span><strong>Tags</strong> : un job qui porte un tag attend un runner qui a le même. Aucun ne correspond ? Il reste en attente.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#3-gitlab-ci--le-fichier-gitlab-ciyml" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">le fichier GitLab CI</a>, <a href="../../10---ci-cd/récap/_recap-ci-cd#5-gitlab-runners" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">les runners</a> et <a href="../../10---ci-cd/récap/_recap-ci-cd#9-optimiser-un-pipeline" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">l'optimisation</a>.</p></div>
+<div class="el-h2"><h2 id="3-les-tests" data-heading="3. Les tests"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Les tests<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-les-tests" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Type</th><th>Ce qu’il vérifie</th><th>Outil</th><th>Vitesse</th></tr></thead><tbody><tr><td><strong>Unitaire</strong></td><td>une fonction isolée</td><td>Jest, Vitest</td><td>très rapide</td></tr><tr><td><strong>Intégration</strong></td><td>plusieurs modules ensemble</td><td>Jest</td><td>moyenne</td></tr><tr><td><strong>End-to-end</strong></td><td>un parcours dans un vrai navigateur</td><td>Cypress</td><td>lente</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>La pyramide</strong> : beaucoup d’unitaires, peu d’end-to-end. Dans le pipeline, les plus rapides passent d’abord, pour échouer tôt.</li>
+<li><span class="list-bullet"></span><strong>Mock</strong> : une fausse dépendance, pour tester une fonction seule.</li>
+<li><span class="list-bullet"></span><strong>TDD</strong> : écrire le test, puis le code qui le fait passer.</li>
+<li><span class="list-bullet"></span><strong>Lire un échec Jest</strong> : <code>Expected</code> vient du test, <code>Received</code> vient du code. On compare les deux à la spécification avant de corriger.</li>
+</ul></div>
+<div class="el-p"><p><strong>Tester une application web en CI</strong> demande trois gestes : la lancer en arrière-plan avec <code>&amp;</code> (un serveur ne se termine jamais), attendre qu’elle réponde, puis lancer les tests.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">npm</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> start</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> &amp;</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">npx</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> wait-on</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> http://127.0.0.1:3000</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --timeout</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 60000</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">npx</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cypress</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> run</span></span></code></pre></figure></div>
+<div class="el-p"><p><code>wait-on</code> attend un <strong>état</strong> (l’URL répond). <code>sleep</code> attend une <strong>durée</strong> : trop courte, le test échoue ; trop longue, on perd du temps.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#8-tests-automatisés--jest-et-cypress" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">Jest et Cypress</a>.</p></div>
+<div class="el-h2"><h2 id="4-déployer" data-heading="4. Déployer"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Déployer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-déployer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Trois environnements</strong> : développement, puis test (<em>staging</em>, <em>preview</em>), puis production.</li>
+<li><span class="list-bullet"></span><strong>Revenir en arrière</strong> (<em>rollback</em>) : remettre la version précédente. Il faut donc pouvoir rejouer un déploiement.</li>
+<li><span class="list-bullet"></span><strong>Un seul déploiement à la fois</strong> : <code>resource_group: production</code> les met en file.</li>
+<li><span class="list-bullet"></span><strong>Le piège du webhook</strong> : relié directement au dépôt, un hébergeur comme Vercel publie sans attendre les tests. On déploie alors depuis un job placé après eux.</li>
+</ul></div>
+<div class="el-p"><p><strong>Les 4 métriques DORA</strong> mesurent la qualité de la livraison :</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Vitesse</th><th>Stabilité</th></tr></thead><tbody><tr><td>fréquence de déploiement</td><td>taux d’échec des changements</td></tr><tr><td>délai entre le commit et la production</td><td>temps de rétablissement</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#10-déploiement-continu-cd" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">le déploiement continu</a>.</p></div>
+<div class="el-h2"><h2 id="5-charge-et-qualité-du-code" data-heading="5. Charge et qualité du code"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Charge et qualité du code<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-charge-et-qualité-du-code" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Un test de charge</strong> simule beaucoup d’utilisateurs. Il se lance après le déploiement en staging, avant la production.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Famille</th><th>Question posée</th></tr></thead><tbody><tr><td><strong>Charge</strong></td><td>tient-on le trafic attendu ?</td></tr><tr><td><strong>Stress</strong></td><td>où est le point de rupture ?</td></tr><tr><td><strong>Pic</strong></td><td>que se passe-t-il si le trafic bondit ?</td></tr><tr><td><strong>Endurance</strong></td><td>tient-on dans la durée ?</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>p95</strong> : 95 % des requêtes sont plus rapides que cette valeur. On la préfère à la moyenne, qui cache les requêtes lentes.</li>
+<li><span class="list-bullet"></span><strong>Lent n’est pas en échec</strong> : sans seuil sur le p95, un test très lent reste vert.</li>
+<li><span class="list-bullet"></span><strong>Outils</strong> : Locust (scénarios en Python), Artillery (en YAML).</li>
+</ul></div>
+<div class="el-p"><p><strong>SonarQube</strong> fait de l’<strong>analyse statique</strong> : il lit le code sans l’exécuter et signale bugs, vulnérabilités, <em>code smells</em> (code qui marche mais se maintient mal) et duplications.</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Quality Gate</strong> : les seuils à respecter pour que le code soit accepté.</li>
+<li><span class="list-bullet"></span><strong>Un job vert ne suffit pas</strong> : l’analyse se termine côté serveur. <code>sonar.qualitygate.wait=true</code> fait attendre son verdict.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#11-tests-de-charge-locust-artillery" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">les tests de charge</a> et <a href="../../10---ci-cd/récap/_recap-ci-cd#12-qualité-du-code-sonarqube" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">SonarQube</a>.</p></div>
+<div class="el-h2"><h2 id="6-sécurité-du-pipeline" data-heading="6. Sécurité du pipeline"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Sécurité du pipeline<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-sécurité-du-pipeline" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Un pipeline a accès au code, aux secrets et à la production : c’est une cible.</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Secrets</strong> : jamais dans le dépôt, toujours en variables CI/CD. Un secret exposé se <strong>révoque</strong>, le supprimer du code ne suffit pas.</li>
+<li><span class="list-bullet"></span><strong><em>Masked</em></strong> cache la valeur dans les logs. <strong><em>Protected</em></strong> ne la donne qu’aux branches protégées.</li>
+<li><span class="list-bullet"></span><strong>Branche protégée</strong> : personne ne pousse directement, on passe par une merge request dont le pipeline est vert.</li>
+<li><span class="list-bullet"></span><strong>Local ou serveur</strong> : un hook <code>pre-commit</code> aide, mais <code>--no-verify</code> le contourne. Seul le contrôle côté serveur fait foi.</li>
+<li><span class="list-bullet"></span><strong>Versions épinglées</strong> : <code>python:3.12</code>, pas <code>latest</code>, qui change sans prévenir.</li>
+</ul></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Contrôle</th><th>Ce qu’il cherche</th><th>Exemple</th></tr></thead><tbody><tr><td><strong>SAST</strong></td><td>des failles dans ton code</td><td>SonarQube</td></tr><tr><td><strong>SCA</strong></td><td>des failles dans tes dépendances</td><td><code>pip-audit</code>, Dependency-Check</td></tr><tr><td><strong>Secrets</strong></td><td>une clé oubliée dans le dépôt</td><td>Gitleaks</td></tr><tr><td><strong>Dockerfile</strong></td><td>de mauvaises pratiques</td><td>Hadolint</td></tr><tr><td><strong>Image</strong></td><td>des failles dans l’image construite</td><td>Trivy</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Un scan vert ne prouve pas l’absence de faille : on croise au moins deux outils.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#13-sécurité-des-pipelines-devsecops" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">la sécurité des pipelines</a>.</p></div>
+<div class="el-h2"><h2 id="7-jenkins-et-azure-devops" data-heading="7. Jenkins et Azure DevOps"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Jenkins et Azure DevOps<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7-jenkins-et-azure-devops" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Les idées sont les mêmes, les mots changent.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Idée</th><th>GitLab CI</th><th>Jenkins</th><th>Azure DevOps</th></tr></thead><tbody><tr><td>Fichier</td><td><code>.gitlab-ci.yml</code></td><td><code>Jenkinsfile</code></td><td><code>azure-pipelines.yml</code></td></tr><tr><td>Langage</td><td>YAML</td><td>Groovy</td><td>YAML</td></tr><tr><td>Qui exécute</td><td>runner</td><td>agent</td><td>agent (<code>pool</code>)</td></tr><tr><td>Commandes</td><td><code>script</code></td><td><code>steps { sh '…' }</code></td><td><code>steps</code>, <code>script</code></td></tr><tr><td>Condition</td><td><code>rules</code></td><td><code>when</code></td><td><code>trigger</code>, <code>condition</code></td></tr><tr><td>Secret</td><td>variable <em>Masked</em></td><td>credential</td><td>variable secrète</td></tr><tr><td>Toujours exécuter</td><td><code>when: always</code></td><td><code>post { always { … } }</code></td><td><code>condition: always()</code></td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Jenkins</strong> est open source et s’héberge soi-même. Un <em>Multibranch Pipeline</em> crée un job par branche qui contient un <code>Jenkinsfile</code>.</li>
+<li><span class="list-bullet"></span><strong>Azure DevOps</strong> est la suite de Microsoft : dépôts, pipelines, tickets et paquets au même endroit.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../10---ci-cd/récap/_recap-ci-cd#14-jenkins" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">Jenkins</a> et <a href="../../10---ci-cd/récap/_recap-ci-cd#7-azure-devops" class="internal internal-link alias" data-slug="10---ci-cd/récap/_recap-ci-cd">Azure DevOps</a>.</p></div>
+<div class="el-h2"><h2 id="8-à-ne-pas-confondre" data-heading="8. À ne pas confondre"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. À ne pas confondre<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8-à-ne-pas-confondre" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Premier</th><th>Second</th></tr></thead><tbody><tr><td><code>cache</code> / <code>artifacts</code></td><td>dépendances, d’un pipeline à l’autre</td><td>résultats d’un job, à conserver</td></tr><tr><td><code>stages</code> / <code>needs</code></td><td>attendre toute l’étape précédente</td><td>attendre un job précis</td></tr><tr><td><code>needs</code> / <code>wait-on</code></td><td>attendre la fin d’un job</td><td>attendre qu’un service réponde</td></tr><tr><td><code>git revert</code> / <code>git reset</code></td><td>annule par un nouveau commit</td><td>déplace la branche, réécrit l’historique</td></tr><tr><td><code>npm ci</code> / <code>npm install</code></td><td>versions exactes du lockfile</td><td>peut modifier le lockfile</td></tr><tr><td>Livraison / déploiement</td><td>un humain clique</td><td>tout est automatique</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="9-teste-toi" data-heading="9. Teste-toi"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. Teste-toi<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#9-teste-toi" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Réponds à voix haute, puis ouvre la réponse.</p></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 1 : Quelle différence entre livraison continue et déploiement continu ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Dans les deux cas, le code testé est prêt pour la production. En livraison continue, un humain déclenche la mise en production ; en déploiement continu, elle est automatique.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 2 : Comment GitLab sait-il qu’un job a échoué ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Par le code de sortie de ses commandes : <code>0</code> = réussite, toute autre valeur = échec.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 3 : Un job reste en attente. Que vérifies-tu d’abord ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Qu’un runner est disponible et qu’il porte bien les tags demandés par le job.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 4 : À quoi servent <code>cache</code> et <code>artifacts</code> ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p><code>cache</code> réutilise les dépendances entre pipelines pour gagner du temps. <code>artifacts</code> conserve ce que le job a produit.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 5 : Pourquoi lancer les tests unitaires avant les tests end-to-end ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Ils sont bien plus rapides : une erreur simple arrête le pipeline avant les tests longs.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 6 : Pourquoi <code>wait-on</code> plutôt que <code>sleep 30</code> ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p><code>wait-on</code> attend que l’application réponde vraiment. <code>sleep</code> parie sur une durée.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 7 : Pourquoi regarder le p95 plutôt que la moyenne ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>La moyenne cache les requêtes lentes. Le p95 montre ce que subissent les 5 % d’utilisateurs les moins bien servis.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 8 : Un secret a été poussé dans le dépôt. Que fais-tu ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Je le révoque et j’en crée un nouveau, rangé en variable <em>Masked</em>. Le supprimer du code ne suffit pas : il reste dans l’historique Git.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 9 : Quelle différence entre SAST et SCA ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Le SAST analyse le code que j’écris ; la SCA cherche les failles connues dans mes dépendances.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 10 : Que mesurent les 4 métriques DORA ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>La vitesse (fréquence de déploiement, délai jusqu’à la production) et la stabilité (taux d’échec, temps de rétablissement).</p>
+</div></div></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/cicd" class="internal tag-link">cicd</a></li><li><a href="../../tags/fiche" class="internal tag-link">fiche</a></li><li><a href="../../tags/revision" class="internal tag-link">revision</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#1-les-6-idées-à-retenir" data-for="1-les-6-idées-à-retenir">1. Les 6 idées à retenir</a></li><li class="depth-0"><a href="#2-gitlab-ci" data-for="2-gitlab-ci">2. GitLab CI</a></li><li class="depth-0"><a href="#3-les-tests" data-for="3-les-tests">3. Les tests</a></li><li class="depth-0"><a href="#4-déployer" data-for="4-déployer">4. Déployer</a></li><li class="depth-0"><a href="#5-charge-et-qualité-du-code" data-for="5-charge-et-qualité-du-code">5. Charge et qualité du code</a></li><li class="depth-0"><a href="#6-sécurité-du-pipeline" data-for="6-sécurité-du-pipeline">6. Sécurité du pipeline</a></li><li class="depth-0"><a href="#7-jenkins-et-azure-devops" data-for="7-jenkins-et-azure-devops">7. Jenkins et Azure DevOps</a></li><li class="depth-0"><a href="#8-à-ne-pas-confondre" data-for="8-à-ne-pas-confondre">8. À ne pas confondre</a></li><li class="depth-0"><a href="#9-teste-toi" data-for="9-teste-toi">9. Teste-toi</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../02---git/récap/fiche-git" class="internal">Fiche Git</a></li><li><a href="../../05---backend/récap/fiche-backend" class="internal">Fiche Backend</a></li><li><a href="../../09---gestion-de-projet--and--agile/récap/fiche-gestion-de-projet" class="internal">Fiche Gestion de projet</a></li><li><a href="../../10---ci-cd/" class="internal">10 · CI-CD</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

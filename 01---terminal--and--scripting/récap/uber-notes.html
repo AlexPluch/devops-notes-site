@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Uber notes - Terminal &amp; scripting</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Uber notes - Terminal &amp; scripting"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-10-11T22:00:00.000Z"/><meta property="article:modified_time" content="2026-10-11T22:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Uber notes - Terminal &amp; scripting"/><meta name="twitter:description" content="Contexte Synthèse des cours scripting / terminal — La Capsule."/><meta property="og:description" content="Contexte Synthèse des cours scripting / terminal — La Capsule."/><meta property="og:image:alt" content="Contexte Synthèse des cours scripting / terminal — La Capsule."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/r%C3%A9cap/uber-notes"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/r%C3%A9cap/uber-notes"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/r%C3%A9cap/uber-notes"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Contexte Synthèse des cours scripting / terminal — La Capsule."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/récap/uber-notes-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/récap/uber-notes-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/01---terminal--and--scripting/récap/uber-notes-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="01---terminal--and--scripting/récap/uber-notes" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-16" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-16" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../01---terminal--and--scripting/">01 · Terminal &amp; scripting</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../01---terminal--and--scripting/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Uber notes - Terminal &amp; scripting</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-10-11T22:00:00.000Z">12 oct. 2026</time><span>20 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#1-matériel--les-6-composants">1. Matériel : les 6 composants</a></li><li class="niveau-0"><a href="#2-systèmes-dexploitation">2. Systèmes d’exploitation</a></li><li class="niveau-0"><a href="#3-apt-gestion-de-paquets-debian">3. APT (gestion de paquets Debian)</a></li><li class="niveau-0"><a href="#4-le-terminal--navigation-et-fichiers">4. Le terminal : navigation et fichiers</a></li><li class="niveau-0"><a href="#5-processus">5. Processus</a></li><li class="niveau-0"><a href="#6-historique-et-enchaînement">6. Historique et enchaînement</a></li><li class="niveau-0"><a href="#7-droits-linux-permissions">7. Droits Linux (permissions)</a></li><li class="niveau-0"><a href="#8-scripting--automatisation">8. Scripting &amp; automatisation</a></li><li class="niveau-0"><a href="#9-bases-python-qcm">9. Bases Python (QCM)</a></li><li class="niveau-0"><a href="#10-debian-en-détail">10. Debian en détail</a></li><li class="niveau-0"><a href="#11-environnement-bash">11. Environnement Bash</a></li><li class="niveau-1"><a href="#bashrc">~/.bashrc</a></li><li class="niveau-1"><a href="#alias">Alias</a></li><li class="niveau-1"><a href="#prompt-ps1">Prompt PS1</a></li><li class="niveau-1"><a href="#variables-denvironnement">Variables d’environnement</a></li><li class="niveau-1"><a href="#la-variable-path">La variable PATH</a></li><li class="niveau-0"><a href="#12-outils-de-base-préinstallés">12. Outils de base (préinstallés)</a></li><li class="niveau-0"><a href="#13-awk--traitement-de-texte-par-colonnes">13. AWK — traitement de texte par colonnes</a></li><li class="niveau-0"><a href="#14-scripting-bash">14. Scripting Bash</a></li><li class="niveau-1"><a href="#structure-dun-script">Structure d’un script</a></li><li class="niveau-1"><a href="#variables">Variables</a></li><li class="niveau-1"><a href="#paramètres">Paramètres</a></li><li class="niveau-1"><a href="#conditions">Conditions</a></li><li class="niveau-1"><a href="#boucles">Boucles</a></li><li class="niveau-1"><a href="#opérateurs-de-test">Opérateurs de test</a></li><li class="niveau-0"><a href="#15-cron--planification-de-tâches">15. cron — planification de tâches</a></li><li class="niveau-0"><a href="#16-git--manipuler-lhistorique">16. Git — manipuler l’historique</a></li><li class="niveau-1"><a href="#rebase">rebase</a></li><li class="niveau-1"><a href="#cherry-pick">cherry-pick</a></li><li class="niveau-1"><a href="#reset">reset</a></li><li class="niveau-1"><a href="#revert-sûr-pour-branches-partagées">revert (sûr pour branches partagées)</a></li><li class="niveau-1"><a href="#reflog-récupérer-du--perdu-">reflog (récupérer du « perdu »)</a></li><li class="niveau-0"><a href="#17-boîte-à-outils-texte-filtrer-extraire-trier">17. Boîte à outils texte (filtrer, extraire, trier)</a></li><li class="niveau-0"><a href="#18-sed--stream-editor">18. sed — Stream EDitor</a></li><li class="niveau-0"><a href="#19-jokers-redirections-et-chaînage">19. Jokers, redirections et chaînage</a></li><li class="niveau-1"><a href="#jokers-wildcards">Jokers (wildcards)</a></li><li class="niveau-1"><a href="#redirections-de-la-sortie">Redirections de la sortie</a></li><li class="niveau-1"><a href="#pipe-et-xargs">Pipe et xargs</a></li><li class="niveau-0"><a href="#20-commandes-système-et-réseau">20. Commandes système et réseau</a></li><li class="niveau-1"><a href="#man--la-documentation">man — la documentation</a></li><li class="niveau-0"><a href="#21-curl--interagir-avec-le-web">21. curl — interagir avec le web</a></li><li class="niveau-0"><a href="#22-vagrant--machines-virtuelles-automatisées">22. Vagrant — machines virtuelles automatisées</a></li><li class="niveau-0"><a href="#pense-bête-express">Pense-bête express</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Contexte</div></div><div class="callout-content">
+<p>Synthèse des cours scripting / terminal — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a>. Complète les notes réseau (<a href="../../04---réseau/récap/_recap-réseau-gns3-+-ssh-+-nginx" class="internal internal-link" data-slug="04---réseau/récap/_recap-réseau-gns3-+-ssh-+-nginx">_Recap réseau GNS3 + SSH + Nginx</a>) et le cycle DevOps (<a href="../../01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture" class="internal internal-link" data-slug="01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture">DevOps - Cycle, Agile &amp; culture</a>).</p>
+</div></div></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">En une phrase</div></div><div class="callout-content">
+<p>Le <strong>terminal</strong> pilote l’OS par des commandes textuelles ; les <strong>droits Linux</strong> protègent les fichiers (r/w/x pour user/group/other) ; un <strong>script</strong> automatise les tâches répétitives pour gagner du temps et réduire les erreurs.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="1-matériel--les-6-composants" data-heading="1. Matériel : les 6 composants"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="1-matériel-les-6-composants" class="heading-alias"></span>1. Matériel : les 6 composants<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-matériel--les-6-composants" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Composant</th><th>Rôle</th><th>Image</th></tr></thead><tbody><tr><td><strong>Carte mère</strong></td><td>Relie et fait communiquer tous les composants</td><td>Le squelette / système nerveux</td></tr><tr><td><strong>Processeur (CPU)</strong></td><td>Exécute les instructions, calculs généraux</td><td>Le cerveau</td></tr><tr><td><strong>Mémoire vive (RAM)</strong></td><td>Stockage <strong>temporaire</strong> des données/programmes en cours ; vidée à l’arrêt</td><td>La mémoire courte</td></tr><tr><td><strong>Disque dur (HDD/SSD)</strong></td><td>Stockage <strong>permanent</strong> (OS, applis, fichiers)</td><td>La mémoire longue</td></tr><tr><td><strong>Carte réseau</strong></td><td>Connexion à Internet / au LAN</td><td>La bouche et les oreilles</td></tr><tr><td><strong>Carte graphique (GPU)</strong></td><td>Traitement graphique + calculs <strong>parallèles</strong></td><td>Les yeux</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Distinctions clés</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>HDD vs SSD</strong> : le HDD a des plateaux rotatifs (lent, bruyant, fragile) ; le SSD utilise de la mémoire flash (rapide, silencieux, résistant), mais coûte plus cher au Go.</li>
+<li><span class="list-bullet"></span><strong>CPU vs GPU</strong> : le CPU fait des tâches variées en série ; le GPU excelle dans les <strong>calculs massivement parallèles</strong> (jeux, 3D, IA/machine learning).</li>
+<li><span class="list-bullet"></span><strong>RAM</strong> : plus il y en a, plus on gère de tâches simultanées sans ralentir.</li>
+</ul>
+</div></div></div>
+<div class="el-h2"><h2 data-heading="2. Systèmes d'exploitation" id="2-systèmes-dexploitation"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Systèmes d’exploitation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-systèmes-dexploitation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Un <strong>OS</strong> gère les ressources matérielles (mémoire, CPU, stockage, périphériques) et offre une interface pour l’utilisateur.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Famille</th><th>Exemples</th><th>Note</th></tr></thead><tbody><tr><td><strong>Unix</strong></td><td>Linux, macOS</td><td>Base des serveurs</td></tr><tr><td><strong>Windows</strong></td><td>Windows 10/11, Windows Server</td><td>Microsoft</td></tr><tr><td><strong>Embarqués / mobiles</strong></td><td>Android (base Linux)</td><td>Systèmes dédiés</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Distributions Linux :</strong> Debian (référence, très stable), Ubuntu (débutant), Red Hat/RHEL/CentOS/Fedora (entreprise), Arch (expert), openSUSE.</p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Debian</div></div><div class="callout-content">
+<p>Distribution <strong>stable</strong>, engagée dans le <strong>logiciel libre</strong>, <strong>base d’Ubuntu</strong>. Gestionnaire de paquets = <strong>APT</strong>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="3-apt-gestion-de-paquets-debian" data-heading="3. APT (gestion de paquets Debian)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. APT (gestion de paquets Debian)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-apt-gestion-de-paquets-debian" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>APT</strong> (Advanced Package Tool) installe, met à jour et supprime les logiciels ; il <strong>résout les dépendances</strong> et garantit l’intégrité du système.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> update</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # met à jour la liste des paquets</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> upgrade</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">             # met à jour les logiciels installés</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> install</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">paque</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">t</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # installe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> remove</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">paque</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">t</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # désinstalle</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> search</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">mo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">t</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # recherche</span></span></code></pre></figure></div>
+<div class="el-h2"><h2 id="4-le-terminal--navigation-et-fichiers" data-heading="4. Le terminal : navigation et fichiers"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="4-le-terminal-navigation-et-fichiers" class="heading-alias"></span>4. Le terminal : navigation et fichiers<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-le-terminal--navigation-et-fichiers" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Le <strong>terminal</strong> permet d’interagir avec l’OS via des commandes textuelles. <code>zsh</code>, <code>bash</code>, <code>Git bash</code> sont des <strong>interpréteurs de commandes (shells)</strong>.</p></div>
+<div class="el-blockquote"><blockquote>
+<p>Un <strong>répertoire</strong> peut contenir fichiers et sous-répertoires (pas d’extension) ; un <strong>fichier</strong> contient des données.</p>
+</blockquote></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td><code>pwd</code></td><td>Affiche le répertoire courant (où suis-je ?)</td></tr><tr><td><code>cd &lt;dossier></code></td><td>Change de répertoire</td></tr><tr><td><code>cd ..</code></td><td>Remonte au répertoire parent</td></tr><tr><td><code>ls</code> / <code>ls -l</code></td><td>Liste le contenu (<code>-l</code> = détaillé avec droits)</td></tr><tr><td><code>mkdir &lt;nom></code></td><td>Crée un répertoire</td></tr><tr><td><code>touch &lt;fichier></code></td><td>Crée un fichier vide <strong>ou</strong> met à jour sa date</td></tr><tr><td><code>mv &lt;src> &lt;dest></code></td><td>Déplace <strong>ou</strong> renomme</td></tr><tr><td><code>cp &lt;src> &lt;dest></code></td><td>Copie</td></tr><tr><td><code>rm &lt;fichier></code></td><td>Supprime un fichier</td></tr><tr><td><code>rm -r &lt;dossier></code></td><td>Supprime un répertoire (récursif)</td></tr><tr><td><code>cat &lt;fichier></code></td><td>Affiche le contenu</td></tr><tr><td><code>nano &lt;fichier></code></td><td>Édite le fichier dans le terminal</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="5-processus" data-heading="5. Processus"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Processus<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-processus" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td><code>ps</code></td><td>Liste <strong>statique</strong> des processus (instantané)</td></tr><tr><td><code>top</code></td><td>Vue <strong>dynamique</strong> en temps réel</td></tr><tr><td><code>kill &lt;PID></code></td><td>Termine un processus (signal TERM)</td></tr><tr><td><code>kill -9 &lt;PID></code></td><td>Force la terminaison (SIGKILL), ex. <code>kill -9 1234</code></td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="6-historique-et-enchaînement" data-heading="6. Historique et enchaînement"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Historique et enchaînement<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-historique-et-enchaînement" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">history</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                      # historique des commandes</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">history</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> grep</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">mo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">t</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">         # cherche une commande passée</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Opérateur</th><th>Effet</th></tr></thead><tbody><tr><td><code>;</code></td><td>Exécute les commandes <strong>en séquence</strong> (quoi qu’il arrive)</td></tr><tr><td><code>\|</code></td><td><strong>Pipe</strong> : la sortie de la 1ʳᵉ devient l’entrée de la 2ᵉ</td></tr><tr><td><code>&amp;&amp;</code></td><td>Exécute la 2ᵉ <strong>seulement si</strong> la 1ʳᵉ réussit</td></tr><tr><td><code>\|\|</code></td><td>Exécute la 2ᵉ <strong>seulement si</strong> la 1ʳᵉ échoue</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="7-droits-linux-permissions" data-heading="7. Droits Linux (permissions)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Droits Linux (permissions)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7-droits-linux-permissions" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Linux est <strong>multi-utilisateur</strong> → les droits empêchent la suppression accidentelle des fichiers d’autrui et limitent les dégâts en cas d’intrusion.</p></div>
+<div class="el-p"><p><strong>Trois catégories</strong> (<code>u</code>ser / <code>g</code>roup / <code>o</code>ther) × <strong>trois droits</strong> :</p></div>
+<div class="el-pre"><pre><code>rwx r-x r--
+│   │   └─ others : lecture seule
+│   └───── group  : lecture + exécution
+└───────── user   : lecture + écriture + exécution
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Droit</th><th>Symbole</th><th>Valeur</th><th>Sur un fichier</th><th>Sur un dossier</th></tr></thead><tbody><tr><td><strong>read</strong></td><td>r</td><td><strong>4</strong></td><td>lire</td><td>lister</td></tr><tr><td><strong>write</strong></td><td>w</td><td><strong>2</strong></td><td>modifier le contenu</td><td>créer / supprimer / renommer des entrées (avec <code>x</code>)</td></tr><tr><td><strong>execute</strong></td><td>x</td><td><strong>1</strong></td><td>exécuter</td><td>traverser (<code>cd</code>)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Supprimer un fichier dépend du <strong>dossier</strong></div></div><div class="callout-content">
+<p>Pour supprimer ou renommer un fichier, c’est le droit <strong><code>w</code> du dossier qui le contient</strong> (avec <code>x</code>) qui compte, pas le <code>w</code> du fichier lui-même.</p>
+</div></div></div>
+<div class="el-p"><p><strong>Notation octale</strong> = somme des valeurs par catégorie :</p></div>
+<div class="el-pre"><pre><code>rwx = 7   rw- = 6   r-x = 5   r-- = 4   -w- = 2   --- = 0
+
+chmod 744 f    # rwxr--r--
+chmod 755 f    # rwxr-xr-x  (script exécutable)
+chmod 644 f    # rw-r--r--  (fichier standard)
+chmod 600 f    # rw-------  (secret, user seul)
+</code></pre></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">ls</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                        # voir les droits</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> u+x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> script.sh</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # ajoute exécution au propriétaire (symbolique)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> g-w</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">            # retire l'écriture au groupe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> o=r</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">            # autres = lecture seule</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chown</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # change le propriétaire</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chown</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice:dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # propriétaire + groupe</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chgrp</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">            # change le groupe</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">root &amp; sudo</div></div><div class="callout-content">
+<p><strong>root</strong> = super-utilisateur, contrôle total (<code>whoami</code> affiche <code>root</code>). À éviter en usage courant. <code>sudo &lt;commande></code> = exécuter une action en admin ponctuellement. Vérifier ses droits : <code>id -nG</code> (si <code>sudo</code> apparaît). <strong>Principe du moindre privilège</strong> : n’accorder que les droits nécessaires.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="8-scripting--automatisation" data-heading="8. Scripting &amp; automatisation"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Scripting &amp; automatisation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8-scripting--automatisation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Script</strong> = ensemble d’instructions destiné à être exécuté automatiquement.</li>
+<li><span class="list-bullet"></span><strong>Pourquoi automatiser</strong> : gagner du temps, réduire les erreurs humaines, améliorer la cohérence, libérer l’admin pour des tâches à forte valeur.</li>
+<li><span class="list-bullet"></span>La <strong>CLI</strong> est préférée à la GUI par les admins Linux car elle permet <strong>l’automatisation</strong> (scripts).</li>
+<li><span class="list-bullet"></span>Langages courants : <strong>Bash</strong>, <strong>Python</strong>. Outils avancés : Ansible, Puppet.</li>
+<li><span class="list-bullet"></span>On édite les scripts avec <code>nano</code> (ou vim, VSCode…).</li>
+</ul></div>
+<div class="el-h2"><h2 id="9-bases-python-qcm" data-heading="9. Bases Python (QCM)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. Bases Python (QCM)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#9-bases-python-qcm" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="python" data-theme="github-light-high-contrast github-dark-default"><code data-language="python" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Variables &amp; affichage</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">fruit </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;banane&quot;</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">print</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(fruit)              </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># affiche : banane</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># print(fruits)  → ERREUR : variable non définie (faute de frappe)</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Concaténation</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">hello, prenom </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Bonjour&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Paul&quot;</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">print</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(hello </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">+</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot; &quot;</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> +</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="function"> prenom)      </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Bonjour Paul</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Longueur d'une chaîne (espaces compris)</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">print</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">len</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Bienvenue sur mon blog&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">))   </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># 22</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Listes (index à partir de 0)</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">panier </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> [</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Salade&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Tomates&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Fraises&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">]</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">panier.append(</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Cerises&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">)         </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># ajoute à la fin</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">contacts </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> [</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Pierre&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Camille&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Jean&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Alexandra&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">]</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">contacts[</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">2</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">]                      </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># &quot;Jean&quot;</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">contacts.remove(</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Jean&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">)          </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># supprime par VALEUR</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Conditions</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">if</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> pet_type </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">==</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;dog&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">    ...</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">elif</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> pet_type </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">==</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;fish&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">    ...</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">else</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">    ...</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># and : les DEUX doivent être True   |   or : au moins un</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Boucle while : TOUJOURS faire évoluer le compteur</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">i </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 0</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">while</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> i </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">&lt;</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 10</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">    print</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(i)</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">    i </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">+=</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                       # sinon → boucle infinie</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Fonction</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">def</span><span style="--shiki-light:#622CBC;--shiki-dark:#D2A8FF;" data-token-type="function"> my_function</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(x):</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">    return</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> x </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">+</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">print</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">(my_function(</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">2</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">))            </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># 3</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Erreurs Python classiques (pièges du QCM)</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><code>print(fruits)</code> alors que la variable est <code>fruit</code> → <strong>erreur</strong> (nom non défini).</li>
+<li><span class="list-bullet"></span><code>if phoneCalls > 5</code> avec <code>phoneCalls = 5</code> → condition <strong>fausse</strong>, rien ne s’affiche (<code>></code> strict).</li>
+<li><span class="list-bullet"></span><code>while</code> sans incrémenter le compteur → <strong>boucle infinie</strong>.</li>
+<li><span class="list-bullet"></span><strong><code>contacts.remove(2)</code> est FAUX</strong> pour supprimer “Jean” : <code>.remove()</code> prend la <strong>valeur</strong> (<code>&quot;Jean&quot;</code>), pas l’index. Pour supprimer par index, utiliser <code>contacts.pop(2)</code> ou <code>del contacts[2]</code>.</li>
+<li><span class="list-bullet"></span><code>len(liste)</code> renvoie le <strong>nombre d’éléments</strong>, pas leur contenu.</li>
+</ul>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="10-debian-en-détail" data-heading="10. Debian en détail"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10. Debian en détail<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#10-debian-en-détail" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Debian</strong> : distribution Linux fondée en 1993 par Ian Murdock, réputée pour sa <strong>stabilité</strong>, sa <strong>polyvalence</strong> et son engagement pour le <strong>logiciel libre</strong>. Sert de base à Ubuntu, Linux Mint, Kali Linux… Version stable actuelle : <strong>Debian 13 « Trixie »</strong>.</p></div>
+<div class="el-p"><p><strong>Structure des dossiers :</strong></p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Dossier</th><th>Contenu</th></tr></thead><tbody><tr><td><code>/bin</code></td><td>Commandes système de base</td></tr><tr><td><code>/boot</code></td><td>Fichiers de démarrage</td></tr><tr><td><code>/etc</code></td><td><strong>Fichiers de configuration</strong></td></tr><tr><td><code>/home</code></td><td>Répertoires personnels des utilisateurs</td></tr><tr><td><code>/lib</code></td><td>Bibliothèques partagées</td></tr><tr><td><code>/opt</code></td><td>Logiciels additionnels</td></tr><tr><td><code>/root</code></td><td>Répertoire personnel de root</td></tr><tr><td><code>/sbin</code></td><td>Commandes d’<strong>administration</strong> système</td></tr><tr><td><code>/usr</code></td><td>Majorité des programmes et fichiers système</td></tr><tr><td><code>/var</code></td><td>Données <strong>variables</strong> (logs, caches…)</td></tr></tbody></table></div></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  R[\&quot;/\&quot;] --> bin[\&quot;/bin : commandes de base\&quot;]\n  R --> boot[\&quot;/boot : démarrage\&quot;]\n  R --> etc[\&quot;/etc : configuration\&quot;]\n  R --> home[\&quot;/home : utilisateurs\&quot;]\n  R --> root[\&quot;/root : dossier de root\&quot;]\n  R --> sbin[\&quot;/sbin : administration\&quot;]\n  R --> usr[\&quot;/usr : programmes\&quot;]\n  R --> var[\&quot;/var : logs, caches\&quot;]&quot;">flowchart LR
+  R[&quot;/&quot;] --> bin[&quot;/bin : commandes de base&quot;]
+  R --> boot[&quot;/boot : démarrage&quot;]
+  R --> etc[&quot;/etc : configuration&quot;]
+  R --> home[&quot;/home : utilisateurs&quot;]
+  R --> root[&quot;/root : dossier de root&quot;]
+  R --> sbin[&quot;/sbin : administration&quot;]
+  R --> usr[&quot;/usr : programmes&quot;]
+  R --> var[&quot;/var : logs, caches&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Debian récente</div></div><div class="callout-content">
+<p>Sur Debian 12 et 13, <code>/bin</code> et <code>/sbin</code> sont des liens vers <code>/usr/bin</code> et <code>/usr/sbin</code> (<em>usr-merge</em>).</p>
+</div></div></div>
+<div class="el-p"><p><strong>UI vs Headless :</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>UI</strong> (interface graphique) : GNOME, KDE Plasma, Xfce… → usage bureautique.</li>
+<li><span class="list-bullet"></span><strong>Headless</strong> (sans interface) : privilégié pour les <strong>serveurs</strong>, l’embarqué, l’accès distant. Plus léger.</li>
+</ul></div>
+<div class="el-h2"><h2 id="11-environnement-bash" data-heading="11. Environnement Bash"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11. Environnement Bash<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#11-environnement-bash" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="bashrc" data-heading="~/.bashrc"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><code>~/.bashrc</code><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#bashrc" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Fichier de config <strong>par utilisateur</strong>, exécuté à chaque ouverture de terminal. On y met alias, variables, personnalisation du prompt.</p></div>
+<div class="el-h3"><h3 id="alias" data-heading="Alias"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Alias<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#alias" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">alias</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> lsa</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">'ls -al'</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # raccourci vers une commande longue</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="prompt-ps1" data-heading="Prompt PS1"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Prompt <code>PS1</code><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#prompt-ps1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">PS1</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">'\u@\h:\w\$ '</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # utilisateur@hôte:répertoire$</span></span></code></pre></figure></div>
+<div class="el-p"><p><code>\u</code> = user · <code>\h</code> = hôte · <code>\w</code> = répertoire courant · <code>\t</code> = heure</p></div>
+<div class="el-h3"><h3 data-heading="Variables d'environnement" id="variables-denvironnement"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Variables d’environnement<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#variables-denvironnement" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">export</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> JAVA_HOME</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">/usr/lib/jvm/java-11-openjdk-amd64</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="la-variable-path" data-heading="La variable PATH"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>La variable <code>PATH</code><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#la-variable-path" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>Liste de répertoires (séparés par <code>:</code>) où le système cherche les exécutables, <strong>dans l’ordre</strong>.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">echo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> $PATH                             </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># /usr/bin:/bin:/usr/local/bin</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">export</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> PATH</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">$PATH:/opt/myapp/bin       </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># ajout TEMPORAIRE (session courante)</span></span></code></pre></figure></div>
+<div class="el-p"><p>Pour un ajout <strong>permanent</strong> : mettre cette ligne <code>export PATH=...</code> dans <code>~/.bashrc</code>.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Le <code>$</code></div></div><div class="callout-content">
+<p><code>$PATH</code> = « remplace par la valeur de la variable PATH ». Le <code>$</code> déréférence une variable.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="12-outils-de-base-préinstallés" data-heading="12. Outils de base (préinstallés)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>12. Outils de base (préinstallés)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#12-outils-de-base-préinstallés" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Outil</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>Bash</strong></td><td>Shell : exécution de commandes et de scripts</td></tr><tr><td><strong>systemd</strong></td><td>Système d’init standard (démarre et gère les services), remplace SysV init</td></tr><tr><td><strong>OpenSSH</strong></td><td>Connexions réseau <strong>chiffrées</strong> (protocole SSH)</td></tr><tr><td><strong>Vim</strong> / <strong>Nano</strong></td><td>Éditeurs de texte en ligne de commande (Vim puissant, Nano simple)</td></tr><tr><td><strong>curl</strong> / <strong>wget</strong></td><td>Téléchargement depuis Internet (curl multi-protocoles ; wget récursif)</td></tr><tr><td><strong>AWK</strong></td><td>Langage de traitement de texte par colonnes</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="13-awk--traitement-de-texte-par-colonnes" data-heading="13. AWK — traitement de texte par colonnes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>13. AWK — traitement de texte par colonnes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#13-awk--traitement-de-texte-par-colonnes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><code>awk</code> lit un fichier <strong>ligne par ligne</strong>, découpe chaque ligne en <strong>champs</strong> (colonnes).</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">awk</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{action}'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span></span></code></pre></figure></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><code>$1</code>, <code>$2</code>, <code>$3</code>… = colonnes · <code>$0</code> = ligne entière</li>
+<li><span class="list-bullet"></span><code>-F,</code> = change le séparateur (ici virgule, pour un CSV)</li>
+</ul></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">awk</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{print $1}'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> notes.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # 1re colonne</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">awk</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{print $1, $3}'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> notes.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # colonnes 1 et 3</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">awk</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -F,</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{print $1}'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> data.csv</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # séparateur = virgule</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Calculs avec variables</strong> (créées à la volée, pas besoin de déclarer) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Additionner la colonne 2</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">awk</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{somme += $2} END {print &quot;Total :&quot;, somme}'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> notes.txt</span></span></code></pre></figure></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>le bloc <code>{...}</code> s’exécute <strong>pour chaque ligne</strong></li>
+<li><span class="list-bullet"></span>le bloc <code>END {...}</code> s’exécute <strong>une fois, à la fin</strong></li>
+</ul></div>
+<div class="el-p"><p><strong>Tableaux associatifs + boucle <code>for</code></strong> (compter des occurrences) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">awk</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{prenoms[$1] += 1} END {for (p in prenoms) print p, &quot;:&quot;, prenoms[p]}'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> notes.txt</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Combiné à d’autres outils</strong> (top des pages en erreur 404) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">cat</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> access.log</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> grep</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;404&quot;</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> awk</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '{print $7}'</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> sort</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> uniq</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -c</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> sort</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -nr</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Élément</th><th>Signification</th></tr></thead><tbody><tr><td><code>$1 $2 … / $0</code></td><td>Colonnes / ligne entière</td></tr><tr><td><code>-F</code></td><td>Change le séparateur</td></tr><tr><td><code>{print …}</code></td><td>Affiche</td></tr><tr><td><code>{somme += $2}</code></td><td>Cumule la colonne 2</td></tr><tr><td><code>END { … }</code></td><td>Après lecture complète</td></tr><tr><td><code>for (clé in tableau)</code></td><td>Parcourt un tableau associatif</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="14-scripting-bash" data-heading="14. Scripting Bash"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>14. Scripting Bash<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#14-scripting-bash" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 data-heading="Structure d'un script" id="structure-dun-script"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Structure d’un script<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#structure-dun-script" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">#!/usr/bin/env bash        # shebang : indique l'interpréteur</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Hello world!&quot;</span></span></code></pre></figure></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> +x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> myscript.sh</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # rendre exécutable</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">./myscript.sh</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # lancer</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="variables" data-heading="Variables"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Variables<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#variables" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">prenom</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Alice&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">             # PAS d'espace autour du =</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Bonjour </span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">$prenom</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # $ pour lire la valeur</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="paramètres" data-heading="Paramètres"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Paramètres<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#paramètres" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Bonjour </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="important">$1</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> !&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # $1 = 1er argument, $2 = 2e, etc.</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># ./bonjour.sh Marie  →  Bonjour Marie !</span></span></code></pre></figure></div>
+<div class="el-p"><p><code>$@</code> = tous les arguments · <code>$#</code> = nombre d’arguments</p></div>
+<div class="el-h3"><h3 id="conditions" data-heading="Conditions"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Conditions<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#conditions" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">if</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> [ </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="important">$1</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> =</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;admin&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> ]; </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">then</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">    echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Bienvenue administrateur !&quot;</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">else</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">    echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Accès limité.&quot;</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">fi</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="boucles" data-heading="Boucles"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Boucles<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#boucles" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># for</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">for</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> nom </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">in</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Alice</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Bob</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> Charlie</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">; </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">do</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">    echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Bonjour </span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">$nom</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">done</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># while (avec calcul $(( )) )</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">compteur</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">1</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">while</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> [ $compteur </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">-le</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 3</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> ]; </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">do</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">    echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Compteur : </span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">$compteur</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">    compteur</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">$((</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">compteur</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> +</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">))</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">done</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="opérateurs-de-test" data-heading="Opérateurs de test"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Opérateurs de test<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#opérateurs-de-test" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Test</th><th>Vrai si…</th></tr></thead><tbody><tr><td><code>-f &lt;chemin></code></td><td>c’est un <strong>fichier</strong></td></tr><tr><td><code>-d &lt;chemin></code></td><td>c’est un <strong>répertoire</strong></td></tr><tr><td><code>-e &lt;chemin></code></td><td>le chemin <strong>existe</strong></td></tr><tr><td><code>-x &lt;chemin></code></td><td>l’utilisateur a le droit d’<strong>exécution</strong></td></tr><tr><td><code>-z &quot;$1&quot;</code></td><td>la chaîne est <strong>vide</strong> (aucun argument passé)</td></tr><tr><td><code>$a -eq $b</code></td><td>égal · <code>-ne</code> différent · <code>-lt</code> &lt; · <code>-le</code> ≤ · <code>-gt</code> > · <code>-ge</code> ≥</td></tr></tbody></table></div></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">if</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> [ </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">-z</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="important">$1</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> ]; </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">then</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function"> echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Usage: </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="important">$0</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &lt;arg>&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">; </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">exit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 1</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">; </span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">fi</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # exit 1 = sortie en erreur</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">current_date</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">$(</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">date</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> +%Y-%m-%d</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">)                            </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># $(...) = capture la sortie</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">filename</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">$(</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">basename</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">$file</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .jpg</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">)                         </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># nom sans extension</span></span></code></pre></figure></div>
+<div class="el-h2"><h2 id="15-cron--planification-de-tâches" data-heading="15. cron — planification de tâches"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>15. cron — planification de tâches<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#15-cron--planification-de-tâches" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><code>cron</code> exécute des tâches <strong>à heure fixe</strong>, en tâche de fond, sans intervention (sauvegardes, nettoyages, rapports…).</p></div>
+<div class="el-p"><p><strong>Syntaxe : 5 champs + commande</strong></p></div>
+<div class="el-pre"><pre><code>* * * * * commande
+│ │ │ │ └─ jour de la semaine (0-7, dim = 0 ou 7)
+│ │ │ └─── mois (1-12)
+│ │ └───── jour du mois (1-31)
+│ └─────── heure (0-23)
+└───────── minute (0-59)
+</code></pre></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">crontab</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -e</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # éditer les tâches</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">crontab</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # lister</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">crontab</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -r</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # tout supprimer (irréversible !)</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Exemples :</strong></p></div>
+<div class="el-pre"><pre><code>0 4 * * 1        /home/user/backup.sh     # tous les lundis à 4h
+* * * * *        → chaque minute
+0 0 * * *        → tous les jours à minuit
+*/10 * * * *     → toutes les 10 minutes
+30 8-18 * * 1-5  → à la demie de 8h à 18h, du lundi au vendredi
+</code></pre></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Bonnes pratiques cron</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Mettre la logique dans un <strong>script <code>.sh</code></strong> et appeler le script (pas de commande complexe dans la crontab).</li>
+<li><span class="list-bullet"></span><strong>Chemins absolus</strong> partout : cron tourne dans un environnement minimal (pas de <code>PATH</code>, pas d’alias). Ex. <code>/usr/bin/python3 /home/user/script.py</code>.</li>
+<li><span class="list-bullet"></span><strong>Rediriger les sorties</strong> pour déboguer : <code>... >> /tmp/script.log 2>&amp;1</code>.</li>
+<li><span class="list-bullet"></span>Vérifier l’exécution : <code>grep CRON /var/log/syslog</code> (ou <code>journalctl -u cron</code> si <code>syslog</code> n’existe pas, cas fréquent sur Debian récente).</li>
+</ul>
+</div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">cron vs tâches planifiées</div></div><div class="callout-content">
+<p>Le lab utilise <code>crontab</code>. Dans un contexte cloud/Cowork, on utilise plutôt des « tâches planifiées » dédiées, mais la logique (quand + quoi) est la même.</p>
+</div></div></div>
+<div class="el-h2"><h2 data-heading="16. Git — manipuler l'historique" id="16-git--manipuler-lhistorique"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>16. Git — manipuler l’historique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#16-git--manipuler-lhistorique" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Chaque <strong>commit</strong> est une photo de l’état du projet. Manipuler l’historique = réorganiser ces photos pour un historique clair. Voir aussi <a href="../../01---terminal--and--scripting/cours/manipulation-avancée-de-l'historique" class="internal internal-link" data-slug="01---terminal--and--scripting/cours/manipulation-avancée-de-l'historique">Manipulation avancée de l'historique</a>, <a href="../../02---git/cours/démarrer-avec-git" class="internal internal-link" data-slug="02---git/cours/démarrer-avec-git">Démarrer avec Git</a>.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Rôle</th><th>Image</th></tr></thead><tbody><tr><td><strong>rebase</strong></td><td>Rejoue tes commits au sommet d’une autre branche → historique <strong>linéaire</strong></td><td>Déplacer un post-it</td></tr><tr><td><strong>cherry-pick</strong></td><td>Applique <strong>un commit précis</strong> sur la branche courante</td><td>Cueillir une cerise</td></tr><tr><td><strong>reset</strong></td><td>Efface des commits et repositionne HEAD (local)</td><td>La gomme</td></tr><tr><td><strong>revert</strong></td><td>Crée un <strong>nouveau commit</strong> qui annule un précédent (partagé)</td><td>Autocollant « corrigé »</td></tr><tr><td><strong>reflog</strong></td><td>Journal de tous les mouvements de HEAD → filet de sécurité</td><td>Fil d’Ariane</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="rebase" data-heading="rebase"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>rebase<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#rebase" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rebase</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">branche-cibl</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">e</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># conflit : résoudre → git add . → git rebase --continue   (ou --abort)</span></span></code></pre></figure></div>
+<div class="el-p"><p>⚠️ <strong>Rebaser uniquement les branches privées</strong> (non poussées) : réécrire l’histoire publique perturbe les collègues. Si vraiment nécessaire sur du code partagé, prévenir et <code>push --force-with-lease</code>.</p></div>
+<div class="el-p"><p><strong>Rebase vs merge</strong> : rebase = historique linéaire, <strong>avant</strong> publication · merge = garde la structure d’origine, pour rassembler du travail <strong>déjà public</strong>.</p></div>
+<div class="el-p"><p>Après un <strong>merge</strong> (la structure de branches est conservée) :</p></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;gitGraph\n  commit id: \&quot;A\&quot;\n  commit id: \&quot;B\&quot;\n  branch feature\n  checkout feature\n  commit id: \&quot;F1\&quot;\n  commit id: \&quot;F2\&quot;\n  checkout main\n  commit id: \&quot;C\&quot;\n  merge feature id: \&quot;merge\&quot;&quot;">gitGraph
+  commit id: &quot;A&quot;
+  commit id: &quot;B&quot;
+  branch feature
+  checkout feature
+  commit id: &quot;F1&quot;
+  commit id: &quot;F2&quot;
+  checkout main
+  commit id: &quot;C&quot;
+  merge feature id: &quot;merge&quot;</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-p"><p>Après un <strong>rebase</strong> de <code>feature</code> sur <code>main</code> (historique linéaire, les commits F1 et F2 sont réécrits, donc leurs hash changent) :</p></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;gitGraph\n  commit id: \&quot;A\&quot;\n  commit id: \&quot;B\&quot;\n  commit id: \&quot;C\&quot;\n  commit id: \&quot;F1-bis\&quot;\n  commit id: \&quot;F2-bis\&quot;&quot;">gitGraph
+  commit id: &quot;A&quot;
+  commit id: &quot;B&quot;
+  commit id: &quot;C&quot;
+  commit id: &quot;F1-bis&quot;
+  commit id: &quot;F2-bis&quot;</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-h3"><h3 id="cherry-pick" data-heading="cherry-pick"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>cherry-pick<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#cherry-pick" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cherry-pick</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">SH</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">A</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                 # un commit</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cherry-pick</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> a1b2c3d..d4e5f6g</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # une plage</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cherry-pick</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> abc123</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> def456</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">         # plusieurs commits</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="reset" data-heading="reset"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>reset<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#reset" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Mode</th><th>Commits</th><th>Index (staging)</th><th>Fichiers</th></tr></thead><tbody><tr><td><code>--soft</code></td><td>supprimés</td><td>conservés stagés</td><td>conservés</td></tr><tr><td><code>--mixed</code> (défaut)</td><td>supprimés</td><td>vidés (unstage)</td><td>conservés</td></tr><tr><td><code>--hard</code></td><td>supprimés</td><td>vidés</td><td><strong>réinitialisés (perte !)</strong></td></tr></tbody></table></div></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  W[\&quot;Fichiers&lt;br/>(répertoire de travail)\&quot;] -- \&quot;git add\&quot; --> I[\&quot;Index&lt;br/>(staging)\&quot;] -- \&quot;git commit\&quot; --> H[\&quot;Historique&lt;br/>(HEAD)\&quot;]\n  H -. \&quot;--soft : annule le commit seulement\&quot; .-> I\n  H -. \&quot;--mixed : + vide l'index\&quot; .-> W\n  H -. \&quot;--hard : + réécrit les fichiers (perte)\&quot; .-> X[\&quot;fichiers perdus\&quot;]&quot;">flowchart LR
+  W[&quot;Fichiers&lt;br/>(répertoire de travail)&quot;] -- &quot;git add&quot; --> I[&quot;Index&lt;br/>(staging)&quot;] -- &quot;git commit&quot; --> H[&quot;Historique&lt;br/>(HEAD)&quot;]
+  H -. &quot;--soft : annule le commit seulement&quot; .-> I
+  H -. &quot;--mixed : + vide l'index&quot; .-> W
+  H -. &quot;--hard : + réécrit les fichiers (perte)&quot; .-> X[&quot;fichiers perdus&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-h3"><h3 id="revert-sûr-pour-branches-partagées" data-heading="revert (sûr pour branches partagées)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>revert (sûr pour branches partagées)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#revert-sûr-pour-branches-partagées" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> revert</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">SH</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">A</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                          # commit inverse</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> revert</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --no-commit</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 9f8e7d6..4c3b2a1</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # annuler une plage</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Rollback fonctionnalité X&quot;</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="reflog-récupérer-du--perdu-" data-heading="reflog (récupérer du « perdu »)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>reflog (récupérer du « perdu »)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#reflog-récupérer-du--perdu-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> reflog</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                       # historique des HEAD</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> checkout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> HEAD@{</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">3</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">}</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">            # revenir temporairement à un état</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> reset</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --hard</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> HEAD@{</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">3</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">}</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # ou créer une branche pour sauver</span></span></code></pre></figure></div>
+<div class="el-p"><p>⏳ Les entrées reflog expirent après ~90 jours.</p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">À retenir (Git)</div></div><div class="callout-content">
+<p><strong>rebase</strong> nettoyer avant publication · <strong>merge</strong> garder la trace du public · <strong>cherry-pick</strong> extraire un commit · <strong>reset</strong> réécrire le local · <strong>revert</strong> annuler proprement le partagé · <strong>reflog</strong> filet de sécurité. S’entraîner sur une branche de travail : avec méthode, on peut toujours revenir en arrière.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="17-boîte-à-outils-texte-filtrer-extraire-trier" data-heading="17. Boîte à outils texte (filtrer, extraire, trier)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>17. Boîte à outils texte (filtrer, extraire, trier)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#17-boîte-à-outils-texte-filtrer-extraire-trier" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Structure générale d’une commande : <code>nom [options] [paramètres]</code> (options avec <code>-</code> ou <code>--</code>).</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody><tr><td><code>cat</code></td><td>Affiche un fichier</td><td><code>cat notes.txt</code></td></tr><tr><td><code>grep</code></td><td>Cherche un motif dans un fichier</td><td><code>grep &quot;rapport&quot; notes.txt</code> · <code>grep -c &quot;erreur&quot; f</code> (compte)</td></tr><tr><td><code>cut</code></td><td>Extrait des colonnes</td><td><code>cut -d&quot;,&quot; -f2 data.csv</code> (2e colonne, sép. <code>,</code>) · <code>-f1,3</code> · <code>-f2-3</code></td></tr><tr><td><code>sort</code></td><td>Trie les lignes</td><td><code>sort f</code> (alpha) · <code>-r</code> (inverse) · <code>sort -t&quot;,&quot; -k3 -n f</code> (num., col. 3)</td></tr><tr><td><code>uniq</code></td><td>Supprime/compte les doublons <strong>consécutifs</strong></td><td>souvent après <code>sort</code> : <code>sort f \| uniq -c</code></td></tr><tr><td><code>wc</code></td><td>Compte</td><td><code>wc -l</code> lignes · <code>-w</code> mots · <code>-m</code> caractères</td></tr><tr><td><code>head</code> / <code>tail</code></td><td>Début / fin d’un fichier</td><td><code>head -n 5 f</code> · <code>tail -n 5 f</code></td></tr><tr><td><code>tr</code></td><td>Traduit/supprime des <strong>caractères</strong></td><td><code>echo abc \| tr a-z A-Z</code> · <code>tr -d 0-9</code> (supprime chiffres)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Classes de caractères (pour <code>tr</code>, <code>grep</code>, <code>sed</code>)</div></div><div class="callout-content">
+<p><code>[:lower:]</code> <code>[:upper:]</code> <code>[:alpha:]</code> <code>[:digit:]</code> <code>[:space:]</code> <code>[:punct:]</code> — Ex. <code>echo &quot;Salut, ça va ?&quot; | tr -d '[:space:][:punct:]'</code> → <code>Salutçava</code></p>
+</div></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">tr vs sed</div></div><div class="callout-content">
+<p><strong><code>tr</code></strong> = caractère par caractère (majuscules, suppression de caractères), pas de mots ni de regex, n’agit que sur un flux (pipe). <strong><code>sed</code></strong> = remplacement de <strong>mots</strong>, expressions régulières, suppression/insertion de <strong>lignes</strong>, édition de fichiers.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="18-sed--stream-editor" data-heading="18. sed — Stream EDitor"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>18. sed — Stream EDitor<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#18-sed--stream-editor" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><code>sed</code> lit un fichier <strong>ligne par ligne</strong> et applique des transformations à la volée, sans l’ouvrir.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'action'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier.txt</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Substitution :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 's/motif/remplacement/'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # 1re occurrence par ligne</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 's/motif/remplacement/g'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # g = global : toutes les occurrences</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 's/vieux/ancien/g'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> out</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # redirige vers un nouveau fichier (n'altère pas l'original)</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Supprimer des lignes :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '/motif/d'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # les lignes contenant le motif</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '/^$/d'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">           # les lignes vides (^$ = ligne vide)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '5,10d'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">           # les lignes 5 à 10</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Modifier / ajouter :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '2c\Nouvelle ligne'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # remplace TOUTE la ligne 2 (c = change)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '/motif/a\texte'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # ajoute APRÈS la ligne (a = append)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '/motif/i\texte'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # insère AVANT la ligne (i = insert)</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Éditer le fichier en place :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -i</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 's/foo/bar/g'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # -i = in-place (modifie le fichier)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -i.bak</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 's/foo/bar/g'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # crée une sauvegarde f.bak avant</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Exemples pratiques :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> '/^#/d;/^$/d'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> script.sh</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # retire commentaires (#) et lignes vides</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">sed</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -i</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 's/http:/https:/g'</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> index.html</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Motifs (regex de base) :</strong> <code>.</code> un caractère quelconque · <code>*</code> 0 ou plusieurs répétitions · <code>^</code> début de ligne · <code>$</code> fin de ligne · <code>[abc]</code> un de ces caractères · <code>[0-9]</code>/<code>[[:digit:]]</code> un chiffre.</p></div>
+<div class="el-h2"><h2 id="19-jokers-redirections-et-chaînage" data-heading="19. Jokers, redirections et chaînage"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>19. Jokers, redirections et chaînage<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#19-jokers-redirections-et-chaînage" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="jokers-wildcards" data-heading="Jokers (wildcards)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Jokers (wildcards)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#jokers-wildcards" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Symbole</th><th>Sens</th><th>Exemple</th></tr></thead><tbody><tr><td><code>*</code></td><td>0 ou plusieurs caractères</td><td><code>ls *.txt</code> · <code>rm *.log</code></td></tr><tr><td><code>?</code></td><td><strong>exactement un</strong> caractère</td><td><code>ls log?.txt</code> (log1, log2, pas logs)</td></tr><tr><td><code>[ ]</code></td><td>une liste/plage</td><td><code>ls fichier[1-3].txt</code></td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="redirections-de-la-sortie" data-heading="Redirections de la sortie"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Redirections de la sortie<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#redirections-de-la-sortie" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">commande</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # écrit dans le fichier (ÉCRASE)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">commande</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> >></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichier</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">     # AJOUTE à la fin</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">wc</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rapport.txt</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> stats.txt</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">cat</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> intro.txt</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> final.txt</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">; </span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">cat</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> chap1.txt</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> >></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> final.txt</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # concaténer</span></span></code></pre></figure></div>
+<div class="el-p"><p>(rappel cron : <code>>> log 2>&amp;1</code> redirige aussi les <strong>erreurs</strong>)</p></div>
+<div class="el-h3"><h3 id="pipe-et-xargs" data-heading="Pipe et xargs"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pipe et xargs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pipe-et-xargs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">grep</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Erreur&quot;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> logs.txt</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> wc</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">           # sortie d'une commande → entrée de la suivante</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">ls</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> *</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">.log</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> head</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -n</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 10</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">find</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;*.log&quot;</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> xargs</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> grep</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;erreur&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # sortie → ARGUMENTS d'une commande</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">cat</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fichiers_a_supprimer.txt</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> xargs</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rm</span></span></code></pre></figure></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  A[\&quot;commande 1&lt;br/>(ex. grep Erreur logs.txt)\&quot;] -- \&quot;stdout via |\&quot; --> B[\&quot;commande 2&lt;br/>(ex. wc -l)\&quot;]\n  B -- \&quot;> fichier (écrase)\&quot; --> F1[(\&quot;fichier\&quot;)]\n  B -- \&quot;>> fichier (ajoute)\&quot; --> F2[(\&quot;fichier\&quot;)]\n  A -. \&quot;2> erreurs.log (stderr)\&quot; .-> E[(\&quot;erreurs.log\&quot;)]\n  L[\&quot;liste de fichiers\&quot;] -- \&quot;xargs : stdout devient arguments\&quot; --> C[\&quot;rm / mkdir / cp\&quot;]&quot;">flowchart LR
+  A[&quot;commande 1&lt;br/>(ex. grep Erreur logs.txt)&quot;] -- &quot;stdout via |&quot; --> B[&quot;commande 2&lt;br/>(ex. wc -l)&quot;]
+  B -- &quot;> fichier (écrase)&quot; --> F1[(&quot;fichier&quot;)]
+  B -- &quot;>> fichier (ajoute)&quot; --> F2[(&quot;fichier&quot;)]
+  A -. &quot;2> erreurs.log (stderr)&quot; .-> E[(&quot;erreurs.log&quot;)]
+  L[&quot;liste de fichiers&quot;] -- &quot;xargs : stdout devient arguments&quot; --> C[&quot;rm / mkdir / cp&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Quand faut-il <code>xargs</code> ?</div></div><div class="callout-content">
+<p><code>cat</code>, <code>wc</code>, <code>grep</code>, <code>sort</code> lisent <strong>l’entrée standard</strong> → le pipe suffit. <code>rm</code>, <code>mkdir</code>, <code>cp</code> attendent des <strong>arguments</strong> → il faut <code>xargs</code> pour leur passer la liste.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="20-commandes-système-et-réseau" data-heading="20. Commandes système et réseau"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>20. Commandes système et réseau<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#20-commandes-système-et-réseau" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody><tr><td><code>whoami</code></td><td>Utilisateur courant</td></tr><tr><td><code>ps aux</code></td><td>Tous les processus (USER, PID, %CPU, %MEM, COMMAND)</td></tr><tr><td><code>kill &lt;PID></code></td><td>Termine un processus</td></tr><tr><td><code>df -h</code></td><td>Espace disque, lisible (<code>-T</code> type de FS, <code>-x</code> exclure un type)</td></tr><tr><td><code>history</code></td><td>Commandes précédentes</td></tr><tr><td><code>ip addr</code></td><td>Infos réseau (remplace <code>ifconfig</code>)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Lire <code>ip addr</code></div></div><div class="callout-content">
+<p>Une ligne <code>N: &lt;nom>:</code> = une interface (<code>lo</code> = loopback, <code>enp3s0</code>/<code>ens4</code> = Ethernet). <code>inet</code> = adresse <strong>IPv4</strong> (ex. <code>192.168.1.25/24</code>), <code>inet6</code> = IPv6.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="man--la-documentation" data-heading="man — la documentation"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><code>man</code> — la documentation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#man--la-documentation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">man</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> ls</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # manuel d'une commande ; naviguer avec les flèches, quitter avec q</span></span></code></pre></figure></div>
+<div class="el-h2"><h2 id="21-curl--interagir-avec-le-web" data-heading="21. curl — interagir avec le web"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>21. curl — interagir avec le web<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#21-curl--interagir-avec-le-web" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><code>curl</code> (Client URL) envoie une requête à une URL et affiche la réponse dans le terminal.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">curl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> wttr.in/Paris?format=</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">3</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # météo (service wttr.in)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">curl</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://lacapsule.academy</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # code HTML brut de la page</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">curl</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -I</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://lacapsule.academy</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # -I = en-têtes HTTP seulement (200 OK, 404…)</span></span></code></pre></figure></div>
+<div class="el-p"><p>S’utilise aussi dans les scripts : récupérer une API, vérifier qu’un site répond, télécharger à heure fixe (avec cron).</p></div>
+<div class="el-h2"><h2 id="22-vagrant--machines-virtuelles-automatisées" data-heading="22. Vagrant — machines virtuelles automatisées"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>22. Vagrant — machines virtuelles automatisées<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#22-vagrant--machines-virtuelles-automatisées" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>VM</strong> = ordinateur virtuel isolé tournant dans ta machine (l’<strong>hôte</strong>). <strong>Vagrant</strong> automatise leur création/configuration pour des environnements <strong>identiques</strong> dans toute l’équipe. Détail : <a href="../../01---terminal--and--scripting/cours/vagrant" class="internal internal-link" data-slug="01---terminal--and--scripting/cours/vagrant">Vagrant</a>.</p></div>
+<div class="el-p"><p><strong>La chaîne :</strong> Hôte → <strong>Vagrant</strong> (chef d’orchestre) → <strong>provider</strong> (VirtualBox/VMware, crée la VM) → à partir d’une <strong>Box</strong> (image OS préconfigurée) → <strong>VM</strong> finale.</p></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  H[\&quot;Hôte\&quot;] --> V[\&quot;Vagrant&lt;br/>(chef d'orchestre)\&quot;] --> P[\&quot;Provider&lt;br/>(VirtualBox / VMware)\&quot;]\n  VF[\&quot;Vagrantfile&lt;br/>(la recette)\&quot;] --> V\n  BX[\&quot;Box&lt;br/>(le moule : image OS)\&quot;] --> P\n  P --> VM[\&quot;VM finale\&quot;]&quot;">flowchart LR
+  H[&quot;Hôte&quot;] --> V[&quot;Vagrant&lt;br/>(chef d'orchestre)&quot;] --> P[&quot;Provider&lt;br/>(VirtualBox / VMware)&quot;]
+  VF[&quot;Vagrantfile&lt;br/>(la recette)&quot;] --> V
+  BX[&quot;Box&lt;br/>(le moule : image OS)&quot;] --> P
+  P --> VM[&quot;VM finale&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><strong>Box</strong></td><td>Le <strong>moule</strong> : image OS préconfigurée, point de départ</td></tr><tr><td><strong>Vagrantfile</strong></td><td>La <strong>recette</strong> (Ruby) : quelle box, RAM, ports, dossiers partagés</td></tr><tr><td><strong>provider</strong></td><td>VirtualBox / VMware : exécute réellement la VM</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Cycle de vie :</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># choisir le bon Vagrantfile selon l'archi</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">export</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> VAGRANT_VAGRANTFILE</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">Vagrantfile.amd64   </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Linux / macOS Intel</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">export</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal"> VAGRANT_VAGRANTFILE</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">Vagrantfile.arm64   </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># macOS M1-M4</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="normal">$env:VAGRANT_VAGRANTFILE</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Vagrantfile.amd64&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # Windows PowerShell</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">set</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> VAGRANT_VAGRANTFILE=Vagrantfile.amd64</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # Windows cmd.exe</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> box</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> xxx.box</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> xxx</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # ajouter une box</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> box</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> list</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                     # lister les box</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> up</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                           # créer et démarrer la VM</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> provision</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                    # (re)lancer les scripts d'install (sans recréer)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> global-status</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                # voir toutes les VM + leur ID</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> ssh</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> [ID]                     </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># se connecter</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">exit</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                                 # sortir de la VM</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> suspend</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> [ID]                 </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># mettre en pause</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">vagrant</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> destroy</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> [ID]                 </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># supprimer</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Setup La Capsule (rappel)</div></div><div class="callout-content">
+<p>Le dépôt de setup se clone, puis on retire le lien git (<code>git remote remove origin</code>, <code>rm -rf .git</code>). En cas de conflit KVM/VirtualBox sur Linux : <code>docker stop $(docker ps -q)</code>, <code>sudo systemctl stop docker</code>, <code>sudo modprobe -r kvm_intel kvm</code>.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="pense-bête-express" data-heading="Pense-bête express"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pense-bête express<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pense-bête-express" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="sh" data-theme="github-light-high-contrast github-dark-default"><code data-language="sh" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Navigation           # Droits                    # Paquets</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">pwd</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">                     ls</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">                       sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> update</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">cd</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> ..</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cd</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">d</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">          chmod</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 755</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">                 sudo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> apt</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> install</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">p</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">ls</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -l</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">                   chmod</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> u+x</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                 # Processus</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">mkdir</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">d</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">               chown</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alice:dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">           ps</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> top</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">touch</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">f</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">               chgrp</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> dev</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> f</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">                 kill</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -9</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">PI</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">D</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">mv</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cp</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rm</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rm</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -r</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">    id</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -nG</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">                      history</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> |</span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function"> grep</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">mo</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">t</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Thème</th><th>Mémo</th></tr></thead><tbody><tr><td><strong>Enchaînement</strong></td><td><code>;</code> séquence · <code>\|</code> pipe · <code>&amp;&amp;</code> si succès · <code>\|\|</code> si échec</td></tr><tr><td><strong>Droits octaux</strong></td><td>r=4 w=2 x=1 → 7=rwx 6=rw- 5=r-x 4=r—</td></tr><tr><td><strong>Python</strong></td><td>index dès 0 · <code>.append()</code> ajoute · <code>.remove(valeur)</code> · <code>while</code> → incrémenter</td></tr><tr><td><strong>awk</strong></td><td><code>$1</code> colonne · <code>$0</code> ligne · <code>-F,</code> séparateur · <code>END{}</code> fin</td></tr><tr><td><strong>Bash</strong></td><td><code>#!/usr/bin/env bash</code> · <code>$1</code> arg · <code>[ -f ]</code>/<code>[ -d ]</code>/<code>[ -z ]</code> · <code>$(( ))</code> calcul · <code>$(cmd)</code> capture</td></tr><tr><td><strong>cron</strong></td><td><code>min h jour mois j-sem cmd</code> · <code>-e</code> éditer <code>-l</code> lister <code>-r</code> supprimer · chemins absolus</td></tr><tr><td><strong>Git histo</strong></td><td>rebase (linéaire, privé) · cherry-pick (1 commit) · reset (local) · revert (partagé) · reflog (secours)</td></tr><tr><td><strong>Texte</strong></td><td><code>grep</code> cherche · <code>cut -f</code> colonnes · <code>sort</code>/<code>uniq</code> · <code>wc -l</code> · <code>head</code>/<code>tail</code> · <code>tr</code> caractères</td></tr><tr><td><strong>sed</strong></td><td><code>s/x/y/g</code> remplacer · <code>/m/d</code> supprimer · <code>-i</code> en place · <code>.</code> <code>*</code> <code>^</code> <code>$</code> regex</td></tr><tr><td><strong>Flux</strong></td><td><code>*</code> <code>?</code> <code>[]</code> jokers · <code>></code> écrase <code>>></code> ajoute · <code>\|</code> pipe · <code>xargs</code> → arguments</td></tr><tr><td><strong>Système</strong></td><td><code>ps aux</code> · <code>df -h</code> · <code>ip addr</code> · <code>curl -I</code> · <code>man &lt;cmd></code> (q pour quitter)</td></tr><tr><td><strong>Vagrant</strong></td><td><code>up</code> · <code>provision</code> · <code>global-status</code> · <code>ssh</code> · <code>suspend</code> · <code>destroy</code></td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Notes liées</div></div><div class="callout-content">
+<p><a href="../../04---réseau/récap/_recap-réseau-gns3-+-ssh-+-nginx" class="internal internal-link" data-slug="04---réseau/récap/_recap-réseau-gns3-+-ssh-+-nginx">_Recap réseau GNS3 + SSH + Nginx</a> · <span class="non-publiee" title="Note non publiée sur ce site">_Flashcards réseau</span> · <a href="../../04---réseau/récap/_recap-projet-openvpn-+-blocage-youtube-—-lab-gns3" class="internal internal-link" data-slug="04---réseau/récap/_recap-projet-openvpn-+-blocage-youtube-—-lab-gns3">_Recap projet OpenVPN + blocage YouTube — Lab GNS3</a> · <a href="../../02---git/récap/_récap-git" class="internal internal-link" data-slug="02---git/récap/_récap-git">_Récap Git</a> · <a href="../../03---python/récap/_récap-python" class="internal internal-link" data-slug="03---python/récap/_récap-python">_Récap Python</a></p>
+</div></div></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/terminal" class="internal tag-link">terminal</a></li><li><a href="../../tags/linux" class="internal tag-link">linux</a></li><li><a href="../../tags/bash" class="internal tag-link">bash</a></li><li><a href="../../tags/git" class="internal tag-link">git</a></li><li><a href="../../tags/recap" class="internal tag-link">recap</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#1-matériel--les-6-composants" data-for="1-matériel--les-6-composants">1. Matériel : les 6 composants</a></li><li class="depth-0"><a href="#2-systèmes-dexploitation" data-for="2-systèmes-dexploitation">2. Systèmes d’exploitation</a></li><li class="depth-0"><a href="#3-apt-gestion-de-paquets-debian" data-for="3-apt-gestion-de-paquets-debian">3. APT (gestion de paquets Debian)</a></li><li class="depth-0"><a href="#4-le-terminal--navigation-et-fichiers" data-for="4-le-terminal--navigation-et-fichiers">4. Le terminal : navigation et fichiers</a></li><li class="depth-0"><a href="#5-processus" data-for="5-processus">5. Processus</a></li><li class="depth-0"><a href="#6-historique-et-enchaînement" data-for="6-historique-et-enchaînement">6. Historique et enchaînement</a></li><li class="depth-0"><a href="#7-droits-linux-permissions" data-for="7-droits-linux-permissions">7. Droits Linux (permissions)</a></li><li class="depth-0"><a href="#8-scripting--automatisation" data-for="8-scripting--automatisation">8. Scripting &amp; automatisation</a></li><li class="depth-0"><a href="#9-bases-python-qcm" data-for="9-bases-python-qcm">9. Bases Python (QCM)</a></li><li class="depth-0"><a href="#10-debian-en-détail" data-for="10-debian-en-détail">10. Debian en détail</a></li><li class="depth-0"><a href="#11-environnement-bash" data-for="11-environnement-bash">11. Environnement Bash</a></li><li class="depth-1"><a href="#bashrc" data-for="bashrc">~/.bashrc</a></li><li class="depth-1"><a href="#alias" data-for="alias">Alias</a></li><li class="depth-1"><a href="#prompt-ps1" data-for="prompt-ps1">Prompt PS1</a></li><li class="depth-1"><a href="#variables-denvironnement" data-for="variables-denvironnement">Variables d’environnement</a></li><li class="depth-1"><a href="#la-variable-path" data-for="la-variable-path">La variable PATH</a></li><li class="depth-0"><a href="#12-outils-de-base-préinstallés" data-for="12-outils-de-base-préinstallés">12. Outils de base (préinstallés)</a></li><li class="depth-0"><a href="#13-awk--traitement-de-texte-par-colonnes" data-for="13-awk--traitement-de-texte-par-colonnes">13. AWK — traitement de texte par colonnes</a></li><li class="depth-0"><a href="#14-scripting-bash" data-for="14-scripting-bash">14. Scripting Bash</a></li><li class="depth-1"><a href="#structure-dun-script" data-for="structure-dun-script">Structure d’un script</a></li><li class="depth-1"><a href="#variables" data-for="variables">Variables</a></li><li class="depth-1"><a href="#paramètres" data-for="paramètres">Paramètres</a></li><li class="depth-1"><a href="#conditions" data-for="conditions">Conditions</a></li><li class="depth-1"><a href="#boucles" data-for="boucles">Boucles</a></li><li class="depth-1"><a href="#opérateurs-de-test" data-for="opérateurs-de-test">Opérateurs de test</a></li><li class="depth-0"><a href="#15-cron--planification-de-tâches" data-for="15-cron--planification-de-tâches">15. cron — planification de tâches</a></li><li class="depth-0"><a href="#16-git--manipuler-lhistorique" data-for="16-git--manipuler-lhistorique">16. Git — manipuler l’historique</a></li><li class="depth-1"><a href="#rebase" data-for="rebase">rebase</a></li><li class="depth-1"><a href="#cherry-pick" data-for="cherry-pick">cherry-pick</a></li><li class="depth-1"><a href="#reset" data-for="reset">reset</a></li><li class="depth-1"><a href="#revert-sûr-pour-branches-partagées" data-for="revert-sûr-pour-branches-partagées">revert (sûr pour branches partagées)</a></li><li class="depth-1"><a href="#reflog-récupérer-du--perdu-" data-for="reflog-récupérer-du--perdu-">reflog (récupérer du « perdu »)</a></li><li class="depth-0"><a href="#17-boîte-à-outils-texte-filtrer-extraire-trier" data-for="17-boîte-à-outils-texte-filtrer-extraire-trier">17. Boîte à outils texte (filtrer, extraire, trier)</a></li><li class="depth-0"><a href="#18-sed--stream-editor" data-for="18-sed--stream-editor">18. sed — Stream EDitor</a></li><li class="depth-0"><a href="#19-jokers-redirections-et-chaînage" data-for="19-jokers-redirections-et-chaînage">19. Jokers, redirections et chaînage</a></li><li class="depth-1"><a href="#jokers-wildcards" data-for="jokers-wildcards">Jokers (wildcards)</a></li><li class="depth-1"><a href="#redirections-de-la-sortie" data-for="redirections-de-la-sortie">Redirections de la sortie</a></li><li class="depth-1"><a href="#pipe-et-xargs" data-for="pipe-et-xargs">Pipe et xargs</a></li><li class="depth-0"><a href="#20-commandes-système-et-réseau" data-for="20-commandes-système-et-réseau">20. Commandes système et réseau</a></li><li class="depth-1"><a href="#man--la-documentation" data-for="man--la-documentation">man — la documentation</a></li><li class="depth-0"><a href="#21-curl--interagir-avec-le-web" data-for="21-curl--interagir-avec-le-web">21. curl — interagir avec le web</a></li><li class="depth-0"><a href="#22-vagrant--machines-virtuelles-automatisées" data-for="22-vagrant--machines-virtuelles-automatisées">22. Vagrant — machines virtuelles automatisées</a></li><li class="depth-0"><a href="#pense-bête-express" data-for="pense-bête-express">Pense-bête express</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../01---terminal--and--scripting/cours/cours-s1" class="internal">DevOps - Guide complet (cours S1)</a></li><li><a href="../../01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture" class="internal">DevOps - Cycle, Agile &amp; culture</a></li><li><a href="../../01---terminal--and--scripting/récap/fiche-terminal" class="internal">Fiche Terminal</a></li><li><a href="../../01---terminal--and--scripting/récap/fiche-révision-qcm" class="internal">Terminal, Linux &amp; Python - Fiche QCM</a></li><li><a href="../../01---terminal--and--scripting/" class="internal">01 · Terminal &amp; scripting</a></li><li><a href="../../04---réseau/récap/_recap-réseau-gns3-+-ssh-+-nginx" class="internal">Réseau — GNS3, OpenWrt, DNS, firewall, SSH &amp; Nginx</a></li><li><a href="../../galerie-des-schémas" class="internal">Galerie des schémas</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

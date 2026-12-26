@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Fiche Docker</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Fiche Docker"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-12-25T23:00:00.000Z"/><meta property="article:modified_time" content="2026-12-25T23:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Fiche Docker"/><meta name="twitter:description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support."/><meta property="og:description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support."/><meta property="og:image:alt" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/07---docker/r%C3%A9cap/fiche-docker"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/07---docker/r%C3%A9cap/fiche-docker"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/07---docker/r%C3%A9cap/fiche-docker"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Mode d’emploi L’essentiel du module, à savoir expliquer sans support."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/07---docker/récap/fiche-docker-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/07---docker/récap/fiche-docker-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/07---docker/récap/fiche-docker-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="07---docker/récap/fiche-docker" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-50" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-50" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../07---docker/">07 · Docker</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../07---docker/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Fiche Docker</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-25T23:00:00.000Z">26 déc. 2026</time><span>8 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#1-les-6-idées-à-retenir">1. Les 6 idées à retenir</a></li><li class="niveau-0"><a href="#2-machine-virtuelle-ou-conteneur">2. Machine virtuelle ou conteneur</a></li><li class="niveau-0"><a href="#3-le-cycle-de-vie-dun-conteneur">3. Le cycle de vie d’un conteneur</a></li><li class="niveau-0"><a href="#4-construire-une-image">4. Construire une image</a></li><li class="niveau-0"><a href="#5-garder-les-données">5. Garder les données</a></li><li class="niveau-0"><a href="#6-faire-communiquer">6. Faire communiquer</a></li><li class="niveau-0"><a href="#7-docker-compose">7. Docker Compose</a></li><li class="niveau-0"><a href="#8-diagnostiquer">8. Diagnostiquer</a></li><li class="niveau-0"><a href="#9-à-ne-pas-confondre">9. À ne pas confondre</a></li><li class="niveau-0"><a href="#10-teste-toi">10. Teste-toi</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Mode d’emploi</div></div><div class="callout-content">
+<p>L’essentiel du module, à savoir expliquer sans support. Le détail est dans la <a href="../../07---docker/récap/_synthese-conteneurisation" class="internal internal-link alias" data-slug="07---docker/récap/_synthese-conteneurisation">synthèse de la conteneurisation</a>, le <a href="../../07---docker/récap/_recap-docker" class="internal internal-link alias" data-slug="07---docker/récap/_recap-docker">récap Docker</a> et le <a href="../../07---docker/récap/_recap-docker-compose" class="internal internal-link alias" data-slug="07---docker/récap/_recap-docker-compose">récap Compose</a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="1-les-6-idées-à-retenir" data-heading="1. Les 6 idées à retenir"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Les 6 idées à retenir<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-les-6-idées-à-retenir" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ol"><ol>
+<li><strong>Un conteneur est un processus isolé</strong>, livré avec tout ce qu’il lui faut. Ce n’est pas une machine virtuelle : il partage le noyau de l’hôte.</li>
+<li><strong>Une image est le modèle</strong>, en lecture seule. Un conteneur est une instance de cette image qui tourne.</li>
+<li><strong>Un <code>Dockerfile</code> décrit l’image</strong> : on peut la reconstruire et la partager.</li>
+<li><strong>Un conteneur est jetable</strong> : ce qu’on modifie dedans disparaît avec lui. Les données durables vont dans un <strong>volume</strong>.</li>
+<li><strong>Rien n’est accessible de l’extérieur par défaut</strong> : un port se publie avec <code>-p</code>.</li>
+<li><strong>Compose décrit plusieurs conteneurs</strong> dans un seul fichier, sur une seule machine.</li>
+</ol></div>
+<div class="el-p"><p><strong>Pourquoi Docker ?</strong> Plusieurs applications sur un même serveur se gênent, par exemple si elles demandent deux versions d’une même bibliothèque. Docker les cloisonne, et la même image tourne à l’identique en développement, en test et en production.</p></div>
+<div class="el-h2"><h2 id="2-machine-virtuelle-ou-conteneur" data-heading="2. Machine virtuelle ou conteneur"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Machine virtuelle ou conteneur<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-machine-virtuelle-ou-conteneur" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Machine virtuelle</th><th>Conteneur</th></tr></thead><tbody><tr><td><strong>Contient</strong></td><td>un système complet, avec son noyau</td><td>l’application et ses dépendances</td></tr><tr><td><strong>Repose sur</strong></td><td>un hyperviseur</td><td>le noyau de l’hôte</td></tr><tr><td><strong>Poids</strong></td><td>des gigaoctets</td><td>souvent quelques dizaines ou centaines de Mo</td></tr><tr><td><strong>Démarrage</strong></td><td>long</td><td>presque immédiat</td></tr><tr><td><strong>À choisir pour</strong></td><td>une isolation forte, un autre système</td><td>des services, la CI/CD</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_synthese-conteneurisation#1-vm-vs-conteneur" class="internal internal-link alias" data-slug="07---docker/récap/_synthese-conteneurisation">VM ou conteneur</a>.</p></div>
+<div class="el-h2"><h2 data-heading="3. Le cycle de vie d'un conteneur" id="3-le-cycle-de-vie-dun-conteneur"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Le cycle de vie d’un conteneur<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-le-cycle-de-vie-dun-conteneur" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong><code>docker run</code></strong> crée et démarre → le conteneur tourne (<code>Up</code>) → <strong><code>docker stop</code></strong> l’arrête (<code>Exited</code>) → <strong><code>docker rm</code></strong> le supprime.</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">docker</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> run</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -d</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --name</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> web</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -p</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 8080:80</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -v</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> web_data:/usr/share/nginx/html</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nginx:1.27</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Option</th><th>Effet</th></tr></thead><tbody><tr><td><code>-d</code></td><td>tourne en arrière-plan</td></tr><tr><td><code>--name web</code></td><td>donne un nom</td></tr><tr><td><code>-p 8080:80</code></td><td>publie : port <strong>hôte</strong> 8080 → port <strong>conteneur</strong> 80</td></tr><tr><td><code>-v web_data:/chemin</code></td><td>monte un volume</td></tr><tr><td><code>-e CLE=valeur</code></td><td>définit une variable d’environnement</td></tr><tr><td><code>--network mon_reseau</code></td><td>rattache à un réseau</td></tr><tr><td><code>-it</code></td><td>garde un terminal interactif</td></tr></tbody></table></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Besoin</th><th>Commande</th></tr></thead><tbody><tr><td>Voir tous les conteneurs, même arrêtés</td><td><code>docker ps -a</code></td></tr><tr><td>Lire les logs en direct</td><td><code>docker logs -f web</code></td></tr><tr><td>Ouvrir un shell dedans</td><td><code>docker exec -it web sh</code></td></tr><tr><td>Lister les images</td><td><code>docker images</code></td></tr><tr><td>Télécharger une image</td><td><code>docker pull nginx:1.27</code></td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Un conteneur s’arrête quand son processus principal se termine.</strong> C’est pourquoi <code>docker run debian</code> passe aussitôt en <code>Exited</code> : son shell n’a rien à faire.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_recap-docker#2-conteneurs--le-cycle-de-vie" class="internal internal-link alias" data-slug="07---docker/récap/_recap-docker">le cycle de vie</a>.</p></div>
+<div class="el-h2"><h2 id="4-construire-une-image" data-heading="4. Construire une image"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Construire une image<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#4-construire-une-image" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="dockerfile" data-theme="github-light-high-contrast github-dark-default"><code data-language="dockerfile" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Image de base, avec une version précise</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">FROM</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> node:22-slim</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">WORKDIR</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> /app</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Les dépendances d'abord : cette couche reste en cache si elles ne changent pas</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">COPY</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> package*.json ./</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">RUN</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> npm ci --omit=dev</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Le code ensuite, car il change souvent</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">COPY</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> . .</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># Ne pas tourner en root</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">USER</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> node</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">EXPOSE</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> 3000</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">CMD</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> [</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;node&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;server.js&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">]</span></span></code></pre></figure></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">docker</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> build</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -t</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> mon-app:1.0</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span></span></code></pre></figure></div>
+<div class="el-p"><p>Le <code>.</code> final est le <strong>contexte</strong> : le dossier où Docker trouve les fichiers à copier.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Instruction</th><th>Rôle</th></tr></thead><tbody><tr><td><code>FROM</code></td><td>choisir l’image de base</td></tr><tr><td><code>COPY</code></td><td>copier des fichiers dans l’image</td></tr><tr><td><code>RUN</code></td><td>exécuter une commande <strong>pendant la construction</strong></td></tr><tr><td><code>ENV</code></td><td>définir une variable par défaut</td></tr><tr><td><code>EXPOSE</code></td><td><strong>documenter</strong> le port, sans le publier</td></tr><tr><td><code>CMD</code></td><td>donner la commande lancée <strong>au démarrage</strong></td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>Les couches</strong> : une image est un empilement. Docker garde chaque couche en cache ; dès qu’une change, toutes les suivantes sont reconstruites. D’où l’ordre : ce qui change peu en premier.</p></div>
+<div class="el-p"><p><strong>Une bonne image</strong> est :</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>épinglée</strong> : <code>postgres:16</code>, pas <code>postgres</code> ;</li>
+<li><span class="list-bullet"></span><strong>petite</strong> : base <code>slim</code>, <em>multi-stage</em> (on compile dans une étape, on ne garde que le résultat) ;</li>
+<li><span class="list-bullet"></span><strong>sans secret</strong> : un <code>.dockerignore</code> écarte <code>.git</code> et <code>.env</code> ;</li>
+<li><span class="list-bullet"></span><strong>non-root</strong> : l’instruction <code>USER</code>.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_synthese-conteneurisation#6-dockerfile--build-dimage" class="internal internal-link alias" data-slug="07---docker/récap/_synthese-conteneurisation">le Dockerfile</a>.</p></div>
+<div class="el-h2"><h2 id="5-garder-les-données" data-heading="5. Garder les données"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Garder les données<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#5-garder-les-données" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Volume nommé</th><th>Bind mount</th></tr></thead><tbody><tr><td><strong>Syntaxe</strong></td><td><code>db_data:/var/lib/mysql</code></td><td><code>./html:/usr/share/nginx/html</code></td></tr><tr><td><strong>Emplacement</strong></td><td>géré par Docker</td><td>un dossier de l’hôte, visible</td></tr><tr><td><strong>Usage</strong></td><td>données d’une base</td><td>configuration, contenu web, développement</td></tr></tbody></table></div></div>
+<div class="el-p"><p><code>docker rm</code> ne supprime pas un volume nommé. Pour l’effacer, il faut le demander : <code>docker volume rm &lt;nom></code>.</p></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_synthese-conteneurisation#5-volumes--persistance" class="internal internal-link alias" data-slug="07---docker/récap/_synthese-conteneurisation">les volumes</a>.</p></div>
+<div class="el-h2"><h2 id="6-faire-communiquer" data-heading="6. Faire communiquer"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Faire communiquer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#6-faire-communiquer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Depuis l’hôte</strong> : seulement si le port est publié (<code>-p hôte:conteneur</code>).</li>
+<li><span class="list-bullet"></span><strong>Entre conteneurs</strong> : sur un même réseau créé par toi ou par Compose, ils se joignent par leur <strong>nom</strong>. Publier un port est inutile.</li>
+<li><span class="list-bullet"></span><strong><code>localhost</code> dans un conteneur désigne ce conteneur</strong>, pas l’hôte ni le voisin. Un backend joint donc sa base par <code>db</code>, pas par <code>localhost</code>.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_recap-docker#8-réseaux-entre-conteneurs" class="internal internal-link alias" data-slug="07---docker/récap/_recap-docker">les réseaux</a>.</p></div>
+<div class="el-h2"><h2 id="7-docker-compose" data-heading="7. Docker Compose"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Docker Compose<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#7-docker-compose" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light-high-contrast github-dark-default"><code data-language="yaml" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">services</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  web</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    build</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">.</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                       # construit l'image depuis le Dockerfile</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    ports</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">      - </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;8080:3000&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                # hôte:conteneur</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    environment</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      DB_HOST</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">db</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                  # le nom du service sert d'adresse</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      DB_PASSWORD</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">${DB_PASSWORD}</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">  # lu dans le fichier .env</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    depends_on</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      db</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">        condition</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">service_healthy</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"> # attend que la base réponde</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    restart</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">unless-stopped</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  db</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    image</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">postgres:16</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    environment</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      POSTGRES_PASSWORD</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">${DB_PASSWORD}</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    volumes</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">      - </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">db_data:/var/lib/postgresql/data</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">    healthcheck</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      test</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: [</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;CMD-SHELL&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">, </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;pg_isready -U postgres&quot;</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">]</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      interval</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">5s</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">      retries</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">: </span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value">5</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">volumes</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#024C1A;--shiki-dark:#7EE787;" data-token-type="tag">  db_data</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">:                         </span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># un volume nommé se déclare ici</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Effet</th></tr></thead><tbody><tr><td><code>docker compose up -d</code></td><td>démarre tout en arrière-plan</td></tr><tr><td><code>docker compose up -d --build</code></td><td>reconstruit les images avant de démarrer</td></tr><tr><td><code>docker compose ps -a</code></td><td>montre l’état des conteneurs du projet</td></tr><tr><td><code>docker compose logs -f web</code></td><td>suit les logs d’un service</td></tr><tr><td><code>docker compose exec web sh</code></td><td>ouvre un shell dans un service</td></tr><tr><td><code>docker compose down</code></td><td>supprime conteneurs et réseau, <strong>garde</strong> les volumes</td></tr><tr><td><code>docker compose down -v</code></td><td>supprime <strong>aussi</strong> les volumes : données perdues</td></tr></tbody></table></div></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong><code>depends_on</code> seul</strong> attend que le conteneur démarre, pas que le service réponde. Le <code>healthcheck</code> comble ce manque.</li>
+<li><span class="list-bullet"></span><strong><code>restart</code></strong> : <code>no</code> (par défaut), <code>on-failure</code>, <code>always</code>, <code>unless-stopped</code>.</li>
+<li><span class="list-bullet"></span><strong><code>.env</code></strong> est lu automatiquement pour remplacer les <code>${…}</code>. Il ne va pas dans Git.</li>
+</ul></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_recap-docker-compose#2-le-fichier-docker-composeyml" class="internal internal-link alias" data-slug="07---docker/récap/_recap-docker-compose">le fichier Compose</a> et <a href="../../07---docker/récap/_synthese-conteneurisation#8-compose-avancé" class="internal internal-link alias" data-slug="07---docker/récap/_synthese-conteneurisation">Compose avancé</a>.</p></div>
+<div class="el-h2"><h2 id="8-diagnostiquer" data-heading="8. Diagnostiquer"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Diagnostiquer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#8-diagnostiquer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Dans l’ordre : <code>docker ps -a</code> (tourne-t-il ?), <code>docker logs &lt;nom></code> (que dit-il ?), puis <code>docker exec</code> (que voit-on de l’intérieur ?).</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Symptôme</th><th>Cause probable</th><th>Solution</th></tr></thead><tbody><tr><td><code>Exited</code> tout de suite</td><td>le processus principal s’est terminé ou a planté</td><td>lire les logs</td></tr><tr><td><code>port is already allocated</code></td><td>port de l’hôte déjà pris</td><td>changer le port de gauche</td></tr><tr><td><code>connection refused</code> depuis l’hôte</td><td>port non publié, ou service pas encore prêt</td><td>vérifier <code>-p</code>, puis les logs</td></tr><tr><td>Le backend ne joint pas la base</td><td>il cherche <code>localhost</code></td><td>utiliser le nom du service</td></tr><tr><td><code>COPY</code> ne trouve pas un fichier</td><td>fichier hors du contexte ou ignoré</td><td>le placer dans le dossier du build</td></tr><tr><td>Tout casse sans changement de ta part</td><td>image non épinglée</td><td>fixer la version</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Pour approfondir : <a href="../../07---docker/récap/_synthese-conteneurisation#10-️-toutes-les-erreurs-rencontrées-vécu-en-tp" class="internal internal-link alias" data-slug="07---docker/récap/_synthese-conteneurisation">les erreurs rencontrées</a>.</p></div>
+<div class="el-h2"><h2 id="9-à-ne-pas-confondre" data-heading="9. À ne pas confondre"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. À ne pas confondre<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#9-à-ne-pas-confondre" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th></th><th>Premier</th><th>Second</th></tr></thead><tbody><tr><td>Image / conteneur</td><td>le modèle</td><td>l’instance qui tourne</td></tr><tr><td><code>build</code> / <code>run</code></td><td>crée une image</td><td>crée et démarre un conteneur</td></tr><tr><td><code>run</code> / <code>start</code></td><td>nouveau conteneur</td><td>conteneur existant relancé</td></tr><tr><td><code>run</code> / <code>exec</code></td><td>nouveau conteneur</td><td>commande dans un conteneur qui tourne</td></tr><tr><td><code>rm</code> / <code>rmi</code></td><td>supprime un conteneur</td><td>supprime une image</td></tr><tr><td><code>RUN</code> / <code>CMD</code></td><td>à la construction</td><td>au démarrage</td></tr><tr><td><code>EXPOSE</code> / <code>-p</code></td><td>documente le port</td><td>le publie sur l’hôte</td></tr><tr><td><code>down</code> / <code>down -v</code></td><td>garde les volumes</td><td>les supprime</td></tr><tr><td>Compose / Kubernetes</td><td>une machine</td><td>un cluster de machines</td></tr></tbody></table></div></div>
+<div class="el-h2"><h2 id="10-teste-toi" data-heading="10. Teste-toi"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10. Teste-toi<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#10-teste-toi" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Réponds à voix haute, puis ouvre la réponse.</p></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 1 : Quelle différence entre un conteneur et une machine virtuelle ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>La machine virtuelle embarque un système complet avec son noyau, au-dessus d’un hyperviseur. Le conteneur partage le noyau de l’hôte et n’embarque que l’application et ses dépendances : il est plus léger et démarre plus vite.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 2 : Et entre une image et un conteneur ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>L’image est un modèle en lecture seule. Le conteneur est une instance de cette image ; on peut en lancer plusieurs à partir de la même.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 3 : Pourquoi un conteneur passe-t-il en <code>Exited</code> ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Son processus principal s’est terminé, normalement ou sur une erreur. <code>docker logs</code> donne la raison.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 4 : Que signifie <code>-p 8080:80</code> ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Le port 8080 de l’hôte mène au port 80 du conteneur. L’hôte est toujours à gauche.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 5 : Pourquoi copier <code>package.json</code> avant le reste du code ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Pour profiter du cache : tant que les dépendances ne changent pas, Docker ne les réinstalle pas à chaque modification du code.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 6 : Quelle différence entre <code>RUN</code> et <code>CMD</code> ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p><code>RUN</code> s’exécute pendant la construction et modifie l’image. <code>CMD</code> indique la commande à lancer au démarrage du conteneur.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 7 : Volume nommé ou bind mount pour une base de données ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Un volume nommé : Docker le gère et il survit à la suppression du conteneur. Le bind mount convient mieux à la configuration ou au code en développement.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 8 : Un backend dans Compose ne joint pas sa base sur <code>localhost</code>. Pourquoi ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Dans un conteneur, <code>localhost</code> désigne ce conteneur. Il faut utiliser le nom du service, par exemple <code>db</code>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 9 : <code>depends_on</code> garantit-il que la base est prête ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Non, seulement qu’elle est démarrée avant. Il faut un <code>healthcheck</code> et <code>condition: service_healthy</code>.</p>
+</div></div></div>
+<div class="el-div"><div class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Question 10 : Pourquoi épingler la version d’une image ?</div><div class="fold-callout-icon callout-fold is-collapsed"></div></div><div class="callout-content">
+<p>Sans version, on reçoit <code>latest</code>, qui change dans le temps. Une version précise évite qu’une mise à jour casse l’application sans prévenir.</p>
+</div></div></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/docker" class="internal tag-link">docker</a></li><li><a href="../../tags/docker-compose" class="internal tag-link">docker-compose</a></li><li><a href="../../tags/conteneurs" class="internal tag-link">conteneurs</a></li><li><a href="../../tags/fiche" class="internal tag-link">fiche</a></li><li><a href="../../tags/revision" class="internal tag-link">revision</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#1-les-6-idées-à-retenir" data-for="1-les-6-idées-à-retenir">1. Les 6 idées à retenir</a></li><li class="depth-0"><a href="#2-machine-virtuelle-ou-conteneur" data-for="2-machine-virtuelle-ou-conteneur">2. Machine virtuelle ou conteneur</a></li><li class="depth-0"><a href="#3-le-cycle-de-vie-dun-conteneur" data-for="3-le-cycle-de-vie-dun-conteneur">3. Le cycle de vie d’un conteneur</a></li><li class="depth-0"><a href="#4-construire-une-image" data-for="4-construire-une-image">4. Construire une image</a></li><li class="depth-0"><a href="#5-garder-les-données" data-for="5-garder-les-données">5. Garder les données</a></li><li class="depth-0"><a href="#6-faire-communiquer" data-for="6-faire-communiquer">6. Faire communiquer</a></li><li class="depth-0"><a href="#7-docker-compose" data-for="7-docker-compose">7. Docker Compose</a></li><li class="depth-0"><a href="#8-diagnostiquer" data-for="8-diagnostiquer">8. Diagnostiquer</a></li><li class="depth-0"><a href="#9-à-ne-pas-confondre" data-for="9-à-ne-pas-confondre">9. À ne pas confondre</a></li><li class="depth-0"><a href="#10-teste-toi" data-for="10-teste-toi">10. Teste-toi</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../05---backend/récap/fiche-backend" class="internal">Fiche Backend</a></li><li><a href="../../07---docker/" class="internal">07 · Docker</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>

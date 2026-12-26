@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>Git - Guide complet</title><meta charset="utf-8"/><link rel="preload" href="../../index-d69901e5.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="Formation DevOps"/><meta property="og:title" content="Git - Guide complet"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2026-10-11T22:00:00.000Z"/><meta property="article:modified_time" content="2026-10-11T22:00:00.000Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Git - Guide complet"/><meta name="twitter:description" content="Contexte Récap Git — La Capsule (J3)."/><meta property="og:description" content="Contexte Récap Git — La Capsule (J3)."/><meta property="og:image:alt" content="Contexte Récap Git — La Capsule (J3)."/><meta property="twitter:domain" content="alexpluch.github.io/devops-notes-site"/><meta property="og:url" content="https://alexpluch.github.io/devops-notes-site/02---git/r%C3%A9cap/_r%C3%A9cap-git"/><meta property="twitter:url" content="https://alexpluch.github.io/devops-notes-site/02---git/r%C3%A9cap/_r%C3%A9cap-git"/><link rel="canonical" href="https://alexpluch.github.io/devops-notes-site/02---git/r%C3%A9cap/_r%C3%A9cap-git"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Contexte Récap Git — La Capsule (J3)."/><meta name="generator" content="Quartz"/><link href="../../index-d69901e5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-ed541eba.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4a0d8944.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-7e69547a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-4d4dbeb3.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://alexpluch.github.io/devops-notes-site/02---git/récap/_récap-git-og-image.webp"/><meta property="og:image:url" content="https://alexpluch.github.io/devops-notes-site/02---git/récap/_récap-git-og-image.webp"/><meta name="twitter:image" content="https://alexpluch.github.io/devops-notes-site/02---git/récap/_récap-git-og-image.webp"/><meta property="og:image:type" content="image/webp"/><link rel="stylesheet" href="../../static/fonts/quartz-fonts.css"/></head><body data-slug="02---git/récap/_récap-git" data-basepath="/devops-notes-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">Formation DevOps</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-21" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-21" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Accueil</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../02---git/">02 · Git</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../02---git/récap/">Récap</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Git - Guide complet</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-10-11T22:00:00.000Z">12 oct. 2026</time><span>13 min de lecture</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><details class="sommaire-mobile"><summary>Sommaire</summary><ul><li class="niveau-0"><a href="#sommaire">Sommaire</a></li><li class="niveau-0"><a href="#pourquoi-git-">Pourquoi Git ?</a></li><li class="niveau-1"><a href="#les-4-questions-de-git">Les 4 questions de Git</a></li><li class="niveau-0"><a href="#setup-initial">Setup initial</a></li><li class="niveau-0"><a href="#workflow-local">Workflow local</a></li><li class="niveau-1"><a href="#1-sélectionner-les-fichiers">1. Sélectionner les fichiers</a></li><li class="niveau-1"><a href="#2-vérifier">2. Vérifier</a></li><li class="niveau-1"><a href="#3-enregistrer">3. Enregistrer</a></li><li class="niveau-0"><a href="#consulter-lhistorique">Consulter l’historique</a></li><li class="niveau-0"><a href="#dépôt-distant">Dépôt distant</a></li><li class="niveau-1"><a href="#créer-et-connecter">Créer et connecter</a></li><li class="niveau-1"><a href="#cloner-un-projet">Cloner un projet</a></li><li class="niveau-0"><a href="#branches">Branches</a></li><li class="niveau-0"><a href="#fusionner-merge">Fusionner (merge)</a></li><li class="niveau-1"><a href="#workflow-complet">Workflow complet</a></li><li class="niveau-0"><a href="#conflits">Conflits</a></li><li class="niveau-1"><a href="#environnement-de-production">Environnement de production</a></li><li class="niveau-0"><a href="#annuler-des-commits-exercice-undoing-things">Annuler des commits (exercice Undoing Things)</a></li><li class="niveau-1"><a href="#les-3-modes-de-git-reset">Les 3 modes de git reset</a></li><li class="niveau-1"><a href="#annuler-en-local-sans-supprimer-le-fichier">Annuler en local sans supprimer le fichier</a></li><li class="niveau-1"><a href="#annuler-un-commit-ancien-précis--git-revert">Annuler un commit ancien précis : git revert</a></li><li class="niveau-1"><a href="#annuler-un-commit-sur-le-dépôt-distant">Annuler un commit sur le dépôt distant</a></li><li class="niveau-0"><a href="#récupérer-un-commit-précis-cherry-pick">Récupérer un commit précis (cherry-pick)</a></li><li class="niveau-0"><a href="#logs-lisibles-exercice-pretty-logs">Logs lisibles (exercice Pretty Logs)</a></li><li class="niveau-1"><a href="#filtrer">Filtrer</a></li><li class="niveau-1"><a href="#format-coloré-et-simplifié">Format coloré et simplifié</a></li><li class="niveau-0"><a href="#modifier-un-commit-rebase-interactif">Modifier un commit (rebase interactif)</a></li><li class="niveau-0"><a href="#erreurs-fréquentes">Erreurs fréquentes</a></li><li class="niveau-0"><a href="#pièges-du-qcm">Pièges du QCM</a></li><li class="niveau-0"><a href="#pense-bête">Pense-bête</a></li><li class="niveau-1"><a href="#commandes-locales">Commandes locales</a></li><li class="niveau-1"><a href="#annuler--réécrire">Annuler / réécrire</a></li><li class="niveau-1"><a href="#branches-1">Branches</a></li><li class="niveau-1"><a href="#distant">Distant</a></li><li class="niveau-0"><a href="#concepts-clés">Concepts clés</a></li><li class="niveau-0"><a href="#à-éviter">À éviter</a></li><li class="niveau-0"><a href="#ressources">Ressources</a></li></ul></details><div class="el-div"><div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Contexte</div></div><div class="callout-content">
+<p>Récap Git — <a href="../../" class="internal internal-link" data-slug="index">La Capsule</a> (J3). Bases + exercices <strong>Undoing Things</strong> (annuler, revert, cherry-pick) et <strong>Pretty Logs</strong> (git log formaté, rebase interactif). Voir aussi <a href="../../02---git/cours/démarrer-avec-git" class="internal internal-link" data-slug="02---git/cours/démarrer-avec-git">Démarrer avec Git</a> (cours), <span class="non-publiee" title="Note non publiée sur ce site">Flashcards Git</span> (révision), <a href="../../01---terminal--and--scripting/cours/manipulation-avancée-de-l'historique" class="internal internal-link" data-slug="01---terminal--and--scripting/cours/manipulation-avancée-de-l'historique">Manipulation avancée de l'historique</a>.</p>
+</div></div></div>
+<div class="el-h2"><h2 id="sommaire" data-heading="Sommaire"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Sommaire<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#sommaire" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><a href="#pourquoi-git-" class="internal internal-link alias">Pourquoi Git ?</a></li>
+<li><span class="list-bullet"></span><a href="#setup-initial" class="internal internal-link alias">Setup initial</a></li>
+<li><span class="list-bullet"></span><a href="#workflow-local" class="internal internal-link alias">Workflow local</a></li>
+<li><span class="list-bullet"></span><a href="#consulter-lhistorique" class="internal internal-link alias">Consulter l'historique</a></li>
+<li><span class="list-bullet"></span><a href="#d%C3%A9p%C3%B4t-distant" class="internal internal-link alias">Dépôt distant</a></li>
+<li><span class="list-bullet"></span><a href="#branches" class="internal internal-link alias">Branches</a></li>
+<li><span class="list-bullet"></span><a href="#fusionner-merge" class="internal internal-link alias">Fusionner (merge)</a></li>
+<li><span class="list-bullet"></span><a href="#conflits" class="internal internal-link alias">Conflits</a></li>
+<li><span class="list-bullet"></span><a href="#annuler-des-commits-exercice-undoing-things" class="internal internal-link alias">Annuler des commits (exercice Undoing Things)</a></li>
+<li><span class="list-bullet"></span><a href="#r%C3%A9cup%C3%A9rer-un-commit-pr%C3%A9cis-cherry-pick" class="internal internal-link alias">Récupérer un commit précis (cherry-pick)</a></li>
+<li><span class="list-bullet"></span><a href="#logs-lisibles-exercice-pretty-logs" class="internal internal-link alias">Logs lisibles (exercice Pretty Logs)</a></li>
+<li><span class="list-bullet"></span><a href="#modifier-un-commit-rebase-interactif" class="internal internal-link alias">Modifier un commit (rebase interactif)</a></li>
+<li><span class="list-bullet"></span><a href="#erreurs-fr%C3%A9quentes" class="internal internal-link alias">Erreurs fréquentes</a></li>
+<li><span class="list-bullet"></span><a href="#pi%C3%A8ges-du-qcm" class="internal internal-link alias">Pièges du QCM</a></li>
+<li><span class="list-bullet"></span><a href="#pense-b%C3%AAte" class="internal internal-link alias">Pense-bête</a></li>
+</ul></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="pourquoi-git-" data-heading="Pourquoi Git ?"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pourquoi Git ?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pourquoi-git-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Problème</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>Les projets deviennent complexes avec le temps</li>
+<li><span class="list-bullet"></span>Difficile de suivre les modifications</li>
+<li><span class="list-bullet"></span>Impossible de revenir à une version antérieure</li>
+<li><span class="list-bullet"></span>Collaboration en équipe = conflits</li>
+</ul></div>
+<div class="el-p"><p><strong>Solution : Git</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Versioning</strong> : suivi de l’évolution des fichiers</li>
+<li><span class="list-bullet"></span><strong>Historique</strong> : retour à n’importe quelle version</li>
+<li><span class="list-bullet"></span><strong>Traçabilité</strong> : qui, quand, quoi, pourquoi</li>
+<li><span class="list-bullet"></span><strong>Collaboration</strong> : travail en équipe sans conflits</li>
+</ul></div>
+<div class="el-h3"><h3 id="les-4-questions-de-git" data-heading="Les 4 questions de Git"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les 4 questions de Git<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-4-questions-de-git" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Question</th><th>Exemple</th></tr></thead><tbody><tr><td><strong>Qui ?</strong></td><td>Alice Dupont</td></tr><tr><td><strong>Quand ?</strong></td><td>23/09/2026 14:30</td></tr><tr><td><strong>Quoi ?</strong></td><td>Ajout fonction login</td></tr><tr><td><strong>Pourquoi ?</strong></td><td>Améliorer la sécurité</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Image mentale</div></div><div class="callout-content">
+<p>Git est un <strong>gestionnaire de chronologies</strong>. Un commit est une « photo » du projet à un instant T. Annuler un commit, c’est revenir à une photo antérieure.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="setup-initial" data-heading="Setup initial"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Setup initial<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#setup-initial" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --version</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # vérifier l'installation</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">pwd</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                  # vérifier sa position</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">cd</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> /chemin/projet</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # aller dans le projet</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> init</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">             # initialiser le dépôt</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Warning</div></div><div class="callout-content">
+<p>Toujours se placer <strong>dans le dossier du projet</strong> avant <code>git init</code>.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="workflow-local" data-heading="Workflow local"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Workflow local<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#workflow-local" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart LR\n  W[\&quot;Répertoire de travail&lt;br/>(fichiers modifiés)\&quot;] -- \&quot;git add\&quot; --> S[\&quot;Index / staging&lt;br/>(prêt à commiter)\&quot;]\n  S -- \&quot;git commit\&quot; --> L[\&quot;Dépôt local&lt;br/>(historique)\&quot;]\n  L -- \&quot;git push\&quot; --> R[\&quot;Dépôt distant&lt;br/>(GitHub / GitLab)\&quot;]\n  R -- \&quot;git fetch\&quot; --> L\n  R -- \&quot;git pull = fetch + merge\&quot; --> W&quot;">flowchart LR
+  W[&quot;Répertoire de travail&lt;br/>(fichiers modifiés)&quot;] -- &quot;git add&quot; --> S[&quot;Index / staging&lt;br/>(prêt à commiter)&quot;]
+  S -- &quot;git commit&quot; --> L[&quot;Dépôt local&lt;br/>(historique)&quot;]
+  L -- &quot;git push&quot; --> R[&quot;Dépôt distant&lt;br/>(GitHub / GitLab)&quot;]
+  R -- &quot;git fetch&quot; --> L
+  R -- &quot;git pull = fetch + merge&quot; --> W</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-h3"><h3 id="1-sélectionner-les-fichiers" data-heading="1. Sélectionner les fichiers"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Sélectionner les fichiers<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#1-sélectionner-les-fichiers" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nomFichier.py</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # un fichier</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">               # tous les fichiers</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="2-vérifier" data-heading="2. Vérifier"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Vérifier<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#2-vérifier" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> status</span></span></code></pre></figure></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>🔴 <strong>Rouge</strong> : modifié, non ajouté (pas dans le prochain commit)</li>
+<li><span class="list-bullet"></span>🟢 <strong>Vert</strong> : prêt pour le commit (<em>staged</em>)</li>
+</ul></div>
+<div class="el-h3"><h3 id="3-enregistrer" data-heading="3. Enregistrer"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Enregistrer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#3-enregistrer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Description du changement&quot;</span></span></code></pre></figure></div>
+<div class="el-p"><p>Exemples de messages : <code>First commit</code>, <code>Ajout fonction login</code>, <code>Fix bug connexion</code>, <code>Refactoring code</code>.</p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Prends l’habitude de <a href="../../02---git/récap/conventional-commits" class="internal internal-link" data-slug="02---git/récap/conventional-commits">Conventional Commits</a></div></div><div class="callout-content">
+<p>Un message normalisé (<code>feat: add login form</code>, <code>fix: handle empty password</code>, <code>ci: add unit-tests job</code>) se lit plus vite, s’exploite par des outils et se contrôle avec un hook local.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 data-heading="Consulter l'historique" id="consulter-lhistorique"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Consulter l’historique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#consulter-lhistorique" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">               # tout l'historique (quitter avec q)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> show</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> COMMIT_ID</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # détails d'un commit</span></span></code></pre></figure></div>
+<div class="el-p"><p><code>git log</code> affiche : hash SHA-1, auteur + email, date, message.<br/>
+<code>git show</code> affiche en plus les fichiers modifiés, code supprimé (🔴) et ajouté (🟢).</p></div>
+<div class="el-p"><p>Voir aussi <a href="#logs-lisibles-exercice-pretty-logs" class="internal internal-link alias">Logs lisibles (exercice Pretty Logs)</a> pour les filtres et formats.</p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="dépôt-distant" data-heading="Dépôt distant"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Dépôt distant<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#dépôt-distant" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Pourquoi ?</strong> Sauvegarde cloud, partage avec l’équipe, accès depuis n’importe où, historique en ligne.</p></div>
+<div class="el-h3"><h3 id="créer-et-connecter" data-heading="Créer et connecter"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Créer et connecter<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#créer-et-connecter" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-ol"><ol>
+<li>Créer un repository sur GitHub ou GitLab</li>
+<li>Copier l’URL</li>
+<li>Connecter :</li>
+</ol></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> remote</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> origin</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://github.com/user/repo.git</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> push</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> origin</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> main</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # ou: git push -u origin main (mémorise la branche)</span></span></code></pre></figure></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><code>origin</code> : nom du dépôt distant (convention)</li>
+<li><span class="list-bullet"></span><code>main</code> : branche envoyée</li>
+</ul></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Ordre pour envoyer ses fichiers</div></div><div class="callout-content">
+<p><code>git add .</code> → <code>git commit -m &quot;...&quot;</code> → <code>git remote add origin URL</code> → <code>git push origin main</code></p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><code>git init</code> est un <strong>prérequis</strong> (dossier pas encore un dépôt), mais ne prépare aucun fichier : sans <code>git add</code>, le commit est vide (« nothing added to commit »).</li>
+<li><span class="list-bullet"></span><code>git push</code> avant <code>git remote add origin</code> échoue : <code>origin</code> n’existe pas encore.</li>
+<li><span class="list-bullet"></span><code>git commit</code> = <strong>local uniquement</strong>. Rien n’arrive sur GitHub sans <code>git push</code>.</li>
+</ul>
+</div></div></div>
+<div class="el-h3"><h3 id="cloner-un-projet" data-heading="Cloner un projet"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Cloner un projet<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#cloner-un-projet" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> clone</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://github.com/facebook/react.git</span></span></code></pre></figure></div>
+<div class="el-p"><p>Récupère tout le projet, l’historique complet, et crée le dépôt local.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Ce que <code>git clone</code> permet / ne permet pas</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>✅ Copier un dépôt distant (GitHub/GitLab) en local</li>
+<li><span class="list-bullet"></span>✅ Dupliquer un dépôt <strong>local</strong> : <code>git clone /chemin/vers/depot</code></li>
+<li><span class="list-bullet"></span>✅ Récupérer tout l’historique (consultable ensuite avec <code>git log</code>)</li>
+<li><span class="list-bullet"></span>❌ <strong>Restaurer une version antérieure</strong> : le clone copie l’état <em>actuel</em>. Pour revenir en arrière : <code>git checkout &lt;commit></code>, <code>git reset</code> ou <code>git revert</code>.</li>
+</ul>
+</div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">main ou master ?</div></div><div class="callout-content">
+<p>Le cours utilise <code>main</code>, mais les repos des exercices La Capsule utilisent <code>master</code>. Vérifier avec <code>git branch</code>.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="branches" data-heading="Branches"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Branches<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#branches" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Pourquoi ?</strong> Développer sans risque pour le code principal, isoler les modifications, travailler en parallèle, tester avant de fusionner.</p></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;gitGraph\n  commit id: \&quot;init\&quot;\n  commit id: \&quot;v1\&quot;\n  branch \&quot;feature/login\&quot;\n  checkout \&quot;feature/login\&quot;\n  commit id: \&quot;form\&quot;\n  commit id: \&quot;validation\&quot;\n  checkout main\n  merge \&quot;feature/login\&quot;\n  commit id: \&quot;release\&quot;&quot;">gitGraph
+  commit id: &quot;init&quot;
+  commit id: &quot;v1&quot;
+  branch &quot;feature/login&quot;
+  checkout &quot;feature/login&quot;
+  commit id: &quot;form&quot;
+  commit id: &quot;validation&quot;
+  checkout main
+  merge &quot;feature/login&quot;
+  commit id: &quot;release&quot;</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> branch</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                    # lister (* = branche active)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> branch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">        # créer</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> checkout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # changer</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> checkout</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -b</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">   # créer ET changer</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Important</div></div><div class="callout-content">
+<p>Un commit s’applique <strong>uniquement à la branche active</strong>. Les branches sont indépendantes.</p>
+</div></div></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">À quoi servent (ou non) les branches</div></div><div class="callout-content">
+<p>✅ Gérer plus facilement les <strong>évolutions</strong> d’un projet (isoler une fonctionnalité ou un correctif).<br/>
+❌ Pas des sauvegardes (→ commits + dépôt distant), ❌ pas un moyen d’envoyer le projet à d’autres (→ <code>git push</code>), ❌ ne regroupent pas plusieurs projets (une branche vit <strong>dans</strong> un dépôt).</p>
+</div></div></div>
+<div class="el-p"><p><strong>Équivalents modernes</strong> (Git ≥ 2.23) :</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> switch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">       # = git checkout nom_branche</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> switch</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -c</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">    # = git checkout -b nom_branche</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><code>git checkout nom</code> = se <strong>positionner sur</strong> la branche <code>nom</code> (la branche doit exister).</div></div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="fusionner-merge" data-heading="Fusionner (merge)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Fusionner (merge)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#fusionner-merge" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> checkout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> main</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">              # 1. se placer sur la branche principale</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> merge</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">          # 2. fusionner</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> branch</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -d</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> nom_branche</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # 3. supprimer la branche (optionnel)</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Règles du merge</div></div><div class="callout-content">
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span><code>git merge X</code> fusionne <code>X</code> <strong>dans la branche courante</strong>. Depuis <code>main</code> : <code>git merge test</code> (et non <code>git merge main</code>).</li>
+<li><span class="list-bullet"></span>Ordre logique : <strong>cible → intégration → nettoyage</strong>. Supprimer avant de fusionner fait perdre les commits ; fusionner avant de se placer sur la cible n’a pas de sens.</li>
+<li><span class="list-bullet"></span><code>git branch -d</code> refuse si la branche n’est pas fusionnée ; <code>git branch -D</code> force (⚠️ perte des commits non fusionnés).</li>
+<li><span class="list-bullet"></span>On ne peut pas supprimer la branche <strong>sur laquelle on se trouve</strong> : basculer d’abord (<code>git switch main</code>).</li>
+</ul>
+</div></div></div>
+<div class="el-h3"><h3 id="workflow-complet" data-heading="Workflow complet"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Workflow complet<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#workflow-complet" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> checkout</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -b</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> feature/login</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> &amp;&amp; </span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Add login form&quot;</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation"> &amp;&amp; </span><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Add validation&quot;</span></span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># tester</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> checkout</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> main</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> merge</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> feature/login</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> branch</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -d</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> feature/login</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> push</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> origin</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> main</span></span></code></pre></figure></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="conflits" data-heading="Conflits"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Conflits<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#conflits" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><strong>Cause</strong> : deux branches modifient les <strong>mêmes lignes</strong>.</p></div>
+<div class="el-div"><div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Nuance</div></div><div class="callout-content">
+<p>Modifier le <strong>même fichier</strong> à des endroits différents ne crée pas de conflit : Git fusionne automatiquement. Le conflit apparaît lors d’un <code>merge</code> quand les mêmes lignes (ou des lignes adjacentes) ont été modifiées différemment. Deux branches ne peuvent pas porter le même nom, et une branche inutilisée ne crée aucun conflit.</p>
+</div></div></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="python" data-theme="github-light-high-contrast github-dark-default"><code data-language="python" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">def</span><span style="--shiki-light:#622CBC;--shiki-dark:#D2A8FF;" data-token-type="function"> login</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;" data-token-type="punctuation">():</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">    &lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> HEAD</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">    return</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Login v1&quot;</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">    =======</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="keyword">    return</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Login v2&quot;</span></span>
+<span data-line><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">    >>>>>>></span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;"> feature</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">/</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">i18n</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Résoudre</strong></p></div>
+<div class="el-ol"><ol>
+<li>Identifier les sections (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>>>>>>>></code>)</li>
+<li>Décider quel code garder</li>
+<li>Supprimer les marqueurs</li>
+<li>Valider :</li>
+</ol></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Resolve merge conflict&quot;</span></span></code></pre></figure></div>
+<div class="el-p"><p><strong>Éviter les conflits</strong> : communiquer, branches courtes, fusionner régulièrement, pas plusieurs devs sur la même fonction.</p></div>
+<div class="el-h3"><h3 id="environnement-de-production" data-heading="Environnement de production"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Environnement de production<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#environnement-de-production" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><pre><code>main (production)
+├─ feature/login
+├─ fix/bug-connexion
+└─ translate
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Rôle</th><th>Permissions</th></tr></thead><tbody><tr><td>Développeur</td><td>Créer branches, commit, push</td></tr><tr><td>Reviewer</td><td>Examiner le code, commenter</td></tr><tr><td>Lead</td><td>Fusionner, release</td></tr><tr><td>Admin</td><td>Tout</td></tr></tbody></table></div></div>
+<div class="el-p"><p>Mise en production : <code>Branche feature → Tests ✅ → Review ✅ → Merge vers main → Deploy</code></p></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="annuler-des-commits-exercice-undoing-things" data-heading="Annuler des commits (exercice Undoing Things)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Annuler des commits (exercice Undoing Things)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#annuler-des-commits-exercice-undoing-things" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-div"><div class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Principe</div></div><div class="callout-content">
+<p>Deux contextes : <strong>en local</strong> (sans impact sur les dépôts distants) et <strong>sur un dépôt distant</strong> (impact global, précautions).<br/>
+Avant toute annulation, vérifier : d’autres développeurs travaillent-ils sur la branche ? Faut-il conserver l’historique ?</p>
+</div></div></div>
+<div class="el-pre"><div class="mermaid-diagram"><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><div class="mermaid" data-clipboard="&quot;flowchart TD\n  Q{\&quot;Le commit est-il déjà poussé / partagé ?\&quot;}\n  Q -- \&quot;non (local)\&quot; --> L{\&quot;Que faire des fichiers ?\&quot;}\n  L -- \&quot;les garder, déjà stagés\&quot; --> S[\&quot;git reset --soft HEAD~1\&quot;]\n  L -- \&quot;les garder, non stagés\&quot; --> M[\&quot;git reset HEAD~1\&quot;]\n  L -- \&quot;tout jeter\&quot; --> H[\&quot;git reset --hard HEAD~1\&quot;]\n  Q -- \&quot;oui\&quot; --> RV[\&quot;git revert ID puis git push\&quot;]\n  H -. \&quot;oups\&quot; .-> RF[\&quot;git reflog puis git reset ID\&quot;]&quot;">flowchart TD
+  Q{&quot;Le commit est-il déjà poussé / partagé ?&quot;}
+  Q -- &quot;non (local)&quot; --> L{&quot;Que faire des fichiers ?&quot;}
+  L -- &quot;les garder, déjà stagés&quot; --> S[&quot;git reset --soft HEAD~1&quot;]
+  L -- &quot;les garder, non stagés&quot; --> M[&quot;git reset HEAD~1&quot;]
+  L -- &quot;tout jeter&quot; --> H[&quot;git reset --hard HEAD~1&quot;]
+  Q -- &quot;oui&quot; --> RV[&quot;git revert ID puis git push&quot;]
+  H -. &quot;oups&quot; .-> RF[&quot;git reflog puis git reset ID&quot;]</div><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></div></div>
+<div class="el-h3"><h3 id="les-3-modes-de-git-reset" data-heading="Les 3 modes de git reset"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Les 3 modes de <code>git reset</code><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#les-3-modes-de-git-reset" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Commit</th><th>Fichiers</th><th>Index (staged)</th></tr></thead><tbody><tr><td><code>git reset --soft HEAD~1</code></td><td>annulé</td><td>conservés</td><td><strong>restent staged</strong></td></tr><tr><td><code>git reset HEAD~1</code> (mixed, défaut)</td><td>annulé</td><td>conservés</td><td>unstaged</td></tr><tr><td><code>git reset --hard HEAD~1</code></td><td>annulé</td><td><strong>supprimés</strong></td><td>vidé</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="annuler-en-local-sans-supprimer-le-fichier" data-heading="Annuler en local sans supprimer le fichier"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Annuler en local sans supprimer le fichier<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#annuler-en-local-sans-supprimer-le-fichier" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> clone</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://gitlab.com/la-capsule-bootcamp/fork-recalbox</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">cd</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fork-recalbox</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;test&quot;</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> info.txt</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> info.txt</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Ajout info.txt&quot;</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> reset</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --soft</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> HEAD~1</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">      # commit annulé, info.txt reste staged</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                      # vérifier</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="annuler-un-commit-ancien-précis--git-revert" data-heading="Annuler un commit ancien précis : git revert"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="annuler-un-commit-ancien-précis-git-revert" class="heading-alias"></span>Annuler un commit ancien précis : <code>git revert</code><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#annuler-un-commit-ancien-précis--git-revert" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> revert</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 8a5d7b83786f64a7228688a011470f36c9f5d55c</span></span></code></pre></figure></div>
+<div class="el-p"><p><code>revert</code> crée un <strong>nouveau commit qui inverse</strong> les changements, sans toucher au reste de l’historique. C’est la méthode sûre pour un commit déjà partagé ou ancien.</p></div>
+<div class="el-div"><div class="callout bug" data-callout="bug"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Erreur rencontrée</div></div><div class="callout-content">
+<pre><code>erreur : vos modifications locales seraient écrasées par revert.
+astuce : validez vos modifications ou les remiser pour continuer.
+fatal : revert a échoué
+</code></pre>
+<p><strong>Cause</strong> : l’index n’est pas propre (ici <code>info.txt</code> encore <em>staged</em> après le <code>reset --soft</code>).<br/>
+<strong>Solution</strong> :</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> stash</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> revert</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">commit-I</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">D</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> stash</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> pop</span></span></code></pre></figure>
+<p>Alternative : <code>git restore --staged info.txt</code> pour sortir le fichier de l’index.</p>
+</div></div></div>
+<div class="el-h3"><h3 id="annuler-un-commit-sur-le-dépôt-distant" data-heading="Annuler un commit sur le dépôt distant"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Annuler un commit sur le dépôt distant<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#annuler-un-commit-sur-le-dépôt-distant" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> remote</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> origin</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://gitlab.com/your-username/your-repository.git</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> push</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -u</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> origin</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> master</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">echo</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Nouvelle modification&quot;</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> >></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> README.md</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> README.md</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> commit</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -m</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> &quot;Mise à jour du README&quot;</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> push</span></span></code></pre></figure></div>
+<div class="el-p"><p>Annuler ce commit sur le distant, deux méthodes :</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Méthode</th><th>Commandes</th><th>Quand</th></tr></thead><tbody><tr><td>Réécrire l’historique</td><td><code>git reset --hard HEAD~1</code> puis <code>git push --force</code></td><td>Seul sur la branche</td></tr><tr><td>Commit inverse</td><td><code>git revert HEAD</code> puis <code>git push</code></td><td>Branche partagée (sûr)</td></tr></tbody></table></div></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Warning</div></div><div class="callout-content">
+<p><code>--force</code> réécrit l’historique. Préférer <code>git push --force-with-lease</code> : il refuse si quelqu’un d’autre a poussé entre-temps. Si plusieurs développeurs travaillent dessus, utiliser <code>git revert</code>.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="récupérer-un-commit-précis-cherry-pick" data-heading="Récupérer un commit précis (cherry-pick)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Récupérer un commit précis (cherry-pick)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#récupérer-un-commit-précis-cherry-pick" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p><code>git cherry-pick</code> applique <strong>un seul commit</strong> pris ailleurs sur la branche courante.</p></div>
+<div class="el-p"><p><strong>Exercice</strong></p></div>
+<div class="el-ol"><ol>
+<li>Dans l’IDE web GitLab : modifier <code>README.md</code>, commiter, <strong>copier l’ID</strong> (commit A)</li>
+<li>Toujours dans le navigateur : modifier un autre fichier, second commit (commit B)</li>
+<li>En local :</li>
+</ol></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> fetch</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> origin</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cherry-pick</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">ID-du-commit-</span><span style="--shiki-light:#0E1116;--shiki-dark:#E6EDF3;">A</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator">></span></span></code></pre></figure></div>
+<div class="el-p"><p>Seul le commit A est appliqué, pas le B.</p></div>
+<div class="el-p"><p><strong>En cas de conflit</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># résoudre les fichiers en conflit, puis :</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> add</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> .</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> cherry-pick</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --continue</span></span></code></pre></figure></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="logs-lisibles-exercice-pretty-logs" data-heading="Logs lisibles (exercice Pretty Logs)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Logs lisibles (exercice Pretty Logs)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#logs-lisibles-exercice-pretty-logs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Doc : <a href="https://git-scm.com/docs/git-log" class="external external-link">https://git-scm.com/docs/git-log<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> clone</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> https://gitlab.com/la-capsule-bootcamp/go-pulse.git</span></span>
+<span data-line><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="function">cd</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> go-pulse</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="filtrer" data-heading="Filtrer"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Filtrer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#filtrer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># 3 derniers commits d'un auteur, date relative (&quot;9 months ago&quot;)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --author=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Felix Lange&quot;</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -3</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --date=relative</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># les 20 derniers commits dans un fichier</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -20</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> last_commits.txt</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment"># hash court</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --oneline</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --oneline</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --author=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Shane Bammel&quot;</span></span></code></pre></figure></div>
+<div class="el-h3"><h3 id="format-coloré-et-simplifié" data-heading="Format coloré et simplifié"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Format coloré et simplifié<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#format-coloré-et-simplifié" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --date=short</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --pretty=format:</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;%C(yellow)%h%Creset %ad | %C(green)%s%Creset %C(red)[%an]%Creset&quot;</span></span></code></pre></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Élément</th><th>Placeholder</th></tr></thead><tbody><tr><td>Hash court, jaune</td><td><code>%C(yellow)%h%Creset</code></td></tr><tr><td>Date format court</td><td><code>%ad</code> + <code>--date=short</code></td></tr><tr><td>Message, vert</td><td><code>%C(green)%s%Creset</code></td></tr><tr><td>Auteur entre crochets, rouge</td><td><code>%C(red)[%an]%Creset</code></td></tr></tbody></table></div></div>
+<div class="el-p"><p><code>%Creset</code> remet la couleur par défaut. Ne pas rediriger la version colorée vers un fichier (codes ANSI illisibles).</p></div>
+<div class="el-div"><div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Alias pratique</div></div><div class="callout-content">
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> config</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --global</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> alias.lg</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 'log --date=short --pretty=format:&quot;%C(yellow)%h%Creset %ad | %C(green)%s%Creset %C(red)[%an]%Creset&quot;'</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> lg</span></span></code></pre></figure>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="modifier-un-commit-rebase-interactif" data-heading="Modifier un commit (rebase interactif)"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Modifier un commit (rebase interactif)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#modifier-un-commit-rebase-interactif" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Cas d’exercice : modifier le message du commit <code>3749241ef6ed8e5ff3b8bb0c8e314789297125bd</code> (Shane Bammel).</p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --oneline</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> --author=</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string">&quot;Shane Bammel&quot;</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">           # repérer le commit</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> show</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> 3749241</span><span style="--shiki-light:#66707B;--shiki-dark:#8B949E;" data-token-type="comment">                                     # prévisualiser (bonne pratique)</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> rebase</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -i</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> 3749241ef6ed8e5ff3b8bb0c8e314789297125bd^</span></span></code></pre></figure></div>
+<div class="el-p"><p>Le <code>^</code> est essentiel : le rebase démarre au <strong>parent</strong> du commit, qui reste donc dans la liste.</p></div>
+<div class="el-p"><p><strong>Dans l’éditeur</strong></p></div>
+<div class="el-ol"><ol>
+<li>Remplacer <code>pick</code> par <code>reword</code> (ou <code>r</code>) sur la ligne du commit</li>
+<li><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Enregistrer et fermer
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>nano : <code>Ctrl+O</code>, <code>Entrée</code>, <code>Ctrl+X</code></li>
+<li><span class="list-bullet"></span>vim : <code>Échap</code>, puis <code>:wq</code></li>
+</ul>
+</li>
+<li>Un second éditeur s’ouvre : saisir le nouveau message, enregistrer, fermer</li>
+</ol></div>
+<div class="el-p"><p><strong>Vérifier</strong></p></div>
+<div class="el-pre"><figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light-high-contrast github-dark-default"><code data-language="bash" data-theme="github-light-high-contrast github-dark-default" style="display:grid;"><span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -20</span></span>
+<span data-line><span style="--shiki-light:#702C00;--shiki-dark:#FFA657;" data-token-type="function">git</span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> log</span><span style="--shiki-light:#023B95;--shiki-dark:#79C0FF;" data-token-type="value"> -20</span><span style="--shiki-light:#A0111F;--shiki-dark:#FF7B72;" data-token-type="operator"> ></span><span style="--shiki-light:#032563;--shiki-dark:#A5D6FF;" data-token-type="string"> last_commits.txt</span></span></code></pre></figure></div>
+<div class="el-div"><div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Historique réécrit</div></div><div class="callout-content">
+<p>Le hash du commit modifié <strong>et de tous les suivants</strong> change. Ne pas <code>push</code> après un rebase sur une branche partagée.</p>
+</div></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="erreurs-fréquentes" data-heading="Erreurs fréquentes"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Erreurs fréquentes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#erreurs-fréquentes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Erreur</th><th>Cause</th><th>Solution</th></tr></thead><tbody><tr><td><code>revert a échoué</code> (modifs locales écrasées)</td><td>Index / répertoire non propre</td><td><code>git stash</code>, <code>git revert</code>, <code>git stash pop</code></td></tr><tr><td>Historique divergent lors d’un push forcé</td><td>Plusieurs devs ont poussé</td><td><code>git fetch origin</code>, <code>git rebase origin/main</code>, <code>git push -f</code> (ou <code>--force-with-lease</code>)</td></tr><tr><td>Conflits lors d’un cherry-pick</td><td>Modifications conflictuelles</td><td>Résoudre, <code>git add .</code>, <code>git cherry-pick --continue</code></td></tr><tr><td>Conflits lors d’un rebase interactif</td><td>Modifications conflictuelles dans les commits suivants</td><td>Résoudre, <code>git add .</code>, <code>git rebase --continue</code></td></tr><tr><td>Rebase interrompu</td><td>Erreur en cours de route</td><td><code>git rebase --continue</code> (ou <code>--abort</code>)</td></tr><tr><td>Mauvais <code>reword</code> appliqué</td><td>Mauvaise manipulation</td><td><code>git rebase --abort</code>, puis <code>git rebase -i &lt;ID>^</code></td></tr><tr><td>Suppression accidentelle avec <code>reset --hard</code></td><td>Mode destructif</td><td><code>git reflog</code> puis <code>git reset &lt;commit-ID></code></td></tr><tr><td>Commit non voulu déjà poussé</td><td>Commit partagé</td><td><code>git revert &lt;commit-ID></code> puis <code>git push</code></td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="pièges-du-qcm" data-heading="Pièges du QCM"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pièges du QCM<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pièges-du-qcm" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>Syntaxes <strong>inexistantes</strong> proposées comme leurres : <code>git test</code>, <code>git create test</code>, <code>git create branch test</code>, <code>git delete test</code>, <code>git branch delete test</code>, <code>git -d test</code>. Les vraies : <code>git branch test</code>, <code>git branch -d test</code>.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Piège</th><th>Réalité</th></tr></thead><tbody><tr><td><code>git commit</code> envoie sur GitHub</td><td>Non, local seulement → <code>git push</code></td></tr><tr><td><code>git commit main test</code> / <code>git commit -m test</code> pour fusionner</td><td><code>commit</code> ne fusionne pas → <code>git merge test</code></td></tr><tr><td><code>git merge main</code> depuis <code>main</code></td><td>Rien à faire : on fusionne <strong>vers</strong> la branche courante</td></tr><tr><td><code>git clone</code> pour revenir à une ancienne version</td><td>Non → <code>checkout</code> / <code>reset</code> / <code>revert</code></td></tr><tr><td>Commit sur une branche = sauvegarde de toutes les branches</td><td>Seule la branche active est concernée</td></tr><tr><td><code>git init</code> avant <code>git commit</code> suffit</td><td>Il faut <code>git add</code> (index) avant le commit</td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="pense-bête" data-heading="Pense-bête"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pense-bête<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pense-bête" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-h3"><h3 id="commandes-locales" data-heading="Commandes locales"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Commandes locales<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#commandes-locales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Action</th></tr></thead><tbody><tr><td><code>git init</code></td><td>Initialiser un repo</td></tr><tr><td><code>git add .</code></td><td>Sélectionner tous les fichiers</td></tr><tr><td><code>git status</code></td><td>Voir l’état</td></tr><tr><td><code>git commit -m &quot;...&quot;</code></td><td>Enregistrer</td></tr><tr><td><code>git log</code></td><td>Historique</td></tr><tr><td><code>git show ID</code></td><td>Détails d’un commit</td></tr><tr><td><code>git stash</code> / <code>git stash pop</code></td><td>Mettre de côté / récupérer ses modifs</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="annuler--réécrire" data-heading="Annuler / réécrire"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Annuler / réécrire<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#annuler--réécrire" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Situation</th><th>Commande</th></tr></thead><tbody><tr><td>Défaire le dernier commit, fichiers staged</td><td><code>git reset --soft HEAD~1</code></td></tr><tr><td>Défaire le dernier commit, fichiers unstaged</td><td><code>git reset HEAD~1</code></td></tr><tr><td>Tout supprimer (commit + fichiers)</td><td><code>git reset --hard HEAD~1</code></td></tr><tr><td>Annuler un commit déjà partagé</td><td><code>git revert &lt;ID></code></td></tr><tr><td>Récupérer après un <code>reset --hard</code></td><td><code>git reflog</code> puis <code>git reset &lt;ID></code></td></tr><tr><td>Appliquer un seul commit d’ailleurs</td><td><code>git cherry-pick &lt;ID></code></td></tr><tr><td>Modifier un message de commit</td><td><code>git rebase -i &lt;ID>^</code> puis <code>reword</code></td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="branches-1" data-heading="Branches"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Branches<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#branches-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Action</th></tr></thead><tbody><tr><td><code>git branch</code></td><td>Lister</td></tr><tr><td><code>git branch nom</code></td><td>Créer</td></tr><tr><td><code>git checkout nom</code></td><td>Changer</td></tr><tr><td><code>git checkout -b nom</code></td><td>Créer et changer</td></tr><tr><td><code>git switch nom</code> / <code>git switch -c nom</code></td><td>Équivalents modernes</td></tr><tr><td><code>git merge nom</code></td><td>Fusionner</td></tr><tr><td><code>git branch -d nom</code></td><td>Supprimer (si fusionnée)</td></tr><tr><td><code>git branch -D nom</code></td><td>Supprimer de force</td></tr></tbody></table></div></div>
+<div class="el-h3"><h3 id="distant" data-heading="Distant"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Distant<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#distant" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="el-table"><div class="table-container"><table><thead><tr><th>Commande</th><th>Action</th></tr></thead><tbody><tr><td><code>git remote add origin URL</code></td><td>Connecter le distant</td></tr><tr><td><code>git push origin main</code></td><td>Envoyer</td></tr><tr><td><code>git fetch origin</code></td><td>Récupérer sans fusionner</td></tr><tr><td><code>git pull</code></td><td><code>fetch</code> + <code>merge</code> : récupérer <strong>et</strong> intégrer les commits distants</td></tr><tr><td><code>git clone URL</code></td><td>Récupérer un projet</td></tr></tbody></table></div></div>
+<div class="el-hr"><hr/></div>
+<div class="el-h2"><h2 id="concepts-clés" data-heading="Concepts clés"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Concepts clés<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#concepts-clés" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><strong>Commit</strong> : photo du projet à un instant T</li>
+<li><span class="list-bullet"></span><strong>Branch</strong> : copie indépendante pour développer</li>
+<li><span class="list-bullet"></span><strong>Merge</strong> : fusion de deux branches</li>
+<li><span class="list-bullet"></span><strong>Origin</strong> : nom du dépôt distant</li>
+<li><span class="list-bullet"></span><strong>Main / master</strong> : branche principale (production)</li>
+<li><span class="list-bullet"></span><strong>Conflict</strong> : modifications concurrentes, à résoudre à la main</li>
+<li><span class="list-bullet"></span><strong>Push</strong> : envoyer vers le distant · <strong>Clone</strong> : récupérer un projet</li>
+<li><span class="list-bullet"></span><strong>Revert</strong> : annuler en ajoutant un commit inverse (sûr)</li>
+<li><span class="list-bullet"></span><strong>Reset</strong> : annuler en déplaçant <code>HEAD</code> (réécrit l’historique)</li>
+<li><span class="list-bullet"></span><strong>Cherry-pick</strong> : appliquer un commit isolé</li>
+<li><span class="list-bullet"></span><strong>Rebase -i</strong> : réécrire des commits (reword, etc.)</li>
+<li><span class="list-bullet"></span><strong>Reflog</strong> : journal des déplacements de <code>HEAD</code>, filet de sécurité</li>
+</ul></div>
+<div class="el-h2"><h2 id="à-éviter" data-heading="À éviter"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>À éviter<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#à-éviter" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>❌ Committer directement sur <code>main</code></li>
+<li><span class="list-bullet"></span>❌ Ignorer les conflits</li>
+<li><span class="list-bullet"></span>❌ Messages de commit vides ou vagues</li>
+<li><span class="list-bullet"></span>❌ Pousser du code non testé</li>
+<li><span class="list-bullet"></span>❌ Oublier de <code>git pull</code> avant de travailler (sinon : push rejeté, <code>fetch first</code>)</li>
+<li><span class="list-bullet"></span>❌ Supprimer une branche sans la fusionner</li>
+<li><span class="list-bullet"></span>❌ Réécrire l’historique (<code>reset</code>, <code>rebase</code>, <code>push --force</code>) sur une branche partagée</li>
+</ul></div>
+<div class="el-h2"><h2 id="ressources" data-heading="Ressources"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Ressources<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#ressources" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><a href="https://git-scm.com/doc" class="external external-link">Git officiel<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> · <a href="https://git-scm.com/docs/git-reset" class="external external-link">git-reset<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> · <a href="https://git-scm.com/docs/git-log" class="external external-link">git-log<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li><span class="list-bullet"></span><a href="https://docs.github.com" class="external external-link">GitHub Docs<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> · <a href="https://github.github.com/training-kit/downloads/github-git-cheat-sheet.pdf" class="external external-link">Git Cheat Sheet<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+</ul></div></div></article><hr/><div class="page-footer"><ul class="tags" data-quartz-plugin="tag-list" data-quartz-component="TagList"><li><a href="../../tags/git" class="internal tag-link">git</a></li><li><a href="../../tags/devops" class="internal tag-link">devops</a></li><li><a href="../../tags/la-capsule" class="internal tag-link">la-capsule</a></li><li><a href="../../tags/cours" class="internal tag-link">cours</a></li><li><a href="../../tags/recap" class="internal tag-link">recap</a></li></ul></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vue graphique</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>Table des matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#sommaire" data-for="sommaire">Sommaire</a></li><li class="depth-0"><a href="#pourquoi-git-" data-for="pourquoi-git-">Pourquoi Git ?</a></li><li class="depth-1"><a href="#les-4-questions-de-git" data-for="les-4-questions-de-git">Les 4 questions de Git</a></li><li class="depth-0"><a href="#setup-initial" data-for="setup-initial">Setup initial</a></li><li class="depth-0"><a href="#workflow-local" data-for="workflow-local">Workflow local</a></li><li class="depth-1"><a href="#1-sélectionner-les-fichiers" data-for="1-sélectionner-les-fichiers">1. Sélectionner les fichiers</a></li><li class="depth-1"><a href="#2-vérifier" data-for="2-vérifier">2. Vérifier</a></li><li class="depth-1"><a href="#3-enregistrer" data-for="3-enregistrer">3. Enregistrer</a></li><li class="depth-0"><a href="#consulter-lhistorique" data-for="consulter-lhistorique">Consulter l’historique</a></li><li class="depth-0"><a href="#dépôt-distant" data-for="dépôt-distant">Dépôt distant</a></li><li class="depth-1"><a href="#créer-et-connecter" data-for="créer-et-connecter">Créer et connecter</a></li><li class="depth-1"><a href="#cloner-un-projet" data-for="cloner-un-projet">Cloner un projet</a></li><li class="depth-0"><a href="#branches" data-for="branches">Branches</a></li><li class="depth-0"><a href="#fusionner-merge" data-for="fusionner-merge">Fusionner (merge)</a></li><li class="depth-1"><a href="#workflow-complet" data-for="workflow-complet">Workflow complet</a></li><li class="depth-0"><a href="#conflits" data-for="conflits">Conflits</a></li><li class="depth-1"><a href="#environnement-de-production" data-for="environnement-de-production">Environnement de production</a></li><li class="depth-0"><a href="#annuler-des-commits-exercice-undoing-things" data-for="annuler-des-commits-exercice-undoing-things">Annuler des commits (exercice Undoing Things)</a></li><li class="depth-1"><a href="#les-3-modes-de-git-reset" data-for="les-3-modes-de-git-reset">Les 3 modes de git reset</a></li><li class="depth-1"><a href="#annuler-en-local-sans-supprimer-le-fichier" data-for="annuler-en-local-sans-supprimer-le-fichier">Annuler en local sans supprimer le fichier</a></li><li class="depth-1"><a href="#annuler-un-commit-ancien-précis--git-revert" data-for="annuler-un-commit-ancien-précis--git-revert">Annuler un commit ancien précis : git revert</a></li><li class="depth-1"><a href="#annuler-un-commit-sur-le-dépôt-distant" data-for="annuler-un-commit-sur-le-dépôt-distant">Annuler un commit sur le dépôt distant</a></li><li class="depth-0"><a href="#récupérer-un-commit-précis-cherry-pick" data-for="récupérer-un-commit-précis-cherry-pick">Récupérer un commit précis (cherry-pick)</a></li><li class="depth-0"><a href="#logs-lisibles-exercice-pretty-logs" data-for="logs-lisibles-exercice-pretty-logs">Logs lisibles (exercice Pretty Logs)</a></li><li class="depth-1"><a href="#filtrer" data-for="filtrer">Filtrer</a></li><li class="depth-1"><a href="#format-coloré-et-simplifié" data-for="format-coloré-et-simplifié">Format coloré et simplifié</a></li><li class="depth-0"><a href="#modifier-un-commit-rebase-interactif" data-for="modifier-un-commit-rebase-interactif">Modifier un commit (rebase interactif)</a></li><li class="depth-0"><a href="#erreurs-fréquentes" data-for="erreurs-fréquentes">Erreurs fréquentes</a></li><li class="depth-0"><a href="#pièges-du-qcm" data-for="pièges-du-qcm">Pièges du QCM</a></li><li class="depth-0"><a href="#pense-bête" data-for="pense-bête">Pense-bête</a></li><li class="depth-1"><a href="#commandes-locales" data-for="commandes-locales">Commandes locales</a></li><li class="depth-1"><a href="#annuler--réécrire" data-for="annuler--réécrire">Annuler / réécrire</a></li><li class="depth-1"><a href="#branches-1" data-for="branches-1">Branches</a></li><li class="depth-1"><a href="#distant" data-for="distant">Distant</a></li><li class="depth-0"><a href="#concepts-clés" data-for="concepts-clés">Concepts clés</a></li><li class="depth-0"><a href="#à-éviter" data-for="à-éviter">À éviter</a></li><li class="depth-0"><a href="#ressources" data-for="ressources">Ressources</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Liens retour</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../01---terminal--and--scripting/récap/devops---cycle,-agile--and--culture" class="internal">DevOps - Cycle, Agile &amp; culture</a></li><li><a href="../../01---terminal--and--scripting/récap/uber-notes" class="internal">Uber notes - Terminal &amp; scripting</a></li><li><a href="../../02---git/cours/démarrer-avec-git" class="internal">Démarrer avec Git</a></li><li><a href="../../02---git/récap/conventional-commits" class="internal">Conventional Commits — messages de commit normalisés</a></li><li><a href="../../02---git/récap/fiche-git" class="internal">Fiche Git</a></li><li><a href="../../02---git/" class="internal">02 · Git</a></li><li><a href="../../09---gestion-de-projet--and--agile/récap/jira---ticketing--and--intégration-gitlab" class="internal">Jira — Ticketing &amp; Intégration GitLab</a></li><li><a href="../../galerie-des-schémas" class="internal">Galerie des schémas</a></li><li><a href="../../" class="internal">Formation DevOps</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.5.0</a> © 2026</p><ul></ul></footer></div></div></body><script src="../../static/resource-after-b1b2a1d2.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-7bb72404.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-839fec2f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-c74fce4e.js" type="module" data-persist="true"></script><script src="../../static/resource-after-cc8043e9.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-ad6b1ab9.js" type="module" data-persist="true"></script></html>
